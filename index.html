@@ -24,9 +24,7 @@
       --terracotta: #C2410C;
       --terracotta-soft: #FFF7ED;
       --danger: #B91C1C;
-      --danger-bg: #FEF2F2;
       --success: #047857;
-      --success-bg: #ECFDF5;
       --line: #E4E4E7;
       --radius-sm: 10px;
       --radius-md: 16px;
@@ -105,15 +103,11 @@
     }
     .btn-outline:hover { border-color: var(--ink); }
 
-    /* Clean Portrait Frame */
-    .portrait-wrap {
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-    }
+    /* Portrait Frame */
+    .portrait-wrap { display: flex; flex-direction: column; align-items: center; }
     .portrait-frame {
       width: 100%;
-      max-width: 310px;
+      max-width: 300px;
       aspect-ratio: 4 / 5;
       border-radius: var(--radius-lg);
       overflow: hidden;
@@ -150,12 +144,7 @@
       display: flex; align-items: center; justify-content: center;
       margin-bottom: 14px;
     }
-    .portrait-caption {
-      margin-top: 12px;
-      font-size: 0.8rem;
-      color: var(--faint);
-      font-weight: 500;
-    }
+    .portrait-caption { margin-top: 12px; font-size: 0.8rem; color: var(--faint); font-weight: 500; }
 
     /* Sections */
     section { padding: 80px 0; border-bottom: 1px solid var(--line); }
@@ -173,10 +162,7 @@
       border-radius: var(--radius-lg); padding: 32px;
       margin-bottom: 36px; box-shadow: var(--shadow-sm);
     }
-    .cs-top {
-      display: flex; justify-content: space-between; align-items: flex-start;
-      flex-wrap: wrap; gap: 16px; margin-bottom: 24px;
-    }
+    .cs-top { margin-bottom: 24px; }
     .tags { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 10px; }
     .tag {
       font-size: 0.72rem; font-weight: 600; padding: 4px 10px; border-radius: 999px;
@@ -185,9 +171,9 @@
     .tag.indigo { background: var(--indigo-soft); color: var(--indigo); }
     .tag.orange { background: var(--terracotta-soft); color: var(--terracotta); }
     .cs-top h3 { font-family: 'Plus Jakarta Sans', sans-serif; font-size: 1.45rem; font-weight: 700; letter-spacing: -0.015em; }
-    .cs-brief { font-size: 0.96rem; color: var(--muted); max-width: 680px; margin-top: 6px; }
+    .cs-brief { font-size: 0.96rem; color: var(--muted); max-width: 720px; margin-top: 6px; }
 
-    /* Realistic Device Stage */
+    /* Stage */
     .stage {
       background: var(--wash); border: 1px solid var(--line);
       border-radius: var(--radius-md); padding: 24px;
@@ -198,7 +184,7 @@
       font-size: 0.75rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.06em; color: var(--faint);
     }
 
-    /* Realistic Mobile Phone Mockups (IRCTC) */
+    /* IRCTC Mobile Mockups */
     .mobile-showcase {
       display: grid;
       grid-template-columns: repeat(2, 1fr);
@@ -257,21 +243,14 @@
       font-weight: 600;
       margin-bottom: 4px;
     }
-    .fg-val {
-      font-size: 0.86rem;
-      font-weight: 600;
-      color: #0F172A;
-      font-family: 'Inter', sans-serif;
-    }
+    .fg-val { font-size: 0.86rem; font-weight: 600; color: #0F172A; }
     .clipped-text { color: var(--danger); }
     .missing-ghost { color: #CBD5E1; text-decoration: line-through; }
     .fg-hint-bad { font-size: 0.7rem; color: var(--danger); margin-top: 4px; font-weight: 500; }
     .fg-hint-good { font-size: 0.7rem; color: var(--success); margin-top: 4px; font-weight: 500; }
 
     .form-row-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
-    .mini-field {
-      background: #FFFFFF; border: 1px solid #E2E8F0; border-radius: 8px; padding: 8px 10px;
-    }
+    .mini-field { background: #FFFFFF; border: 1px solid #E2E8F0; border-radius: 8px; padding: 8px 10px; }
     .mini-field small { display: block; font-size: 0.64rem; color: #64748B; }
     .mini-field span { font-size: 0.78rem; font-weight: 600; color: #0F172A; }
 
@@ -292,74 +271,54 @@
       font-size: 0.8rem;
       font-weight: 700;
     }
-    .phone-caption {
-      text-align: center;
-      margin-top: 12px;
-    }
+    .phone-caption { text-align: center; margin-top: 12px; }
     .phone-caption strong { display: block; font-size: 0.9rem; color: var(--ink); }
     .phone-caption span { font-size: 0.8rem; color: var(--muted); }
 
-    /* Realistic iPhone Duo Folded vs Unfolded Hardware Showcase */
-    .duo-showcase {
-      display: grid;
-      grid-template-columns: 0.62fr 1.38fr;
-      gap: 24px;
-      align-items: stretch;
+    /* Fixed iPhone Duo Showcase (Full-Width Unfolded Display + Toggle) */
+    .duo-controls {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-bottom: 18px;
     }
-    .duo-device {
+    .seg-group {
+      display: inline-flex;
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: 999px;
+      padding: 4px;
+      gap: 4px;
+    }
+    .seg-btn {
+      padding: 7px 16px;
+      border-radius: 999px;
+      font-size: 0.8rem;
+      font-weight: 600;
+      color: var(--muted);
+      transition: all 0.15s ease;
+    }
+    .seg-btn.active { background: var(--ink); color: #FFFFFF; }
+
+    .duo-hardware {
       background: #18181B;
       border-radius: 26px;
-      padding: 10px;
+      padding: 12px;
       box-shadow: 0 18px 36px rgba(24, 24, 27, 0.14);
-      display: flex;
-      flex-direction: column;
+      max-width: 880px;
+      margin: 0 auto;
     }
-    .duo-cover-screen {
-      background: #F3F2EF;
-      border-radius: 18px;
-      overflow: hidden;
-      flex: 1;
-      display: flex;
-      flex-direction: column;
-    }
-    .li-top {
-      background: #FFFFFF;
-      border-bottom: 1px solid #E4E4E7;
-      padding: 10px 12px;
-      display: flex;
-      align-items: center;
-      gap: 8px;
-    }
-    .li-logo {
-      width: 22px; height: 22px; border-radius: 5px;
-      background: var(--linkedin-blue); color: #FFF;
-      font-weight: 800; font-size: 0.78rem;
-      display: flex; align-items: center; justify-content: center;
-    }
-    .li-search {
-      flex: 1; background: #EEF3F8; border-radius: 6px;
-      padding: 4px 8px; font-size: 0.7rem; color: #52525B;
-    }
-    .li-feed-card {
-      background: #FFFFFF; margin: 10px; border-radius: 8px;
-      padding: 10px; border: 1px solid #E4E4E7; font-size: 0.74rem;
-    }
-    .li-feed-card strong { display: block; font-size: 0.78rem; margin-bottom: 3px; }
-    .li-feed-card span { color: var(--muted); font-size: 0.7rem; display: block; }
-    .li-bottom-nav {
-      margin-top: auto; background: #FFFFFF; border-top: 1px solid #E4E4E7;
-      display: flex; justify-content: space-around; padding: 8px 4px;
-      font-size: 0.64rem; color: var(--muted); font-weight: 600;
-    }
+    .duo-hardware.folded { max-width: 360px; }
 
-    /* Unfolded iPhone Duo Dual-Screen */
-    .duo-inner-screen {
+    .duo-unfolded-ui {
       background: #F3F2EF;
-      border-radius: 18px;
+      border-radius: 16px;
       overflow: hidden;
-      flex: 1;
       display: grid;
-      grid-template-columns: 54px 1fr 14px 1.25fr;
+      grid-template-columns: 64px minmax(0, 1fr) 12px minmax(0, 1.2fr);
+      min-height: 290px;
     }
     .duo-rail {
       background: #FFFFFF;
@@ -367,52 +326,123 @@
       display: flex;
       flex-direction: column;
       align-items: center;
-      padding: 12px 4px;
+      padding: 16px 6px;
       gap: 12px;
     }
-    .rail-pill {
-      width: 34px; height: 28px; border-radius: 8px;
+    .li-badge {
+      width: 28px; height: 28px; border-radius: 6px;
+      background: var(--linkedin-blue); color: #FFF;
+      font-weight: 800; font-size: 0.9rem;
       display: flex; align-items: center; justify-content: center;
-      font-size: 0.62rem; font-weight: 700; color: var(--muted);
+      margin-bottom: 4px;
     }
-    .rail-pill.active { background: #EBF5FF; color: var(--linkedin-blue); }
-    .duo-pane-left, .duo-pane-right {
-      padding: 12px;
+    .rail-item {
+      width: 46px; padding: 6px 0; border-radius: 8px;
+      text-align: center; font-size: 0.68rem; font-weight: 600; color: var(--muted);
+    }
+    .rail-item.active { background: #EBF5FF; color: var(--linkedin-blue); }
+
+    .duo-col {
+      padding: 16px;
       display: flex;
       flex-direction: column;
-      gap: 8px;
+      gap: 10px;
     }
-    .duo-hinge {
+    .pane-header {
+      font-size: 0.72rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--faint);
+      margin-bottom: 2px;
+    }
+    .duo-seam {
       background: linear-gradient(90deg, #D4D4D8 0%, #F4F4F5 50%, #D4D4D8 100%);
       border-left: 1px solid #CBD5E1;
       border-right: 1px solid #CBD5E1;
+    }
+    .job-item {
+      background: #FFFFFF;
+      border: 1px solid #E4E4E7;
+      border-radius: 10px;
+      padding: 11px 12px;
+    }
+    .job-item.active { border-color: var(--linkedin-blue); background: #F0F7FF; }
+    .job-item strong { display: block; font-size: 0.84rem; color: var(--ink); margin-bottom: 2px; }
+    .job-item span { display: block; font-size: 0.74rem; color: var(--muted); }
+
+    .detail-panel {
+      background: #FFFFFF;
+      border: 1px solid #E4E4E7;
+      border-radius: 12px;
+      padding: 16px;
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+    .detail-panel h4 { font-size: 0.95rem; font-weight: 700; color: var(--ink); margin-bottom: 4px; }
+    .detail-meta { font-size: 0.76rem; color: var(--linkedin-blue); font-weight: 600; margin-bottom: 10px; }
+    .detail-panel p { font-size: 0.8rem; color: var(--muted); line-height: 1.5; }
+    .detail-actions { display: flex; gap: 8px; margin-top: 14px; }
+    .btn-li-primary {
+      background: var(--linkedin-blue); color: #FFF;
+      padding: 7px 14px; border-radius: 999px; font-size: 0.76rem; font-weight: 600;
+    }
+    .btn-li-ghost {
+      border: 1px solid var(--linkedin-blue); color: var(--linkedin-blue);
+      padding: 7px 14px; border-radius: 999px; font-size: 0.76rem; font-weight: 600;
+    }
+
+    /* Folded Cover Screen UI */
+    .duo-folded-ui {
+      background: #F3F2EF;
+      border-radius: 16px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      min-height: 290px;
+    }
+    .folded-top {
+      background: #FFFFFF;
+      border-bottom: 1px solid #E4E4E7;
+      padding: 10px 14px;
       display: flex;
       align-items: center;
-      justify-content: center;
-      writing-mode: vertical-rl;
-      font-size: 0.56rem;
-      font-weight: 700;
-      letter-spacing: 0.1em;
-      color: #71717A;
+      gap: 8px;
     }
-    .job-row {
-      background: #FFFFFF; border: 1px solid #E4E4E7;
-      border-radius: 8px; padding: 9px 10px; font-size: 0.74rem;
+    .folded-search {
+      flex: 1; background: #EEF3F8; border-radius: 6px;
+      padding: 5px 10px; font-size: 0.74rem; color: var(--muted);
     }
-    .job-row.selected { border-color: var(--linkedin-blue); background: #F0F7FF; }
-    .job-row strong { display: block; font-size: 0.78rem; color: var(--ink); }
-    .job-row span { font-size: 0.69rem; color: var(--muted); }
-    .job-detail-card {
-      background: #FFFFFF; border: 1px solid #E4E4E7;
-      border-radius: 10px; padding: 12px; flex: 1;
-      display: flex; flex-direction: column; justify-content: space-between;
+    .folded-card {
+      background: #FFFFFF;
+      margin: 12px;
+      border-radius: 10px;
+      padding: 12px;
+      border: 1px solid #E4E4E7;
     }
-    .job-detail-card h4 { font-size: 0.85rem; font-weight: 700; margin-bottom: 4px; }
-    .job-detail-card p { font-size: 0.73rem; color: var(--muted); line-height: 1.45; }
-    .apply-btn {
-      background: var(--linkedin-blue); color: #FFF;
-      padding: 6px 12px; border-radius: 999px;
-      font-size: 0.72rem; font-weight: 600; width: fit-content; margin-top: 8px;
+    .folded-card strong { display: block; font-size: 0.84rem; margin-bottom: 3px; }
+    .folded-card span { display: block; font-size: 0.75rem; color: var(--muted); }
+    .folded-alert {
+      margin: 0 12px 12px;
+      background: #FEF2F2;
+      color: var(--danger);
+      border-radius: 8px;
+      padding: 8px 10px;
+      font-size: 0.74rem;
+      font-weight: 500;
+    }
+    .folded-nav {
+      margin-top: auto;
+      background: #FFFFFF;
+      border-top: 1px solid #E4E4E7;
+      display: flex;
+      justify-content: space-around;
+      padding: 9px 6px;
+      font-size: 0.68rem;
+      font-weight: 600;
+      color: var(--muted);
     }
 
     /* 6-Slide Carousel Grid */
@@ -499,18 +529,20 @@
     .foot-nav a:hover { color: var(--indigo); }
 
     @media (max-width: 960px) {
-      .hero-grid, .mobile-showcase, .duo-showcase, .grid-2, .takeaways, .about-card { grid-template-columns: 1fr; }
+      .hero-grid, .mobile-showcase, .grid-2, .takeaways, .about-card { grid-template-columns: 1fr; }
       .portrait-wrap { order: -1; }
       .portrait-frame { max-width: 240px; }
       .carousel-6 { grid-template-columns: repeat(2, 1fr); }
       .grid-4 { grid-template-columns: repeat(2, 1fr); }
     }
+    @media (max-width: 720px) {
+      .duo-unfolded-ui { grid-template-columns: 1fr; }
+      .duo-rail, .duo-seam { display: none; }
+    }
     @media (max-width: 600px) {
       .nav-menu { gap: 14px; }
       .nav-pill { display: none; }
       .carousel-6, .grid-4 { grid-template-columns: 1fr; }
-      .duo-inner-screen { grid-template-columns: 1fr; }
-      .duo-rail, .duo-hinge { display: none; }
       .cs-block { padding: 20px; }
     }
   </style>
@@ -530,7 +562,7 @@
   </header>
 
   <main id="top">
-    <!-- Hero Section with Clean Portrait -->
+    <!-- Hero Section with Portrait -->
     <section class="hero">
       <div class="wrap hero-grid">
         <div>
@@ -550,7 +582,7 @@
 
         <div class="portrait-wrap">
           <div class="portrait-frame" id="hero-portrait">
-            <img src="./profile.jpg" alt="G Shirisha — Product Designer" onerror="this.parentElement.classList.add('no-photo')" />
+            <img src="./profile.jpg" alt="G Shirisha — Product Designer" onerror="tryAltPhoto(this)" />
             <div class="portrait-fallback">
               <div class="monogram">GS</div>
               <strong>G Shirisha</strong>
@@ -576,17 +608,15 @@
         <!-- 01. IRCTC Passenger Master List -->
         <article class="cs-block" id="cs-irctc">
           <div class="cs-top">
-            <div>
-              <div class="tags">
-                <span class="tag indigo">01 • IRCTC Rail Connect</span>
-                <span class="tag">Form Usability</span>
-                <span class="tag">Error Prevention</span>
-              </div>
-              <h3>IRCTC Passenger Master List: Fixing Silent Name Truncation</h3>
-              <p class="cs-brief">
-                <strong>The Problem &amp; Idea:</strong> When saving longer passenger names in the IRCTC Master List, trailing letters clip silently without warning—causing name mismatches against government IDs during rail travel.
-              </p>
+            <div class="tags">
+              <span class="tag indigo">01 • IRCTC Rail Connect</span>
+              <span class="tag">Form Usability</span>
+              <span class="tag">Error Prevention</span>
             </div>
+            <h3>IRCTC Passenger Master List: Fixing Silent Name Truncation</h3>
+            <p class="cs-brief">
+              <strong>The Problem &amp; Idea:</strong> When saving longer passenger names in the IRCTC Master List, trailing letters clip silently without warning—causing name mismatches against government IDs during rail travel.
+            </p>
           </div>
 
           <div class="stage">
@@ -714,97 +744,110 @@
         <!-- 02. LinkedIn on iPhone Duo (Dual-Screen Study) -->
         <article class="cs-block" id="cs-linkedin">
           <div class="cs-top">
-            <div>
-              <div class="tags">
-                <span class="tag indigo">02 • LinkedIn on iPhone Duo</span>
-                <span class="tag">Dual-Screen UX</span>
-                <span class="tag">Desk Research &amp; Wireframes</span>
-              </div>
-              <h3>LinkedIn Dual-Screen Compatibility: Adaptive Multi-Pane Layout</h3>
-              <p class="cs-brief">
-                <strong>The Problem &amp; Idea:</strong> Based on desk research into iPhone Duo wide inner display ergonomics, unadapted single-column feeds stretch reading lines and force constant back-tapping. A hinge-safe master-detail split keeps lists and details visible together.
-              </p>
+            <div class="tags">
+              <span class="tag indigo">02 • LinkedIn on iPhone Duo</span>
+              <span class="tag">Dual-Screen UX</span>
+              <span class="tag">Desk Research &amp; Wireframes</span>
             </div>
+            <h3>LinkedIn Dual-Screen Compatibility: Adaptive Multi-Pane Layout</h3>
+            <p class="cs-brief">
+              <strong>The Problem &amp; Idea:</strong> Based on desk research into iPhone Duo wide inner display ergonomics, unadapted single-column feeds force constant back-tapping. A fold-safe master-detail split keeps the job list and role details visible side by side.
+            </p>
           </div>
 
           <div class="stage">
-            <div class="stage-label">
-              <span>iPhone Duo Hardware Ergonomics • Cover Screen vs. Unfolded Dual-Screen</span>
+            <div class="duo-controls">
+              <span class="stage-label" style="margin-bottom: 0;">Interactive Device State • Switch Form Factor</span>
+              <div class="seg-group" role="tablist" aria-label="iPhone Duo screen posture">
+                <button type="button" class="seg-btn active" id="btn-unfolded" onclick="switchDuoState('unfolded')">Unfolded Dual-Screen (Proposed)</button>
+                <button type="button" class="seg-btn" id="btn-folded" onclick="switchDuoState('folded')">Folded Cover Screen (Current)</button>
+              </div>
             </div>
 
-            <div class="duo-showcase">
-              <!-- Outer Cover Screen -->
-              <div>
-                <div class="duo-device" style="height: 100%;">
-                  <div class="duo-cover-screen">
-                    <div class="li-top">
-                      <div class="li-logo">in</div>
-                      <div class="li-search">Search jobs...</div>
+            <!-- Unfolded Dual-Screen View -->
+            <div id="duo-unfolded-wrap">
+              <div class="duo-hardware">
+                <div class="duo-unfolded-ui">
+                  <div class="duo-rail">
+                    <div class="li-badge">in</div>
+                    <div class="rail-item">Home</div>
+                    <div class="rail-item">Net</div>
+                    <div class="rail-item active">Jobs</div>
+                    <div class="rail-item">Chat</div>
+                  </div>
+
+                  <div class="duo-col">
+                    <div class="pane-header">Left Pane • Saved &amp; Recommended</div>
+                    <div class="job-item active">
+                      <strong>Product Designer</strong>
+                      <span>Accessibility Systems • Hyderabad</span>
                     </div>
-                    <div class="li-feed-card">
-                      <strong>Product Designer (UX)</strong>
-                      <span>Atypical Advantage • Hyderabad</span>
-                      <span style="margin-top: 6px; color: var(--danger);">Single-pane stack: tapping opens full screen &amp; loses list scroll.</span>
+                    <div class="job-item">
+                      <strong>UX Researcher</strong>
+                      <span>EdTech &amp; Inclusion • Remote</span>
                     </div>
-                    <div class="li-bottom-nav">
-                      <span>Home</span>
-                      <span>Network</span>
-                      <span style="color: var(--linkedin-blue);">Jobs</span>
-                      <span>Chat</span>
+                    <div class="job-item">
+                      <strong>Design Systems Lead</strong>
+                      <span>Multi-Platform UI • Bengaluru</span>
                     </div>
                   </div>
-                </div>
-                <div class="phone-caption">
-                  <strong>Folded Cover Screen</strong>
-                  <span>Compact single-column mobile flow.</span>
+
+                  <div class="duo-seam" title="Center Fold Safe Gutter"></div>
+
+                  <div class="duo-col">
+                    <div class="pane-header">Right Pane • Role Details</div>
+                    <div class="detail-panel">
+                      <div>
+                        <h4>Product Designer — Accessibility</h4>
+                        <div class="detail-meta">Hyderabad, India • Full-time • WCAG 2.2</div>
+                        <p>
+                          Master-detail split keeps role requirements, team context, and primary actions visible alongside the scrollable list—avoiding the center seam and eliminating back-navigation friction.
+                        </p>
+                      </div>
+                      <div class="detail-actions">
+                        <span class="btn-li-primary">Easy Apply</span>
+                        <span class="btn-li-ghost">Save Role</span>
+                      </div>
+                    </div>
+                  </div>
                 </div>
               </div>
+              <div class="phone-caption">
+                <strong>Unfolded iPhone Duo Inner Display</strong>
+                <span>Left navigation rail + master list + fold-safe center gutter + persistent detail pane.</span>
+              </div>
+            </div>
 
-              <!-- Unfolded Dual-Screen Inner Display -->
-              <div>
-                <div class="duo-device" style="height: 100%;">
-                  <div class="duo-inner-screen">
-                    <div class="duo-rail">
-                      <div class="li-logo">in</div>
-                      <div class="rail-pill">Feed</div>
-                      <div class="rail-pill active">Jobs</div>
-                      <div class="rail-pill">Chat</div>
-                    </div>
-
-                    <div class="duo-pane-left">
-                      <div class="job-row selected">
-                        <strong>Product Designer</strong>
-                        <span>Accessibility Systems • Hyderabad</span>
-                      </div>
-                      <div class="job-row">
-                        <strong>UX Researcher</strong>
-                        <span>EdTech &amp; Inclusion • Remote</span>
-                      </div>
-                      <div class="job-row">
-                        <strong>Design Systems Lead</strong>
-                        <span>Multi-Platform UI • Bengaluru</span>
-                      </div>
-                    </div>
-
-                    <div class="duo-hinge">CENTER FOLD</div>
-
-                    <div class="duo-pane-right">
-                      <div class="job-detail-card">
-                        <div>
-                          <h4>Product Designer — Accessibility</h4>
-                          <p>
-                            Persistent detail pane keeps role requirements, team context, and apply actions visible right beside the scrollable job list without straddling the center fold.
-                          </p>
-                        </div>
-                        <div class="apply-btn">Easy Apply →</div>
-                      </div>
-                    </div>
+            <!-- Folded Cover Screen View -->
+            <div id="duo-folded-wrap" style="display: none;">
+              <div class="duo-hardware folded">
+                <div class="duo-folded-ui">
+                  <div class="folded-top">
+                    <div class="li-badge">in</div>
+                    <div class="folded-search">Search jobs...</div>
+                  </div>
+                  <div class="folded-card">
+                    <strong>Product Designer</strong>
+                    <span>Accessibility Systems • Hyderabad</span>
+                  </div>
+                  <div class="folded-card">
+                    <strong>UX Researcher</strong>
+                    <span>EdTech &amp; Inclusion • Remote</span>
+                  </div>
+                  <div class="folded-alert">
+                    Single-column stack: opening any role replaces the list and resets scroll context.
+                  </div>
+                  <div class="folded-nav">
+                    <span>Home</span>
+                    <span>Network</span>
+                    <span style="color: var(--linkedin-blue);">Jobs</span>
+                    <span>Chat</span>
                   </div>
                 </div>
-                <div class="phone-caption">
-                  <strong>Unfolded iPhone Duo Inner Display</strong>
-                  <span>Left nav rail + master list + center fold gutter + detail pane.</span>
-                </div>
+              </div>
+              <div class="phone-caption">
+                <strong>Folded Cover Screen (Single-Column)</strong>
+                <span>Compact outer screen collapses gracefully to a single stack.</span>
               </div>
             </div>
 
@@ -815,7 +858,7 @@
               </div>
               <div class="tk-card">
                 <strong>Fold-Safe Gutter</strong>
-                <span>14px center gutter prevents cards or CTAs from splitting across the crease.</span>
+                <span>12px center gutter prevents cards or CTAs from splitting across the crease.</span>
               </div>
               <div class="tk-card">
                 <strong>Accessible Focus Order</strong>
@@ -828,17 +871,15 @@
         <!-- 03. AI & Human Safety (01/06 - 06/06) -->
         <article class="cs-block" id="cs-ai">
           <div class="cs-top">
-            <div>
-              <div class="tags">
-                <span class="tag orange">03 • Human-Centered AI</span>
-                <span class="tag">01/06 – 06/06 Visual Story</span>
-                <span class="tag">Ethics &amp; Robotics</span>
-              </div>
-              <h3>Where Should AI Step In? Protecting Human Lives</h3>
-              <p class="cs-brief">
-                <strong>The Idea:</strong> Instead of focusing only on replacing office and design roles, direct robotics, sensors, and automation toward dangerous environments first. <em>(Click any slide to view full size.)</em>
-              </p>
+            <div class="tags">
+              <span class="tag orange">03 • Human-Centered AI</span>
+              <span class="tag">01/06 – 06/06 Visual Story</span>
+              <span class="tag">Ethics &amp; Robotics</span>
             </div>
+            <h3>Where Should AI Step In? Protecting Human Lives</h3>
+            <p class="cs-brief">
+              <strong>The Idea:</strong> Instead of focusing only on replacing office and design roles, direct robotics, sensors, and automation toward dangerous environments first. <em>(Click any slide to view full size.)</em>
+            </p>
           </div>
 
           <div class="stage">
@@ -1075,6 +1116,29 @@
   </div>
 
   <script>
+    const photoCandidates = ['./profile.jpeg', './profile.png', './photo.jpg', './photo.jpeg'];
+    let photoIdx = 0;
+    function tryAltPhoto(img) {
+      if (photoIdx < photoCandidates.length) {
+        img.src = photoCandidates[photoIdx++];
+      } else {
+        img.parentElement.classList.add('no-photo');
+      }
+    }
+
+    function switchDuoState(state) {
+      const unfolded = document.getElementById('duo-unfolded-wrap');
+      const folded = document.getElementById('duo-folded-wrap');
+      const btnUnfolded = document.getElementById('btn-unfolded');
+      const btnFolded = document.getElementById('btn-folded');
+
+      const showUnfolded = state === 'unfolded';
+      unfolded.style.display = showUnfolded ? 'block' : 'none';
+      folded.style.display = showUnfolded ? 'none' : 'block';
+      btnUnfolded.classList.toggle('active', showUnfolded);
+      btnFolded.classList.toggle('active', !showUnfolded);
+    }
+
     function openLightbox(src, caption) {
       const lb = document.getElementById('lightbox');
       document.getElementById('lb-img').src = src;
