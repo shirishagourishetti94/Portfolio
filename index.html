@@ -207,4 +207,886 @@
       margin: 0 auto;
     }
     .phone-shell {
-      background: #18181
+      background: #18181B;
+      border-radius: 32px;
+      padding: 10px;
+      box-shadow: 0 18px 36px rgba(24, 24, 27, 0.14);
+    }
+    .phone-screen {
+      background: #F8FAFC;
+      border-radius: 23px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+    }
+    .status-bar {
+      background: var(--irctc-blue);
+      color: #FFFFFF;
+      padding: 8px 16px 4px;
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.68rem;
+      font-weight: 600;
+    }
+    .app-bar {
+      background: var(--irctc-blue);
+      color: #FFFFFF;
+      padding: 8px 16px 14px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .app-bar strong { font-size: 0.9rem; font-weight: 700; }
+    .app-bar span { font-size: 0.7rem; background: rgba(255,255,255,0.16); padding: 2px 8px; border-radius: 999px; }
+
+    .app-body { padding: 14px; display: flex; flex-direction: column; gap: 11px; }
+    .form-group {
+      background: #FFFFFF;
+      border: 1px solid #E2E8F0;
+      border-radius: 10px;
+      padding: 10px 12px;
+    }
+    .form-group.error-ring { border-color: #FCA5A5; background: #FFFBFB; }
+    .form-group.valid-ring { border-color: #6EE7B7; background: #F9FEFB; }
+    .fg-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.68rem;
+      color: #64748B;
+      font-weight: 600;
+      margin-bottom: 4px;
+    }
+    .fg-val {
+      font-size: 0.86rem;
+      font-weight: 600;
+      color: #0F172A;
+      font-family: 'Inter', sans-serif;
+    }
+    .clipped-text { color: var(--danger); }
+    .missing-ghost { color: #CBD5E1; text-decoration: line-through; }
+    .fg-hint-bad { font-size: 0.7rem; color: var(--danger); margin-top: 4px; font-weight: 500; }
+    .fg-hint-good { font-size: 0.7rem; color: var(--success); margin-top: 4px; font-weight: 500; }
+
+    .form-row-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+    .mini-field {
+      background: #FFFFFF; border: 1px solid #E2E8F0; border-radius: 8px; padding: 8px 10px;
+    }
+    .mini-field small { display: block; font-size: 0.64rem; color: #64748B; }
+    .mini-field span { font-size: 0.78rem; font-weight: 600; color: #0F172A; }
+
+    .saved-list-card {
+      background: #FFFFFF;
+      border: 1px dashed #CBD5E1;
+      border-radius: 10px;
+      padding: 10px 12px;
+      font-size: 0.75rem;
+    }
+    .saved-list-card small { display: block; font-size: 0.65rem; text-transform: uppercase; color: #64748B; margin-bottom: 2px; }
+    .app-cta {
+      background: var(--irctc-orange);
+      color: #FFFFFF;
+      text-align: center;
+      padding: 10px;
+      border-radius: 10px;
+      font-size: 0.8rem;
+      font-weight: 700;
+    }
+    .phone-caption {
+      text-align: center;
+      margin-top: 12px;
+    }
+    .phone-caption strong { display: block; font-size: 0.9rem; color: var(--ink); }
+    .phone-caption span { font-size: 0.8rem; color: var(--muted); }
+
+    /* Realistic iPhone Duo Folded vs Unfolded Hardware Showcase */
+    .duo-showcase {
+      display: grid;
+      grid-template-columns: 0.62fr 1.38fr;
+      gap: 24px;
+      align-items: stretch;
+    }
+    .duo-device {
+      background: #18181B;
+      border-radius: 26px;
+      padding: 10px;
+      box-shadow: 0 18px 36px rgba(24, 24, 27, 0.14);
+      display: flex;
+      flex-direction: column;
+    }
+    .duo-cover-screen {
+      background: #F3F2EF;
+      border-radius: 18px;
+      overflow: hidden;
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+    }
+    .li-top {
+      background: #FFFFFF;
+      border-bottom: 1px solid #E4E4E7;
+      padding: 10px 12px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .li-logo {
+      width: 22px; height: 22px; border-radius: 5px;
+      background: var(--linkedin-blue); color: #FFF;
+      font-weight: 800; font-size: 0.78rem;
+      display: flex; align-items: center; justify-content: center;
+    }
+    .li-search {
+      flex: 1; background: #EEF3F8; border-radius: 6px;
+      padding: 4px 8px; font-size: 0.7rem; color: #52525B;
+    }
+    .li-feed-card {
+      background: #FFFFFF; margin: 10px; border-radius: 8px;
+      padding: 10px; border: 1px solid #E4E4E7; font-size: 0.74rem;
+    }
+    .li-feed-card strong { display: block; font-size: 0.78rem; margin-bottom: 3px; }
+    .li-feed-card span { color: var(--muted); font-size: 0.7rem; display: block; }
+    .li-bottom-nav {
+      margin-top: auto; background: #FFFFFF; border-top: 1px solid #E4E4E7;
+      display: flex; justify-content: space-around; padding: 8px 4px;
+      font-size: 0.64rem; color: var(--muted); font-weight: 600;
+    }
+
+    /* Unfolded iPhone Duo Dual-Screen */
+    .duo-inner-screen {
+      background: #F3F2EF;
+      border-radius: 18px;
+      overflow: hidden;
+      flex: 1;
+      display: grid;
+      grid-template-columns: 54px 1fr 14px 1.25fr;
+    }
+    .duo-rail {
+      background: #FFFFFF;
+      border-right: 1px solid #E4E4E7;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding: 12px 4px;
+      gap: 12px;
+    }
+    .rail-pill {
+      width: 34px; height: 28px; border-radius: 8px;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 0.62rem; font-weight: 700; color: var(--muted);
+    }
+    .rail-pill.active { background: #EBF5FF; color: var(--linkedin-blue); }
+    .duo-pane-left, .duo-pane-right {
+      padding: 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .duo-hinge {
+      background: linear-gradient(90deg, #D4D4D8 0%, #F4F4F5 50%, #D4D4D8 100%);
+      border-left: 1px solid #CBD5E1;
+      border-right: 1px solid #CBD5E1;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      writing-mode: vertical-rl;
+      font-size: 0.56rem;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      color: #71717A;
+    }
+    .job-row {
+      background: #FFFFFF; border: 1px solid #E4E4E7;
+      border-radius: 8px; padding: 9px 10px; font-size: 0.74rem;
+    }
+    .job-row.selected { border-color: var(--linkedin-blue); background: #F0F7FF; }
+    .job-row strong { display: block; font-size: 0.78rem; color: var(--ink); }
+    .job-row span { font-size: 0.69rem; color: var(--muted); }
+    .job-detail-card {
+      background: #FFFFFF; border: 1px solid #E4E4E7;
+      border-radius: 10px; padding: 12px; flex: 1;
+      display: flex; flex-direction: column; justify-content: space-between;
+    }
+    .job-detail-card h4 { font-size: 0.85rem; font-weight: 700; margin-bottom: 4px; }
+    .job-detail-card p { font-size: 0.73rem; color: var(--muted); line-height: 1.45; }
+    .apply-btn {
+      background: var(--linkedin-blue); color: #FFF;
+      padding: 6px 12px; border-radius: 999px;
+      font-size: 0.72rem; font-weight: 600; width: fit-content; margin-top: 8px;
+    }
+
+    /* 6-Slide Carousel Grid */
+    .carousel-6 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
+    .c-slide {
+      background: var(--surface); border: 1px solid var(--line);
+      border-radius: var(--radius-md); overflow: hidden;
+      display: flex; flex-direction: column;
+      cursor: zoom-in;
+      transition: transform 0.16s ease, box-shadow 0.16s ease;
+    }
+    .c-slide:hover { transform: translateY(-3px); box-shadow: var(--shadow-sm); }
+    .c-img { position: relative; aspect-ratio: 1 / 1; background: #18181B; overflow: hidden; }
+    .c-img img { width: 100%; height: 100%; object-fit: cover; display: block; }
+    .c-foot { padding: 12px 14px; display: flex; justify-content: space-between; align-items: center; gap: 8px; }
+    .c-foot strong { font-size: 0.82rem; color: var(--ink); }
+    .c-foot span { font-size: 0.72rem; font-weight: 600; color: var(--terracotta); }
+
+    /* Lightbox */
+    .lightbox {
+      display: none; position: fixed; inset: 0; z-index: 100;
+      background: rgba(24, 24, 27, 0.86); backdrop-filter: blur(6px);
+      align-items: center; justify-content: center; padding: 24px;
+    }
+    .lightbox.open { display: flex; }
+    .lightbox-inner {
+      position: relative; max-width: 600px; width: 100%;
+      background: var(--surface); border-radius: var(--radius-md); overflow: hidden;
+    }
+    .lightbox-inner img { width: 100%; height: auto; display: block; }
+    .lightbox-bar {
+      display: flex; justify-content: space-between; align-items: center;
+      padding: 12px 16px; font-size: 0.86rem; font-weight: 600;
+    }
+    .close-lb {
+      padding: 6px 12px; border-radius: 999px; background: var(--wash); font-size: 0.8rem; font-weight: 700;
+    }
+
+    /* 3-Point Design Takeaways */
+    .takeaways { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; margin-top: 20px; }
+    .tk-card {
+      background: var(--surface); border: 1px solid var(--line);
+      border-radius: var(--radius-sm); padding: 14px 16px;
+    }
+    .tk-card strong { display: block; font-size: 0.8rem; color: var(--ink); margin-bottom: 3px; }
+    .tk-card span { font-size: 0.8rem; color: var(--muted); }
+
+    /* EdTech & Inclusion */
+    .grid-2 { display: grid; grid-template-columns: repeat(2, 1fr); gap: 24px; }
+    .card {
+      background: var(--surface); border: 1px solid var(--line);
+      border-radius: var(--radius-md); padding: 26px; box-shadow: var(--shadow-sm);
+    }
+    .card h3 { font-family: 'Plus Jakarta Sans', sans-serif; font-size: 1.15rem; font-weight: 700; margin: 10px 0 8px; }
+    .card p { font-size: 0.92rem; color: var(--muted); margin-bottom: 14px; }
+    .chips { display: flex; flex-wrap: wrap; gap: 6px; }
+    .chips span { font-size: 0.74rem; font-weight: 500; background: var(--wash); color: var(--ink); padding: 4px 10px; border-radius: 6px; }
+
+    /* Skills */
+    .grid-4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 18px; }
+    .skill-box { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius-md); padding: 20px; }
+    .skill-box h3 { font-family: 'Plus Jakarta Sans', sans-serif; font-size: 0.92rem; font-weight: 700; margin-bottom: 10px; }
+    .skill-box ul { list-style: none; display: flex; flex-direction: column; gap: 6px; font-size: 0.85rem; color: var(--muted); }
+
+    /* About */
+    .about-card {
+      background: var(--surface); border: 1px solid var(--line);
+      border-radius: var(--radius-lg); padding: 28px;
+      display: grid; grid-template-columns: 1.35fr 1fr; gap: 28px; align-items: center;
+      box-shadow: var(--shadow-sm);
+    }
+    .about-card p { font-size: 0.96rem; color: var(--muted); margin-bottom: 12px; }
+    .about-card p:last-child { margin-bottom: 0; }
+    .about-card strong { color: var(--ink); }
+    .meta-list { display: flex; flex-direction: column; gap: 10px; }
+    .meta-cell { background: var(--bg); border: 1px solid var(--line); border-radius: 8px; padding: 10px 14px; }
+    .meta-cell span { display: block; font-size: 0.7rem; text-transform: uppercase; letter-spacing: 0.05em; color: var(--faint); }
+    .meta-cell strong { font-size: 0.86rem; color: var(--ink); }
+
+    /* Footer */
+    footer { padding: 44px 0; }
+    .foot-bar { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 16px; font-size: 0.85rem; color: var(--faint); }
+    .foot-nav { display: flex; gap: 22px; font-weight: 500; color: var(--muted); }
+    .foot-nav a:hover { color: var(--indigo); }
+
+    @media (max-width: 960px) {
+      .hero-grid, .mobile-showcase, .duo-showcase, .grid-2, .takeaways, .about-card { grid-template-columns: 1fr; }
+      .portrait-wrap { order: -1; }
+      .portrait-frame { max-width: 240px; }
+      .carousel-6 { grid-template-columns: repeat(2, 1fr); }
+      .grid-4 { grid-template-columns: repeat(2, 1fr); }
+    }
+    @media (max-width: 600px) {
+      .nav-menu { gap: 14px; }
+      .nav-pill { display: none; }
+      .carousel-6, .grid-4 { grid-template-columns: 1fr; }
+      .duo-inner-screen { grid-template-columns: 1fr; }
+      .duo-rail, .duo-hinge { display: none; }
+      .cs-block { padding: 20px; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="wrap nav-bar">
+      <a href="#top" class="brand">G Shirisha</a>
+      <ul class="nav-menu">
+        <li><a href="#case-studies">Case Studies</a></li>
+        <li><a href="#work">EdTech &amp; Inclusion</a></li>
+        <li><a href="#skills">Skills</a></li>
+        <li><a href="#about">About</a></li>
+        <li><a href="https://www.linkedin.com/in/g-shirisha-64ab31289/" target="_blank" rel="noopener noreferrer" class="nav-pill">LinkedIn ↗</a></li>
+      </ul>
+    </div>
+  </header>
+
+  <main id="top">
+    <!-- Hero Section with Clean Portrait -->
+    <section class="hero">
+      <div class="wrap hero-grid">
+        <div>
+          <div class="role-pill">
+            <span class="pulse-dot" aria-hidden="true"></span>
+            <span>Product Designer • Accessibility, Multi-Pane UX &amp; AI</span>
+          </div>
+          <h1>Designing accessible products &amp; clear user experiences.</h1>
+          <p>
+            UI/UX Designer focused on error-preventing consumer forms, adaptive dual-screen layouts, WCAG 2.2 accessibility, and human-centered AI—combining an Electrical Engineering background with structured systems thinking.
+          </p>
+          <div class="hero-btns">
+            <a href="#case-studies" class="btn-dark">Explore Case Studies ↓</a>
+            <a href="https://www.linkedin.com/in/g-shirisha-64ab31289/" target="_blank" rel="noopener noreferrer" class="btn-outline">Connect on LinkedIn</a>
+          </div>
+        </div>
+
+        <div class="portrait-wrap">
+          <div class="portrait-frame" id="hero-portrait">
+            <img src="./profile.jpg" alt="G Shirisha — Product Designer" onerror="this.parentElement.classList.add('no-photo')" />
+            <div class="portrait-fallback">
+              <div class="monogram">GS</div>
+              <strong>G Shirisha</strong>
+              <span style="font-size: 0.8rem; color: var(--muted); margin-top: 4px;">Product Designer • Hyderabad</span>
+            </div>
+          </div>
+          <span class="portrait-caption">G Shirisha • Hyderabad, India</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- Case Studies -->
+    <section id="case-studies">
+      <div class="wrap">
+        <div class="sec-head">
+          <div>
+            <span class="sec-kicker">Selected Case Studies</span>
+            <h2 class="sec-title">Screens, Architecture &amp; Design Decisions</h2>
+          </div>
+          <p class="sec-sub">Interactive device screens &amp; visual case studies—all inside one page.</p>
+        </div>
+
+        <!-- 01. IRCTC Passenger Master List -->
+        <article class="cs-block" id="cs-irctc">
+          <div class="cs-top">
+            <div>
+              <div class="tags">
+                <span class="tag indigo">01 • IRCTC Rail Connect</span>
+                <span class="tag">Form Usability</span>
+                <span class="tag">Error Prevention</span>
+              </div>
+              <h3>IRCTC Passenger Master List: Fixing Silent Name Truncation</h3>
+              <p class="cs-brief">
+                <strong>The Problem &amp; Idea:</strong> When saving longer passenger names in the IRCTC Master List, trailing letters clip silently without warning—causing name mismatches against government IDs during rail travel.
+              </p>
+            </div>
+          </div>
+
+          <div class="stage">
+            <div class="stage-label">
+              <span>IRCTC Master List App Screens • Before vs. Redesigned</span>
+            </div>
+
+            <div class="mobile-showcase">
+              <!-- Phone 1: Current IRCTC Screen -->
+              <div>
+                <div class="phone-shell">
+                  <div class="phone-screen">
+                    <div class="status-bar">
+                      <span>9:41</span>
+                      <span>5G • 100%</span>
+                    </div>
+                    <div class="app-bar">
+                      <strong>Add Passenger Details</strong>
+                      <span>Current UI</span>
+                    </div>
+                    <div class="app-body">
+                      <div class="form-group error-ring">
+                        <div class="fg-top">
+                          <span>Passenger Name *</span>
+                          <span>No limit indicator</span>
+                        </div>
+                        <div class="fg-val">
+                          <span class="clipped-text">Gourishetti Shiris</span><span class="missing-ghost">ha</span>
+                        </div>
+                        <div class="fg-hint-bad">Silent truncation: trailing "ha" dropped on save.</div>
+                      </div>
+
+                      <div class="form-row-2">
+                        <div class="mini-field">
+                          <small>Date of Birth</small>
+                          <span>25 Feb 1994</span>
+                        </div>
+                        <div class="mini-field">
+                          <small>Gender</small>
+                          <span>Female</span>
+                        </div>
+                      </div>
+
+                      <div class="saved-list-card">
+                        <small>Saved Master List Card</small>
+                        <strong>GOURISHETTI SHIRIS</strong> • 32 yrs • Lower
+                      </div>
+
+                      <div class="app-cta" style="opacity: 0.85;">Save Passenger</div>
+                    </div>
+                  </div>
+                </div>
+                <div class="phone-caption">
+                  <strong>Before: Silent Character Clipping</strong>
+                  <span>Users only discover missing letters after booking.</span>
+                </div>
+              </div>
+
+              <!-- Phone 2: Redesigned IRCTC Screen -->
+              <div>
+                <div class="phone-shell">
+                  <div class="phone-screen">
+                    <div class="status-bar">
+                      <span>9:41</span>
+                      <span>5G • 100%</span>
+                    </div>
+                    <div class="app-bar">
+                      <strong>Add Passenger Details</strong>
+                      <span>Redesigned</span>
+                    </div>
+                    <div class="app-body">
+                      <div class="form-group valid-ring">
+                        <div class="fg-top">
+                          <span>Passenger Name *</span>
+                          <span style="color: var(--success);">20 / 26 chars</span>
+                        </div>
+                        <div class="fg-val">Gourishetti Shirisha</div>
+                        <div class="fg-hint-good">Matches Govt. ID • Full name preserved.</div>
+                      </div>
+
+                      <div class="form-row-2">
+                        <div class="mini-field">
+                          <small>Date of Birth</small>
+                          <span>25 Feb 1994</span>
+                        </div>
+                        <div class="mini-field">
+                          <small>Gender</small>
+                          <span>Female</span>
+                        </div>
+                      </div>
+
+                      <div class="saved-list-card" style="border-color: #6EE7B7; background: #F9FEFB;">
+                        <small>Ticket Preview Before Saving</small>
+                        <strong>GOURISHETTI SHIRISHA</strong> • Verified
+                      </div>
+
+                      <div class="app-cta">Confirm &amp; Save Passenger</div>
+                    </div>
+                  </div>
+                </div>
+                <div class="phone-caption">
+                  <strong>After: Live Counter &amp; Ticket Preview</strong>
+                  <span>Transparent character boundary + pre-save check.</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="takeaways">
+              <div class="tk-card">
+                <strong>Visibility of System Status</strong>
+                <span>Real-time character count replaces silent backend truncation.</span>
+              </div>
+              <div class="tk-card">
+                <strong>Error Prevention</strong>
+                <span>Pre-save ticket preview catches ID mismatches before Tatkal rush.</span>
+              </div>
+              <div class="tk-card">
+                <strong>Screen Reader Support</strong>
+                <span>Polite <code>aria-live</code> boundary alerts announce character limits clearly.</span>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <!-- 02. LinkedIn on iPhone Duo (Dual-Screen Study) -->
+        <article class="cs-block" id="cs-linkedin">
+          <div class="cs-top">
+            <div>
+              <div class="tags">
+                <span class="tag indigo">02 • LinkedIn on iPhone Duo</span>
+                <span class="tag">Dual-Screen UX</span>
+                <span class="tag">Desk Research &amp; Wireframes</span>
+              </div>
+              <h3>LinkedIn Dual-Screen Compatibility: Adaptive Multi-Pane Layout</h3>
+              <p class="cs-brief">
+                <strong>The Problem &amp; Idea:</strong> Based on desk research into iPhone Duo wide inner display ergonomics, unadapted single-column feeds stretch reading lines and force constant back-tapping. A hinge-safe master-detail split keeps lists and details visible together.
+              </p>
+            </div>
+          </div>
+
+          <div class="stage">
+            <div class="stage-label">
+              <span>iPhone Duo Hardware Ergonomics • Cover Screen vs. Unfolded Dual-Screen</span>
+            </div>
+
+            <div class="duo-showcase">
+              <!-- Outer Cover Screen -->
+              <div>
+                <div class="duo-device" style="height: 100%;">
+                  <div class="duo-cover-screen">
+                    <div class="li-top">
+                      <div class="li-logo">in</div>
+                      <div class="li-search">Search jobs...</div>
+                    </div>
+                    <div class="li-feed-card">
+                      <strong>Product Designer (UX)</strong>
+                      <span>Atypical Advantage • Hyderabad</span>
+                      <span style="margin-top: 6px; color: var(--danger);">Single-pane stack: tapping opens full screen &amp; loses list scroll.</span>
+                    </div>
+                    <div class="li-bottom-nav">
+                      <span>Home</span>
+                      <span>Network</span>
+                      <span style="color: var(--linkedin-blue);">Jobs</span>
+                      <span>Chat</span>
+                    </div>
+                  </div>
+                </div>
+                <div class="phone-caption">
+                  <strong>Folded Cover Screen</strong>
+                  <span>Compact single-column mobile flow.</span>
+                </div>
+              </div>
+
+              <!-- Unfolded Dual-Screen Inner Display -->
+              <div>
+                <div class="duo-device" style="height: 100%;">
+                  <div class="duo-inner-screen">
+                    <div class="duo-rail">
+                      <div class="li-logo">in</div>
+                      <div class="rail-pill">Feed</div>
+                      <div class="rail-pill active">Jobs</div>
+                      <div class="rail-pill">Chat</div>
+                    </div>
+
+                    <div class="duo-pane-left">
+                      <div class="job-row selected">
+                        <strong>Product Designer</strong>
+                        <span>Accessibility Systems • Hyderabad</span>
+                      </div>
+                      <div class="job-row">
+                        <strong>UX Researcher</strong>
+                        <span>EdTech &amp; Inclusion • Remote</span>
+                      </div>
+                      <div class="job-row">
+                        <strong>Design Systems Lead</strong>
+                        <span>Multi-Platform UI • Bengaluru</span>
+                      </div>
+                    </div>
+
+                    <div class="duo-hinge">CENTER FOLD</div>
+
+                    <div class="duo-pane-right">
+                      <div class="job-detail-card">
+                        <div>
+                          <h4>Product Designer — Accessibility</h4>
+                          <p>
+                            Persistent detail pane keeps role requirements, team context, and apply actions visible right beside the scrollable job list without straddling the center fold.
+                          </p>
+                        </div>
+                        <div class="apply-btn">Easy Apply →</div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+                <div class="phone-caption">
+                  <strong>Unfolded iPhone Duo Inner Display</strong>
+                  <span>Left nav rail + master list + center fold gutter + detail pane.</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="takeaways">
+              <div class="tk-card">
+                <strong>Ergonomic Nav Rail</strong>
+                <span>Left rail anchors primary tabs within thumb reach on wide screens.</span>
+              </div>
+              <div class="tk-card">
+                <strong>Fold-Safe Gutter</strong>
+                <span>14px center gutter prevents cards or CTAs from splitting across the crease.</span>
+              </div>
+              <div class="tk-card">
+                <strong>Accessible Focus Order</strong>
+                <span>Predictable Tab order: Nav Rail → Master List → Detail Pane.</span>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <!-- 03. AI & Human Safety (01/06 - 06/06) -->
+        <article class="cs-block" id="cs-ai">
+          <div class="cs-top">
+            <div>
+              <div class="tags">
+                <span class="tag orange">03 • Human-Centered AI</span>
+                <span class="tag">01/06 – 06/06 Visual Story</span>
+                <span class="tag">Ethics &amp; Robotics</span>
+              </div>
+              <h3>Where Should AI Step In? Protecting Human Lives</h3>
+              <p class="cs-brief">
+                <strong>The Idea:</strong> Instead of focusing only on replacing office and design roles, direct robotics, sensors, and automation toward dangerous environments first. <em>(Click any slide to view full size.)</em>
+              </p>
+            </div>
+          </div>
+
+          <div class="stage">
+            <div class="carousel-6">
+              <div class="c-slide" onclick="openLightbox('./ai-1.jpeg', '01/06 — AI Will Replace Jobs. But are we asking it to replace the right ones?')">
+                <div class="c-img">
+                  <img src="./ai-1.jpeg" alt="Slide 01 of 06: AI will replace jobs. But are we asking it to replace the right ones?" />
+                </div>
+                <div class="c-foot">
+                  <strong>The Real Question</strong>
+                  <span>01/06</span>
+                </div>
+              </div>
+
+              <div class="c-slide" onclick="openLightbox('./ai-2.jpeg', '02/06 — We’re afraid of the wrong thing. Designers, developers, layoffs.')">
+                <div class="c-img">
+                  <img src="./ai-2.jpeg" alt="Slide 02 of 06: We are afraid of the wrong thing. Designers, developers, layoffs, constant pressure to keep up." />
+                </div>
+                <div class="c-foot">
+                  <strong>Role Anxiety</strong>
+                  <span>02/06</span>
+                </div>
+              </div>
+
+              <div class="c-slide" onclick="openLightbox('./ai-3.jpeg', '03/06 — Some people risk their lives at work. Drain cleaning, waste management, toxic chemical handling, mining.')">
+                <div class="c-img">
+                  <img src="./ai-3.jpeg" alt="Slide 03 of 06: Some people risk their lives at work. Drain cleaning, waste management, toxic chemical handling, mining." />
+                </div>
+                <div class="c-foot">
+                  <strong>Hazardous Work</strong>
+                  <span>03/06</span>
+                </div>
+              </div>
+
+              <div class="c-slide" onclick="openLightbox('./ai-4.jpeg', '04/06 — This is where AI should step in. Robotics, sensors and automation.')">
+                <div class="c-img">
+                  <img src="./ai-4.jpeg" alt="Slide 04 of 06: This is where AI should step in. Robotics, sensors and automation could reduce human exposure to dangerous environments." />
+                </div>
+                <div class="c-foot">
+                  <strong>Robotics &amp; Sensors</strong>
+                  <span>04/06</span>
+                </div>
+              </div>
+
+              <div class="c-slide" onclick="openLightbox('./ai-5.jpeg', '05/06 — Let’s redirect our innovation. Build technology that takes people out of life-threatening tasks.')">
+                <div class="c-img">
+                  <img src="./ai-5.jpeg" alt="Slide 05 of 06: Let us redirect our innovation. Build technology that takes people out of life-threatening tasks, not just out of office jobs." />
+                </div>
+                <div class="c-foot">
+                  <strong>Redirect Innovation</strong>
+                  <span>05/06</span>
+                </div>
+              </div>
+
+              <div class="c-slide" onclick="openLightbox('./ai-6.jpeg', '06/06 — AI should protect human lives. Not just replace human intelligence.')">
+                <div class="c-img">
+                  <img src="./ai-6.jpeg" alt="Slide 06 of 06: AI should protect human lives. Not just replace human intelligence." />
+                </div>
+                <div class="c-foot">
+                  <strong>Protect Human Lives</strong>
+                  <span>06/06</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="takeaways">
+              <div class="tk-card">
+                <strong>Designer Stance</strong>
+                <span>AI should amplify human craft and cut physical harm—not erase empathy.</span>
+              </div>
+              <div class="tk-card">
+                <strong>High-Risk Priorities</strong>
+                <span>Drain cleaning, waste, toxic chemicals &amp; mining need automation first.</span>
+              </div>
+              <div class="tk-card">
+                <strong>Visual Narrative</strong>
+                <span>6 square cards pacing from industry anxiety to human protection.</span>
+              </div>
+            </div>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- Accessible EdTech & Inclusion -->
+    <section id="work">
+      <div class="wrap">
+        <div class="sec-head">
+          <div>
+            <span class="sec-kicker">Atypical Advantage</span>
+            <h2 class="sec-title">Accessible EdTech &amp; Inclusion</h2>
+          </div>
+          <p class="sec-sub">Pre-pilot inclusive learning interfaces and disability sensitization sessions.</p>
+        </div>
+
+        <div class="grid-2">
+          <div class="card">
+            <span class="tag indigo">WCAG 2.2 • Pre-Pilot</span>
+            <h3>Accessible LMS &amp; Visual Language Flows</h3>
+            <p>
+              Learner and educator flows for Deaf, Hard-of-Hearing, and visually impaired users with clear focus rings, visual anchors, and multi-stage stroke-tracing UI.
+            </p>
+            <div class="chips">
+              <span>NVDA / JAWS</span>
+              <span>WCAG 2.2</span>
+              <span>Magnific AI</span>
+              <span>Stroke Tracing</span>
+            </div>
+          </div>
+
+          <div class="card">
+            <span class="tag orange">Facilitation</span>
+            <h3>Inclusion &amp; Sensitization Workshops</h3>
+            <p>
+              Hosted enterprise sensitization booths with Deaf and visually impaired artists and talent to bring lived accessibility empathy into product design.
+            </p>
+            <div class="chips">
+              <span>Workshop Host</span>
+              <span>Co-Creation</span>
+              <span>Assistive Empathy</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Skills -->
+    <section id="skills">
+      <div class="wrap">
+        <div class="sec-head">
+          <div>
+            <span class="sec-kicker">Toolkit</span>
+            <h2 class="sec-title">Skills &amp; Stack</h2>
+          </div>
+        </div>
+
+        <div class="grid-4">
+          <div class="skill-box">
+            <h3>Product Design</h3>
+            <ul>
+              <li>Figma &amp; Design Systems</li>
+              <li>Wireframing &amp; Flows</li>
+              <li>Responsive &amp; Dual-Screen UI</li>
+              <li>UX Audits</li>
+            </ul>
+          </div>
+          <div class="skill-box">
+            <h3>Accessibility</h3>
+            <ul>
+              <li>WCAG 2.2 AA / AAA</li>
+              <li>Screen Reader Testing</li>
+              <li>Keyboard &amp; Switch UX</li>
+              <li>Accessibility QA</li>
+            </ul>
+          </div>
+          <div class="skill-box">
+            <h3>AI Workflows</h3>
+            <ul>
+              <li>Figma Make &amp; Lovable</li>
+              <li>Claude &amp; Claude Design</li>
+              <li>Magnific AI</li>
+              <li>Prompting &amp; AI Agents</li>
+            </ul>
+          </div>
+          <div class="skill-box">
+            <h3>Process</h3>
+            <ul>
+              <li>Certified Scrum Master (CSM)</li>
+              <li>Inclusion Facilitation</li>
+              <li>Dev Handoff</li>
+              <li>Usability Testing</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- About -->
+    <section id="about">
+      <div class="wrap">
+        <div class="sec-head">
+          <div>
+            <span class="sec-kicker">Background</span>
+            <h2 class="sec-title">About</h2>
+          </div>
+        </div>
+
+        <div class="about-card">
+          <div>
+            <p>
+              I'm <strong>G Shirisha</strong>, a Product Designer in Hyderabad with an <strong>Electrical Engineering</strong> degree from Osmania University—bringing structured systems thinking and accessibility clarity to every interface.
+            </p>
+            <p>
+              At <strong>Atypical Advantage</strong>, I design pre-pilot inclusive learning experiences and host corporate disability sensitization workshops.
+            </p>
+          </div>
+          <div class="meta-list">
+            <div class="meta-cell">
+              <span>Location</span>
+              <strong>Hyderabad, India</strong>
+            </div>
+            <div class="meta-cell">
+              <span>Credentials</span>
+              <strong>B.E. Electrical Engg (Osmania Univ.) • CSM • AI Agents (Mercor)</strong>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="wrap foot-bar">
+      <div class="foot-nav">
+        <a href="#case-studies">Case Studies</a>
+        <a href="#work">EdTech &amp; Inclusion</a>
+        <a href="#skills">Skills</a>
+        <a href="#about">About</a>
+        <a href="https://www.linkedin.com/in/g-shirisha-64ab31289/" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+      </div>
+      <span>© 2026 G Shirisha</span>
+    </div>
+  </footer>
+
+  <!-- Lightbox Modal -->
+  <div id="lightbox" class="lightbox" role="dialog" aria-modal="true" aria-label="Slide preview" onclick="closeLightbox()">
+    <div class="lightbox-inner" onclick="event.stopPropagation()">
+      <img id="lb-img" src="" alt="" />
+      <div class="lightbox-bar">
+        <span id="lb-caption"></span>
+        <button type="button" class="close-lb" onclick="closeLightbox()">Close ✕</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    function openLightbox(src, caption) {
+      const lb = document.getElementById('lightbox');
+      document.getElementById('lb-img').src = src;
+      document.getElementById('lb-caption').textContent = caption;
+      lb.classList.add('open');
+    }
+    function closeLightbox() {
+      document.getElementById('lightbox').classList.remove('open');
+    }
+    document.addEventListener('keydown', function (e) {
+      if (e.key === 'Escape') closeLightbox();
+    });
+  </script>
+</body>
+</html>
