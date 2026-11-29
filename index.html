@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>G Shirisha — Product Designer</title>
-  <meta name="description" content="Product Designer specializing in WCAG 2.2-compliant learning platforms, inclusive UX systems, and AI-assisted design workflows." />
+  <meta name="description" content="Product Designer specializing in WCAG 2.2-compliant learning platforms, adaptive multi-pane UX, form usability, and human-centered AI workflows." />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Plus+Jakarta+Sans:wght@600;700&display=swap" rel="stylesheet" />
@@ -18,12 +18,21 @@
       --text-muted: #71717A;
       --accent: #3730A3;
       --accent-soft: #EEF2FF;
+      --warm-accent: #C2410C;
+      --warm-soft: #FFF7ED;
+      --danger-bg: #FEF2F2;
+      --danger-border: #FECACA;
+      --danger-text: #991B1B;
+      --success-bg: #ECFDF5;
+      --success-border: #A7F3D0;
+      --success-text: #065F46;
       --border: #E4E4E7;
       --border-hover: #C7D2FE;
+      --radius-sm: 8px;
       --radius-md: 12px;
       --radius-lg: 16px;
       --shadow-sm: 0 1px 3px rgba(24, 24, 27, 0.04), 0 1px 2px rgba(24, 24, 27, 0.02);
-      --shadow-md: 0 10px 25px -5px rgba(24, 24, 27, 0.06), 0 4px 10px -2px rgba(24, 24, 27, 0.03);
+      --shadow-md: 0 12px 28px -6px rgba(24, 24, 27, 0.07), 0 4px 10px -2px rgba(24, 24, 27, 0.03);
     }
 
     * { box-sizing: border-box; margin: 0; padding: 0; }
@@ -36,13 +45,14 @@
       -webkit-font-smoothing: antialiased;
     }
     a { color: inherit; text-decoration: none; }
-    button { font-family: inherit; cursor: pointer; border: none; background: none; }
+    button { font-family: inherit; cursor: pointer; border: none; background: none; color: inherit; }
     a:focus-visible, button:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-radius: 4px; }
-    .container { max-width: 1040px; margin: 0 auto; padding: 0 24px; }
+    .container { max-width: 1080px; margin: 0 auto; padding: 0 24px; }
 
+    /* Header */
     header {
       position: sticky; top: 0; z-index: 50;
-      background: rgba(250, 249, 246, 0.9);
+      background: rgba(250, 249, 246, 0.92);
       backdrop-filter: blur(12px);
       border-bottom: 1px solid var(--border);
     }
@@ -58,6 +68,7 @@
     }
     .nav-cta:hover { border-color: var(--accent); color: var(--accent); }
 
+    /* Hero */
     .hero { padding: 88px 0 72px; border-bottom: 1px solid var(--border); }
     .status-pill {
       display: inline-flex; align-items: center; gap: 8px;
@@ -69,11 +80,11 @@
     .status-dot { width: 7px; height: 7px; border-radius: 50%; background: var(--accent); }
     .hero h1 {
       font-family: 'Plus Jakarta Sans', sans-serif;
-      font-size: clamp(2.2rem, 4.5vw, 3.15rem);
+      font-size: clamp(2.2rem, 4.5vw, 3.2rem);
       font-weight: 700; line-height: 1.15; letter-spacing: -0.025em;
-      max-width: 760px; margin-bottom: 20px;
+      max-width: 780px; margin-bottom: 20px;
     }
-    .hero p { font-size: 1.1rem; color: var(--text-secondary); max-width: 640px; margin-bottom: 30px; line-height: 1.7; }
+    .hero p { font-size: 1.1rem; color: var(--text-secondary); max-width: 660px; margin-bottom: 30px; line-height: 1.7; }
     .hero-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 14px; }
     .btn-primary {
       display: inline-flex; align-items: center; gap: 8px;
@@ -90,73 +101,166 @@
     }
     .btn-secondary:hover { border-color: var(--text-primary); }
 
+    /* Sections */
     section { padding: 84px 0; border-bottom: 1px solid var(--border); }
     .section-header { display: flex; flex-direction: column; gap: 8px; margin-bottom: 44px; }
     .section-eyebrow { font-size: 0.8rem; font-weight: 600; text-transform: uppercase; letter-spacing: 0.08em; color: var(--accent); }
     .section-title { font-family: 'Plus Jakarta Sans', sans-serif; font-size: 1.75rem; font-weight: 700; letter-spacing: -0.02em; }
-    .section-subtitle { font-size: 1rem; color: var(--text-secondary); max-width: 620px; }
+    .section-subtitle { font-size: 1rem; color: var(--text-secondary); max-width: 660px; }
 
-    .case-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 28px; }
-    .case-card {
+    /* Case Study Cards */
+    .case-stack { display: flex; flex-direction: column; gap: 36px; }
+    .case-article {
       background: var(--bg-surface); border: 1px solid var(--border);
-      border-radius: var(--radius-lg); padding: 28px;
-      display: flex; flex-direction: column; justify-content: space-between;
+      border-radius: var(--radius-lg); padding: 32px;
       box-shadow: var(--shadow-sm);
-      transition: border-color 0.2s ease, box-shadow 0.2s ease;
     }
-    .case-card:hover { border-color: var(--border-hover); box-shadow: var(--shadow-md); }
+    .case-top {
+      display: flex; justify-content: space-between; align-items: flex-start;
+      flex-wrap: wrap; gap: 16px; margin-bottom: 18px;
+    }
+    .case-tags { display: flex; flex-wrap: wrap; gap: 8px; }
+    .tag {
+      font-size: 0.75rem; font-weight: 500; color: var(--text-secondary);
+      background: var(--bg-subtle); padding: 4px 10px; border-radius: 6px;
+    }
+    .tag.accent { background: var(--accent-soft); color: var(--accent); }
+    .tag.warm { background: var(--warm-soft); color: var(--warm-accent); }
 
-    .case-preview {
+    .case-article h3 {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 1.4rem; font-weight: 700; letter-spacing: -0.015em;
+      margin-bottom: 10px;
+    }
+    .case-summary { font-size: 0.98rem; color: var(--text-secondary); max-width: 780px; margin-bottom: 24px; }
+
+    /* Screen Comparison & Interactive Tabs inside Case Studies */
+    .screen-stage {
       background: var(--bg-subtle); border: 1px solid var(--border);
-      border-radius: var(--radius-md); padding: 18px; margin-bottom: 20px;
+      border-radius: var(--radius-md); padding: 22px; margin-bottom: 22px;
     }
-    .ui-chip-row { display: flex; justify-content: space-between; align-items: center; font-size: 0.75rem; margin-bottom: 10px; }
-    .ui-badge { background: var(--bg-surface); border: 1px solid var(--border); padding: 2px 8px; border-radius: 6px; font-weight: 500; color: var(--text-secondary); }
-    .ui-badge.highlight { background: var(--accent-soft); border-color: #C7D2FE; color: var(--accent); }
-    .ui-mock-box { background: var(--bg-surface); border: 1px solid var(--border); border-radius: 8px; padding: 12px 14px; font-size: 0.825rem; }
-    .ui-mock-title { font-weight: 600; color: var(--text-primary); margin-bottom: 3px; }
-    .ui-mock-sub { color: var(--text-secondary); font-size: 0.78rem; }
-
-    .case-tags { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 12px; }
-    .tag { font-size: 0.75rem; font-weight: 500; color: var(--text-secondary); background: var(--bg-subtle); padding: 4px 10px; border-radius: 6px; }
-    .case-card h3 { font-family: 'Plus Jakarta Sans', sans-serif; font-size: 1.18rem; font-weight: 700; line-height: 1.35; letter-spacing: -0.01em; margin-bottom: 10px; }
-    .case-card p { font-size: 0.93rem; color: var(--text-secondary); margin-bottom: 20px; line-height: 1.6; }
-
-    .toggle-btn {
-      display: inline-flex; align-items: center; gap: 6px;
-      font-size: 0.88rem; font-weight: 600; color: var(--accent);
-      padding: 6px 0;
+    .stage-bar {
+      display: flex; justify-content: space-between; align-items: center;
+      flex-wrap: wrap; gap: 12px; margin-bottom: 18px;
     }
-    .toggle-btn:hover { text-decoration: underline; }
-
-    .case-drawer {
-      display: none;
-      margin-top: 18px;
-      padding-top: 18px;
-      border-top: 1px dashed var(--border);
-      font-size: 0.88rem;
-      color: var(--text-secondary);
+    .stage-label { font-size: 0.78rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.06em; color: var(--text-muted); }
+    .tab-group { display: inline-flex; background: var(--bg-surface); border: 1px solid var(--border); border-radius: 8px; padding: 3px; gap: 4px; }
+    .tab-btn {
+      padding: 6px 12px; border-radius: 6px; font-size: 0.8rem; font-weight: 600;
+      color: var(--text-secondary); transition: background 0.15s ease, color 0.15s ease;
     }
-    .case-drawer.open { display: block; }
-    .case-drawer h4 { font-family: 'Plus Jakarta Sans', sans-serif; font-size: 0.9rem; font-weight: 700; color: var(--text-primary); margin: 12px 0 6px; }
-    .case-drawer h4:first-child { margin-top: 0; }
-    .case-drawer ul { margin-left: 18px; }
-    .case-drawer li { margin-bottom: 6px; }
+    .tab-btn.active { background: var(--accent); color: #FFFFFF; }
 
-    .work-divider {
-      margin: 52px 0 28px;
-      padding-top: 28px;
+    .two-col-screens { display: grid; grid-template-columns: repeat(2, 1fr); gap: 18px; }
+    .screen-mock {
+      background: var(--bg-surface); border: 1px solid var(--border);
+      border-radius: var(--radius-md); padding: 18px;
+    }
+    .screen-mock.issue { border-color: var(--danger-border); }
+    .screen-mock.solution { border-color: var(--success-border); }
+    .mock-header {
+      display: flex; justify-content: space-between; align-items: center;
+      padding-bottom: 10px; margin-bottom: 14px; border-bottom: 1px solid var(--border);
+      font-size: 0.78rem; font-weight: 600;
+    }
+    .pill-bad { background: var(--danger-bg); color: var(--danger-text); padding: 2px 8px; border-radius: 999px; font-size: 0.72rem; }
+    .pill-good { background: var(--success-bg); color: var(--success-text); padding: 2px 8px; border-radius: 999px; font-size: 0.72rem; }
+
+    .field-box {
+      background: var(--bg-canvas); border: 1px solid var(--border);
+      border-radius: var(--radius-sm); padding: 10px 12px; margin-bottom: 10px;
+    }
+    .field-label { font-size: 0.7rem; text-transform: uppercase; letter-spacing: 0.05em; color: var(--text-muted); margin-bottom: 4px; }
+    .field-val { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 0.86rem; font-weight: 600; color: var(--text-primary); }
+    .helper-bad { font-size: 0.78rem; color: var(--danger-text); }
+    .helper-good { font-size: 0.78rem; color: var(--success-text); }
+
+    /* Dual-Screen Mockup */
+    .dual-wireframe {
+      display: grid; grid-template-columns: 54px 1fr 12px 1.25fr;
+      background: var(--bg-canvas); border: 1px solid var(--border);
+      border-radius: var(--radius-sm); min-height: 190px; overflow: hidden;
+    }
+    .dw-rail {
+      background: var(--bg-surface); border-right: 1px solid var(--border);
+      display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 10px; padding: 8px 4px;
+      font-size: 0.68rem; color: var(--text-muted);
+    }
+    .dw-slot { width: 22px; height: 22px; border-radius: 6px; background: var(--bg-subtle); border: 1px solid var(--border); }
+    .dw-slot.active { background: var(--accent-soft); border-color: var(--accent); }
+    .dw-pane { padding: 12px; display: flex; flex-direction: column; gap: 8px; }
+    .dw-hinge {
+      background: repeating-linear-gradient(45deg, #E4E4E7, #E4E4E7 3px, #F4F4F5 3px, #F4F4F5 6px);
+      border-left: 1px solid var(--border); border-right: 1px solid var(--border);
+    }
+    .dw-item {
+      background: var(--bg-surface); border: 1px solid var(--border);
+      border-radius: 6px; padding: 8px 10px; font-size: 0.76rem;
+    }
+    .dw-item.selected { background: var(--accent-soft); border-color: var(--accent); }
+    .dw-item strong { display: block; color: var(--text-primary); font-size: 0.78rem; }
+    .dw-item span { color: var(--text-secondary); font-size: 0.72rem; }
+
+    /* Carousel Story Progression (01/06 to 06/06) */
+    .story-grid {
+      display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px;
+    }
+    .slide-card {
+      background: var(--bg-surface); border: 1px solid var(--border);
+      border-radius: var(--radius-md); padding: 16px;
+      display: flex; flex-direction: column; gap: 8px;
+    }
+    .slide-num {
+      display: inline-block; width: fit-content;
+      background: var(--warm-accent); color: #FFFFFF;
+      font-size: 0.72rem; font-weight: 700; padding: 2px 8px; border-radius: 4px;
+    }
+    .slide-card h4 { font-family: 'Plus Jakarta Sans', sans-serif; font-size: 0.92rem; font-weight: 700; line-height: 1.3; }
+    .slide-card p { font-size: 0.82rem; color: var(--text-secondary); line-height: 1.5; margin: 0; }
+
+    /* Expandable Deep-Dive Sections */
+    .deep-toggle {
+      display: inline-flex; align-items: center; gap: 8px;
+      padding: 9px 16px; border-radius: 999px;
+      background: var(--accent-soft); color: var(--accent);
+      font-size: 0.86rem; font-weight: 600;
+      transition: background 0.15s ease;
+    }
+    .deep-toggle:hover { background: #E0E7FF; }
+
+    .deep-content {
+      display: none; margin-top: 22px; padding-top: 22px;
       border-top: 1px solid var(--border);
-      display: flex; justify-content: space-between; align-items: baseline; flex-wrap: wrap; gap: 8px;
     }
-    .work-divider h3 { font-family: 'Plus Jakarta Sans', sans-serif; font-size: 1.25rem; font-weight: 700; }
-    .work-divider span { font-size: 0.875rem; color: var(--text-muted); }
+    .deep-content.open { display: block; }
+    .process-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; margin-top: 12px; }
+    .process-box {
+      background: var(--bg-canvas); border: 1px solid var(--border);
+      border-radius: var(--radius-md); padding: 18px;
+    }
+    .process-box h4 { font-family: 'Plus Jakarta Sans', sans-serif; font-size: 0.95rem; font-weight: 700; margin-bottom: 8px; }
+    .process-box p, .process-box li { font-size: 0.86rem; color: var(--text-secondary); line-height: 1.6; }
+    .process-box ul { margin-left: 16px; }
+    .process-box li { margin-bottom: 6px; }
 
+    /* Two-up Secondary Work */
+    .two-col-cards { display: grid; grid-template-columns: repeat(2, 1fr); gap: 24px; }
+    .mini-card {
+      background: var(--bg-surface); border: 1px solid var(--border);
+      border-radius: var(--radius-lg); padding: 26px; box-shadow: var(--shadow-sm);
+    }
+    .mini-card h3 { font-family: 'Plus Jakarta Sans', sans-serif; font-size: 1.15rem; font-weight: 700; margin: 10px 0 8px; }
+    .mini-card p { font-size: 0.92rem; color: var(--text-secondary); margin-bottom: 14px; }
+    .mini-card ul { margin-left: 18px; font-size: 0.88rem; color: var(--text-secondary); }
+    .mini-card li { margin-bottom: 6px; }
+
+    /* Skills */
     .skills-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 24px; }
     .skill-group { background: var(--bg-surface); border: 1px solid var(--border); border-radius: var(--radius-md); padding: 22px; }
     .skill-group h3 { font-family: 'Plus Jakarta Sans', sans-serif; font-size: 0.95rem; font-weight: 700; margin-bottom: 14px; }
     .skill-list { list-style: none; display: flex; flex-direction: column; gap: 8px; font-size: 0.88rem; color: var(--text-secondary); }
 
+    /* About */
     .about-layout { display: grid; grid-template-columns: 1.4fr 1fr; gap: 48px; align-items: start; }
     .about-copy p { color: var(--text-secondary); margin-bottom: 18px; font-size: 1rem; line-height: 1.75; }
     .about-copy strong { color: var(--text-primary); font-weight: 600; }
@@ -169,23 +273,27 @@
     .meta-value a { color: var(--accent); }
     .meta-value a:hover { text-decoration: underline; }
 
+    /* Footer */
     footer { padding: 52px 0; }
     .footer-inner { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 20px; }
     .footer-links { display: flex; flex-wrap: wrap; gap: 24px; font-size: 0.9rem; font-weight: 500; color: var(--text-secondary); }
     .footer-links a:hover { color: var(--accent); }
     .copyright { font-size: 0.85rem; color: var(--text-muted); }
 
-    @media (max-width: 860px) {
-      .case-grid { grid-template-columns: 1fr; }
+    @media (max-width: 900px) {
+      .two-col-screens, .two-col-cards, .process-grid, .about-layout { grid-template-columns: 1fr; }
+      .story-grid { grid-template-columns: repeat(2, 1fr); }
       .skills-grid { grid-template-columns: repeat(2, 1fr); }
-      .about-layout { grid-template-columns: 1fr; gap: 32px; }
     }
-    @media (max-width: 560px) {
-      nav ul { gap: 16px; }
+    @media (max-width: 600px) {
+      nav ul { gap: 14px; }
       .nav-cta { display: none; }
-      .skills-grid { grid-template-columns: 1fr; }
+      .story-grid, .skills-grid { grid-template-columns: 1fr; }
+      .dual-wireframe { grid-template-columns: 1fr; }
+      .dw-rail, .dw-hinge { display: none; }
       .hero { padding: 64px 0 56px; }
       section { padding: 64px 0; }
+      .case-article { padding: 22px; }
     }
   </style>
 </head>
@@ -196,6 +304,7 @@
       <nav aria-label="Primary Navigation">
         <ul>
           <li><a href="#case-studies">Case Studies</a></li>
+          <li><a href="#work">Product &amp; Inclusion</a></li>
           <li><a href="#skills">Skills</a></li>
           <li><a href="#about">About</a></li>
           <li><a href="https://www.linkedin.com/in/g-shirisha-64ab31289/" target="_blank" rel="noopener noreferrer" class="nav-cta">LinkedIn ↗</a></li>
@@ -205,191 +314,292 @@
   </header>
 
   <main id="top">
+    <!-- Hero -->
     <section class="hero">
       <div class="container">
         <div class="status-pill">
           <span class="status-dot" aria-hidden="true"></span>
-          <span>Product Designer • Accessibility &amp; AI Workflows</span>
+          <span>Product Designer • Accessibility, Adaptive UX &amp; Human-Centered AI</span>
         </div>
         <h1>Designing accessible products &amp; clear user experiences.</h1>
         <p>
-          UI/UX Designer specializing in WCAG 2.2-compliant learning platforms, adaptive multi-screen layouts, and everyday usability improvements. Combining an Electrical Engineering background with structured systems thinking and AI-assisted prototyping.
+          UI/UX Designer specializing in WCAG 2.2-compliant learning platforms, adaptive multi-pane interfaces, error-preventing form flows, and responsible AI workflows—grounded in an Electrical Engineering foundation and real-world accessibility work.
         </p>
         <div class="hero-actions">
-          <a href="#case-studies" class="btn-primary">Explore Case Studies ↓</a>
+          <a href="#case-studies" class="btn-primary">Explore Full Case Studies ↓</a>
           <a href="https://www.linkedin.com/in/g-shirisha-64ab31289/" target="_blank" rel="noopener noreferrer" class="btn-secondary">Connect on LinkedIn</a>
         </div>
       </div>
     </section>
 
+    <!-- Deep-Dive Case Studies -->
     <section id="case-studies">
       <div class="container">
         <div class="section-header">
-          <span class="section-eyebrow">UX Research &amp; Systems</span>
-          <h2 class="section-title">Case Studies</h2>
+          <span class="section-eyebrow">Detailed Case Studies</span>
+          <h2 class="section-title">UX Investigations, Screens &amp; Design Thinking</h2>
           <p class="section-subtitle">
-            Expand any case study below to view the problem findings, UX analysis, and proposed interface improvements right on this page.
+            Everything lives right here on this page—problem discovery, interface screen comparisons, step-by-step design decisions, and accessibility checks.
           </p>
         </div>
 
-        <div class="case-grid">
-          <!-- Case Study 1: IRCTC Missing Letters -->
-          <article class="case-card">
-            <div>
-              <div class="case-preview" aria-hidden="true">
-                <div class="ui-chip-row">
-                  <span class="ui-badge">UX Audit &amp; Redesign</span>
-                  <span class="ui-badge highlight">Input Truncation Fix</span>
+        <div class="case-stack">
+          <!-- CASE STUDY 1: IRCTC -->
+          <article class="case-article" id="irctc-study">
+            <div class="case-top">
+              <div>
+                <div class="case-tags">
+                  <span class="tag accent">UX Case Study</span>
+                  <span class="tag">Form Usability</span>
+                  <span class="tag">Error Prevention</span>
                 </div>
-                <div class="ui-mock-box">
-                  <div class="ui-mock-title">IRCTC Passenger Master List</div>
-                  <div class="ui-mock-sub">Resolving silent character truncation &amp; missing letters in saved passenger names.</div>
-                </div>
-              </div>
-              <div class="case-tags">
-                <span class="tag">Form Usability</span>
-                <span class="tag">Error Prevention</span>
-              </div>
-              <h3>IRCTC Passenger Master List: Missing Letters &amp; Silent Truncation</h3>
-              <p>
-                Investigated character-limit clipping in the IRCTC Master List flow that drops trailing letters from passenger names without warning.
-              </p>
-            </div>
-
-            <div>
-              <button type="button" class="toggle-btn" aria-expanded="false" aria-controls="drawer-irctc" onclick="toggleDrawer('drawer-irctc', this)">
-                Read Case Study Details +
-              </button>
-              <div id="drawer-irctc" class="case-drawer">
-                <h4>Problem</h4>
-                <p>Longer passenger names in the Master List hit character limits or clip silently during save/autofill, creating mismatches against government IDs during rail ticket checks.</p>
-                <h4>UX Improvements</h4>
-                <ul>
-                  <li><strong>Live Character Counter:</strong> Shows exact character count and limit before input is cut off.</li>
-                  <li><strong>Inline Guidance:</strong> Explains naming/initial conventions clearly instead of failing silently.</li>
-                  <li><strong>Final String Preview:</strong> Displays the exact formatted passenger name prior to saving.</li>
-                </ul>
+                <h3>01. IRCTC Passenger Master List: Fixing Missing Letters &amp; Silent Truncation</h3>
               </div>
             </div>
-          </article>
+            <p class="case-summary">
+              <strong>The Idea &amp; Observation:</strong> When saving longer passenger names in the IRCTC Master List for rail bookings, characters can drop or clip silently without warning. During time-sensitive bookings, passengers rely on saved entries and risk ticket-to-ID mismatches if trailing letters vanish.
+            </p>
 
-          <!-- Case Study 2: LinkedIn Dual-Screen -->
-          <article class="case-card">
-            <div>
-              <div class="case-preview" aria-hidden="true">
-                <div class="ui-chip-row">
-                  <span class="ui-badge">Adaptive Layout</span>
-                  <span class="ui-badge highlight">Multi-Pane UX</span>
+            <!-- Screen Comparison -->
+            <div class="screen-stage">
+              <div class="stage-bar">
+                <span class="stage-label">Screen Comparison • Master List Name Input</span>
+              </div>
+              <div class="two-col-screens">
+                <div class="screen-mock issue">
+                  <div class="mock-header">
+                    <span>Current Flow Screen</span>
+                    <span class="pill-bad">Silent Clipping Risk</span>
+                  </div>
+                  <div class="field-box">
+                    <div class="field-label">Saved Passenger Name</div>
+                    <div class="field-val">GOURISHETTI SHIRIS</div>
+                  </div>
+                  <p class="helper-bad">No character counter, no limit indicator, and clipped name preview—users only notice missing letters after booking or ID verification.</p>
                 </div>
-                <div class="ui-mock-box">
-                  <div class="ui-mock-title">LinkedIn Dual-Screen Display Study</div>
-                  <div class="ui-mock-sub">Master-detail pane architecture &amp; hinge-aware ergonomics for wide inner displays.</div>
+
+                <div class="screen-mock solution">
+                  <div class="mock-header">
+                    <span>Redesigned Flow Screen</span>
+                    <span class="pill-good">Transparent &amp; Guided</span>
+                  </div>
+                  <div class="field-box">
+                    <div class="field-label">Passenger Name (20 / 30 chars)</div>
+                    <div class="field-val">GOURISHETTI SHIRISHA</div>
+                  </div>
+                  <p class="helper-good">Live counter, clear character boundary notice, initials/ID guidance, and exact ticket-name preview before saving.</p>
                 </div>
               </div>
-              <div class="case-tags">
-                <span class="tag">Desk Research</span>
-                <span class="tag">Dual-Screen UX</span>
-              </div>
-              <h3>LinkedIn Dual-Screen Compatibility &amp; Multi-Pane Layout</h3>
-              <p>
-                Evaluated single-column stretching and back-and-forth navigation friction on wide dual-screen displays, proposing a master-detail pane structure.
-              </p>
             </div>
 
-            <div>
-              <button type="button" class="toggle-btn" aria-expanded="false" aria-controls="drawer-linkedin" onclick="toggleDrawer('drawer-linkedin', this)">
-                Read Case Study Details +
-              </button>
-              <div id="drawer-linkedin" class="case-drawer">
-                <h4>Problem</h4>
-                <p>Single-column mobile feeds stretched across wide inner screens either create overly wide reading lines or waste space while forcing repeated back-navigation in Jobs and Messaging.</p>
-                <h4>UX Improvements</h4>
-                <ul>
-                  <li><strong>Master-Detail Split:</strong> Keeps lists (jobs or conversations) on one side and details on the other.</li>
-                  <li><strong>Hinge-Safe Gutters:</strong> Keeps cards and controls clear of the center fold/seam.</li>
-                  <li><strong>Predictable Focus Order:</strong> Maintains logical keyboard and screen-reader tab flow across panes.</li>
-                </ul>
-              </div>
-            </div>
-          </article>
-        </div>
+            <button type="button" class="deep-toggle" aria-expanded="false" aria-controls="deep-irctc" onclick="toggleSection('deep-irctc', this)">
+              Show Full Design Process, Rationale &amp; Accessibility +
+            </button>
 
-        <div class="work-divider">
-          <h3>Pre-Pilot Product Work &amp; Inclusion Facilitation</h3>
-          <span>Atypical Advantage • Accessibility &amp; EdTech</span>
-        </div>
-
-        <div class="case-grid">
-          <!-- Work 3: Accessible LMS -->
-          <article class="case-card">
-            <div>
-              <div class="case-preview" aria-hidden="true">
-                <div class="ui-chip-row">
-                  <span class="ui-badge">WCAG 2.2 AAA</span>
-                  <span class="ui-badge highlight">Contrast 7.2:1</span>
+            <div id="deep-irctc" class="deep-content">
+              <div class="process-grid">
+                <div class="process-box">
+                  <h4>1. Problem &amp; Root Cause</h4>
+                  <p>
+                    Long names or paste/input length boundaries in high-pressure booking tools fail silently if the interface does not communicate field limits in real time. Users assume whatever appears while typing is safely stored.
+                  </p>
                 </div>
-                <div class="ui-mock-box">
-                  <div class="ui-mock-title">Accessible LMS • Learner Hub</div>
-                  <div class="ui-mock-sub">Screen reader Aria-Live synced • Predictable keyboard &amp; switch navigation.</div>
+                <div class="process-box">
+                  <h4>2. How I Designed the Solution</h4>
+                  <ul>
+                    <li>Added a real-time character counter next to the input label.</li>
+                    <li>Introduced helper copy clarifying how names appear on rail tickets vs. IDs.</li>
+                    <li>Added a pre-save summary check so users verify the exact saved string.</li>
+                  </ul>
                 </div>
-              </div>
-              <div class="case-tags">
-                <span class="tag">Accessibility</span>
-                <span class="tag">EdTech</span>
-              </div>
-              <h3>Accessible Learning Management System: Core Learner Flows</h3>
-              <p>
-                Designed pre-pilot learner and educator interfaces for Deaf, Hard-of-Hearing, and visually impaired users with high-contrast tokens and screen-reader validation.
-              </p>
-            </div>
-
-            <div>
-              <button type="button" class="toggle-btn" aria-expanded="false" aria-controls="drawer-lms" onclick="toggleDrawer('drawer-lms', this)">
-                Read Overview +
-              </button>
-              <div id="drawer-lms" class="case-drawer">
-                <h4>Focus &amp; Validation</h4>
-                <ul>
-                  <li>Structured clean learner flows with visible keyboard focus rings and zero color-only cues.</li>
-                  <li>Tested with screen reader workflows (NVDA/JAWS) and verified WCAG 2.2 contrast ratios (7:1+).</li>
-                </ul>
+                <div class="process-box">
+                  <h4>3. Accessibility &amp; Edge Cases</h4>
+                  <ul>
+                    <li>Paired limit alerts with <code>aria-live</code> announcements for screen readers rather than color alone.</li>
+                    <li>Ensured high-contrast error/warning states and clear focus indicators on mobile and desktop.</li>
+                  </ul>
+                </div>
               </div>
             </div>
           </article>
 
-          <!-- Work 4: Assistive Language & Inclusion -->
-          <article class="case-card">
-            <div>
-              <div class="case-preview" aria-hidden="true">
-                <div class="ui-chip-row">
-                  <span class="ui-badge">Visual Learning</span>
-                  <span class="ui-badge highlight">Inclusion Workshops</span>
+          <!-- CASE STUDY 2: LINKEDIN DUAL-SCREEN -->
+          <article class="case-article" id="linkedin-study">
+            <div class="case-top">
+              <div>
+                <div class="case-tags">
+                  <span class="tag accent">Adaptive UX Case Study</span>
+                  <span class="tag">Dual-Screen Layout</span>
+                  <span class="tag">Desk Research &amp; Wireframes</span>
                 </div>
-                <div class="ui-mock-box">
-                  <div class="ui-mock-title">Visual Language UX &amp; Sensitization</div>
-                  <div class="ui-mock-sub">Audio-free visual anchors, Magnific AI assets &amp; enterprise inclusion facilitation.</div>
+                <h3>02. LinkedIn Dual-Screen Compatibility &amp; Multi-Pane Adaptive Layout</h3>
+              </div>
+            </div>
+            <p class="case-summary">
+              <strong>The Idea &amp; Observation:</strong> Mobile apps built around a single narrow column often stretch awkwardly across wide dual-screen inner displays—making feed reading wide or forcing constant back-and-forth screen tapping when browsing jobs and messages.
+            </p>
+
+            <!-- Interactive Screen Mode Switcher -->
+            <div class="screen-stage">
+              <div class="stage-bar">
+                <span class="stage-label">Screen Architecture • Single-Column vs. Adaptive Multi-Pane</span>
+                <div class="tab-group" role="tablist" aria-label="Dual screen layout view">
+                  <button type="button" class="tab-btn active" id="tab-multipane" onclick="switchDualTab('multipane')">Proposed Multi-Pane</button>
+                  <button type="button" class="tab-btn" id="tab-singlecol" onclick="switchDualTab('singlecol')">Stretched Single-Column</button>
                 </div>
               </div>
-              <div class="case-tags">
-                <span class="tag">Tablet &amp; Mobile UX</span>
-                <span class="tag">Facilitation</span>
+
+              <div id="view-multipane">
+                <div class="dual-wireframe" aria-label="Multi-pane dual screen layout showing left navigation rail, master list pane, hinge gutter, and right detail pane">
+                  <div class="dw-rail">
+                    <div class="dw-slot"></div>
+                    <div class="dw-slot active"></div>
+                    <div class="dw-slot"></div>
+                    <span>Nav</span>
+                  </div>
+                  <div class="dw-pane">
+                    <div class="dw-item selected">
+                      <strong>Product Designer (UX)</strong>
+                      <span>Accessibility &amp; Systems • Active</span>
+                    </div>
+                    <div class="dw-item">
+                      <strong>UX Researcher</strong>
+                      <span>Inclusive EdTech • Saved</span>
+                    </div>
+                  </div>
+                  <div class="dw-hinge" title="Center Hinge / Fold Safe Gutter"></div>
+                  <div class="dw-pane">
+                    <div class="dw-item">
+                      <strong>Detail Pane (Right)</strong>
+                      <span>Full job context, role details, and action buttons stay visible without losing list scroll position.</span>
+                    </div>
+                  </div>
+                </div>
               </div>
-              <h3>Visual Language Platform &amp; Inclusion Workshops</h3>
-              <p>
-                Created audio-free visual learning flows and stroke-tracing interactions on tablet/mobile alongside hosting corporate inclusion and sensitization sessions.
-              </p>
+
+              <div id="view-singlecol" style="display: none;">
+                <div class="screen-mock issue">
+                  <div class="mock-header">
+                    <span>Unadapted Wide Inner Screen</span>
+                    <span class="pill-bad">High Back-Tap &amp; Stretch Friction</span>
+                  </div>
+                  <p class="helper-bad">
+                    Cards span across an oversized horizontal width or leave wide dead margins, while opening a job or message replaces the list and forces repeated back navigation.
+                  </p>
+                </div>
+              </div>
             </div>
 
-            <div>
-              <button type="button" class="toggle-btn" aria-expanded="false" aria-controls="drawer-visual" onclick="toggleDrawer('drawer-visual', this)">
-                Read Overview +
-              </button>
-              <div id="drawer-visual" class="case-drawer">
-                <h4>Highlights</h4>
-                <ul>
-                  <li>Replaced audio-heavy prompts with crisp visual anchors refined via Magnific AI and Figma/Claude workflows.</li>
-                  <li>Co-facilitated corporate sensitization booths with Deaf and visually impaired talent to ground UX in lived empathy.</li>
-                </ul>
+            <button type="button" class="deep-toggle" aria-expanded="false" aria-controls="deep-linkedin" onclick="toggleSection('deep-linkedin', this)">
+              Show Research, Wireframe Logic &amp; Accessibility +
+            </button>
+
+            <div id="deep-linkedin" class="deep-content">
+              <div class="process-grid">
+                <div class="process-box">
+                  <h4>1. Research &amp; Benchmarking</h4>
+                  <p>
+                    Conducted desk research on dual-screen ergonomics and master-detail UI patterns to see how wide canvases can reduce repetitive navigation while respecting physical screen folds/hinges.
+                  </p>
+                </div>
+                <div class="process-box">
+                  <h4>2. How I Designed the Layout</h4>
+                  <ul>
+                    <li>Placed primary navigation in a compact left rail to preserve vertical reading space.</li>
+                    <li>Paired a master list pane with a detail pane so context stays side by side.</li>
+                    <li>Kept a clean gutter across the center boundary so content never splits awkwardly.</li>
+                  </ul>
+                </div>
+                <div class="process-box">
+                  <h4>3. Accessibility &amp; Focus Order</h4>
+                  <ul>
+                    <li>Structured logical keyboard/screen-reader focus order from navigation rail to list to detail pane.</li>
+                    <li>Maintained comfortable reading line lengths and clear touch target spacing.</li>
+                  </ul>
+                </div>
+              </div>
+            </div>
+          </article>
+
+          <!-- CASE STUDY 3: AI & HUMAN-CENTERED SAFETY (01/06 - 06/06) -->
+          <article class="case-article" id="ai-safety-study">
+            <div class="case-top">
+              <div>
+                <div class="case-tags">
+                  <span class="tag warm">Human-Centered AI Case Study</span>
+                  <span class="tag">01/06 – 06/06 Visual Story</span>
+                  <span class="tag">Ethics &amp; Robotics</span>
+                </div>
+                <h3>03. Where Should AI Step In? Protecting Human Lives Over Replacing Craft</h3>
+              </div>
+            </div>
+            <p class="case-summary">
+              <strong>The Idea &amp; Perspective:</strong> Much of the conversation around AI focuses on anxiety over office roles, designers, and developers—yet people every day face life-threatening hazards in drain cleaning, waste management, toxic chemical handling, and mining[cite: 4, 6, 7]. This six-part visual story argues for directing robotics, sensors, and automation toward dangerous environments to protect human lives[cite: 5, 8, 9].
+            </p>
+
+            <!-- 6-Slide Story Progression -->
+            <div class="screen-stage">
+              <div class="stage-bar">
+                <span class="stage-label">Visual Story Sequence • Slides 01/06 to 06/06</span>
+              </div>
+              <div class="story-grid">
+                <div class="slide-card">
+                  <span class="slide-num">01/06</span>
+                  <h4>AI Will Replace Jobs.</h4>
+                  <p>But are we asking it to replace the right ones[cite: 4]?</p>
+                </div>
+                <div class="slide-card">
+                  <span class="slide-num">02/06</span>
+                  <h4>Afraid of the Wrong Thing.</h4>
+                  <p>Designers, developers, layoffs, and constant pressure to keep up[cite: 7].</p>
+                </div>
+                <div class="slide-card">
+                  <span class="slide-num">03/06</span>
+                  <h4>People Risk Their Lives at Work.</h4>
+                  <p>Drain cleaning, waste management, toxic chemical handling, and mining[cite: 6].</p>
+                </div>
+                <div class="slide-card">
+                  <span class="slide-num">04/06</span>
+                  <h4>Where AI Should Step In.</h4>
+                  <p>Robotics, sensors, and automation reducing human exposure to danger[cite: 5].</p>
+                </div>
+                <div class="slide-card">
+                  <span class="slide-num">05/06</span>
+                  <h4>Redirect Innovation.</h4>
+                  <p>Taking people out of life-threatening tasks—not just out of office jobs[cite: 8].</p>
+                </div>
+                <div class="slide-card">
+                  <span class="slide-num">06/06</span>
+                  <h4>Protect Human Lives.</h4>
+                  <p>Technology should safeguard people rather than only replace human intelligence[cite: 9].</p>
+                </div>
+              </div>
+            </div>
+
+            <button type="button" class="deep-toggle" aria-expanded="false" aria-controls="deep-ai" onclick="toggleSection('deep-ai', this)">
+              Show Design &amp; UX Perspective on AI +
+            </button>
+
+            <div id="deep-ai" class="deep-content">
+              <div class="process-grid">
+                <div class="process-box">
+                  <h4>1. Core Thesis</h4>
+                  <p>
+                    As a designer working with AI tools daily, I see AI best used to amplify human capability and reduce physical risk—not to flatten human empathy, judgment, or lived experience.
+                  </p>
+                </div>
+                <div class="process-box">
+                  <h4>2. Visual Storytelling &amp; Pacing</h4>
+                  <p>
+                    Structured the 6-slide progression to move from a familiar industry hook (<code>01/06–02/06</code>)[cite: 4, 7] to urgent physical risk (<code>03/06</code>)[cite: 6], practical tech intervention via robotics/sensors (<code>04/06–05/06</code>)[cite: 5, 8], and a human-first closing question (<code>06/06</code>)[cite: 9].
+                  </p>
+                </div>
+                <div class="process-box">
+                  <h4>3. Connection to My UX Work</h4>
+                  <p>
+                    Whether designing accessible learning flows or evaluating emerging AI workflows, technology succeeds when it removes friction and harm from real people's lives.
+                  </p>
+                </div>
               </div>
             </div>
           </article>
@@ -397,6 +607,53 @@
       </div>
     </section>
 
+    <!-- Product & Inclusion Work -->
+    <section id="work">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-eyebrow">Atypical Advantage • Pre-Pilot &amp; Facilitation</span>
+          <h2 class="section-title">Accessible EdTech &amp; Inclusion Workshops</h2>
+          <p class="section-subtitle">
+            Designing accessible pre-pilot learning experiences and hosting inclusion sessions grounded in real accessibility needs.
+          </p>
+        </div>
+
+        <div class="two-col-cards">
+          <div class="mini-card">
+            <div class="case-tags">
+              <span class="tag accent">WCAG 2.2</span>
+              <span class="tag">Screen Reader UX</span>
+              <span class="tag">Pre-Pilot</span>
+            </div>
+            <h3>Accessible LMS &amp; Visual Language Flows</h3>
+            <p>
+              Shaped learner and educator interfaces for Deaf, Hard-of-Hearing, and visually impaired learners, emphasizing clear structure, high contrast, audio-free visual anchors, and multi-stage stroke-tracing interactions.
+            </p>
+            <ul>
+              <li>Validated flows with screen reader workflows (NVDA/JAWS) and keyboard/switch navigation.</li>
+              <li>Refined visual learning assets using Magnific AI alongside Figma and Claude workflows.</li>
+            </ul>
+          </div>
+
+          <div class="mini-card">
+            <div class="case-tags">
+              <span class="tag warm">Facilitation</span>
+              <span class="tag">Disability Inclusion</span>
+            </div>
+            <h3>Corporate Inclusion &amp; Sensitization Workshops</h3>
+            <p>
+              Hosted and facilitated corporate sensitization booths and workshops partnering with Deaf and visually impaired talent to turn lived accessibility insights into thoughtful design decisions.
+            </p>
+            <ul>
+              <li>Guided teams through hands-on awareness and co-creation activities.</li>
+              <li>Bridged real communication barriers with practical product and workplace empathy.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Skills -->
     <section id="skills">
       <div class="container">
         <div class="section-header">
@@ -448,6 +705,7 @@
       </div>
     </section>
 
+    <!-- About -->
     <section id="about">
       <div class="container">
         <div class="section-header">
@@ -458,10 +716,10 @@
         <div class="about-layout">
           <div class="about-copy">
             <p>
-              I am a Product Designer based in Hyderabad with an academic foundation in <strong>Electrical Engineering from Osmania University</strong>. That engineering background shapes how I structure components, handle edge cases, and collaborate with developers.
+              I am a Product Designer based in Hyderabad with an academic foundation in <strong>Electrical Engineering from Osmania University</strong>. That engineering background shapes how I structure systems, spot edge cases early, and collaborate with engineering teams.
             </p>
             <p>
-              Alongside designing pre-pilot educational experiences at <strong>Atypical Advantage</strong>, I host and facilitate corporate inclusion and sensitization workshops with persons with disabilities to keep real human needs at the center of product design.
+              Alongside designing pre-pilot educational experiences at <strong>Atypical Advantage</strong>, I host corporate inclusion and sensitization workshops with persons with disabilities—keeping real human context at the center of every interface I design.
             </p>
           </div>
 
@@ -494,23 +752,35 @@
     <div class="container footer-inner">
       <div class="footer-links">
         <a href="#case-studies">Case Studies</a>
+        <a href="#work">Product &amp; Inclusion</a>
         <a href="#skills">Skills</a>
         <a href="#about">About</a>
         <a href="https://www.linkedin.com/in/g-shirisha-64ab31289/" target="_blank" rel="noopener noreferrer">LinkedIn</a>
       </div>
-      <p class="copyright">© 2026 G Shirisha • Minimal &amp; accessible single-page portfolio.</p>
+      <p class="copyright">© 2026 G Shirisha • Single-page portfolio.</p>
     </div>
   </footer>
 
   <script>
-    function toggleDrawer(id, btn) {
-      const drawer = document.getElementById(id);
-      const isOpen = drawer.classList.toggle('open');
+    function toggleSection(id, btn) {
+      const panel = document.getElementById(id);
+      const isOpen = panel.classList.toggle('open');
       btn.setAttribute('aria-expanded', String(isOpen));
-      const baseLabel = id.startsWith('drawer-lms') || id.startsWith('drawer-visual')
-        ? 'Read Overview'
-        : 'Read Case Study Details';
-      btn.textContent = isOpen ? `${baseLabel} −` : `${baseLabel} +`;
+      const base = btn.textContent.replace(/\s[+-]$/, '');
+      btn.textContent = isOpen ? `${base} −` : `${base} +`;
+    }
+
+    function switchDualTab(mode) {
+      const multiView = document.getElementById('view-multipane');
+      const singleView = document.getElementById('view-singlecol');
+      const multiBtn = document.getElementById('tab-multipane');
+      const singleBtn = document.getElementById('tab-singlecol');
+
+      const showMulti = mode === 'multipane';
+      multiView.style.display = showMulti ? 'block' : 'none';
+      singleView.style.display = showMulti ? 'none' : 'block';
+      multiBtn.classList.toggle('active', showMulti);
+      singleBtn.classList.toggle('active', !showMulti);
     }
   </script>
 </body>
