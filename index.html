@@ -183,7 +183,7 @@
     }
     .portrait-caption { margin-top: 12px; font-size: 0.8rem; color: var(--faint); font-weight: 500; }
 
-    /* Home Preview Section */
+    /* Home Preview Section (Uniform Minimal Cards) */
     .home-section { padding: 72px 0; border-bottom: 1px solid var(--line); }
     .sec-head {
       display: flex; justify-content: space-between; align-items: flex-end;
@@ -197,36 +197,27 @@
     .preview-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; }
     .preview-card {
       background: var(--surface); border: 1px solid var(--line);
-      border-radius: var(--radius-lg); padding: 24px;
+      border-radius: var(--radius-lg); padding: 26px;
       display: flex; flex-direction: column; justify-content: space-between;
+      min-height: 220px;
       box-shadow: var(--shadow-sm);
       transition: transform 0.18s ease, box-shadow 0.18s ease, border-color 0.18s ease;
       text-align: left;
     }
     .preview-card:hover { transform: translateY(-3px); box-shadow: var(--shadow-md); border-color: #C7D2FE; }
-    .pv-thumb {
-      background: var(--wash); border: 1px solid var(--line);
-      border-radius: var(--radius-md); height: 148px;
-      margin-bottom: 18px; overflow: hidden;
-      display: flex; align-items: center; justify-content: center;
-      padding: 14px;
+    .card-index {
+      font-size: 0.72rem; font-weight: 700; letter-spacing: 0.08em;
+      color: var(--faint); margin-bottom: 12px; display: block;
     }
-    .pv-thumb img { width: 100%; height: 100%; object-fit: cover; border-radius: 8px; }
-    .pv-mini-ui {
-      width: 100%; background: #FFF; border: 1px solid #E2E8F0;
-      border-radius: 10px; padding: 12px; font-size: 0.78rem;
-    }
-    .pv-mini-ui strong { display: block; color: var(--ink); margin-bottom: 3px; }
-    .pv-mini-ui span { color: var(--muted); font-size: 0.72rem; }
     .tag {
       display: inline-block; font-size: 0.72rem; font-weight: 600;
-      padding: 3px 9px; border-radius: 999px;
-      background: var(--wash); color: var(--muted); margin-bottom: 10px;
+      padding: 3px 10px; border-radius: 999px;
+      background: var(--wash); color: var(--muted); margin-bottom: 12px;
     }
     .tag.indigo { background: var(--indigo-soft); color: var(--indigo); }
     .tag.orange { background: var(--terracotta-soft); color: var(--terracotta); }
-    .preview-card h3 { font-family: 'Plus Jakarta Sans', sans-serif; font-size: 1.12rem; font-weight: 700; margin-bottom: 8px; line-height: 1.3; }
-    .preview-card p { font-size: 0.88rem; color: var(--muted); margin-bottom: 18px; }
+    .preview-card h3 { font-family: 'Plus Jakarta Sans', sans-serif; font-size: 1.15rem; font-weight: 700; margin-bottom: 8px; line-height: 1.3; }
+    .preview-card p { font-size: 0.9rem; color: var(--muted); margin-bottom: 20px; }
     .read-cta { font-size: 0.88rem; font-weight: 700; color: var(--indigo); display: inline-flex; align-items: center; gap: 6px; }
 
     /* Home Pre-Pilot Strip */
@@ -278,7 +269,7 @@
     .narr-box ul { margin-left: 16px; }
     .narr-box li { margin-bottom: 6px; }
 
-    /* Mobile-Sized Mockup Stage */
+    /* Shared Stage Container */
     .stage {
       background: var(--wash); border: 1px solid var(--line);
       border-radius: var(--radius-md); padding: 28px 24px;
@@ -287,133 +278,261 @@
       font-size: 0.74rem; font-weight: 700; text-transform: uppercase;
       letter-spacing: 0.06em; color: var(--faint); margin-bottom: 22px; display: block; text-align: center;
     }
+    .device-caption { text-align: center; margin-top: 14px; }
+    .device-caption strong { display: block; font-size: 0.9rem; color: var(--ink); }
+    .device-caption span { font-size: 0.8rem; color: var(--muted); }
 
-    .mobile-pair {
+    /* ================= MOCKUP 1: IRCTC MOBILE PHONE FRAMES ================= */
+    .irctc-mobile-pair {
       display: flex;
       flex-wrap: wrap;
       justify-content: center;
       align-items: flex-start;
       gap: 32px;
     }
-    .mobile-col {
+    .irctc-phone-col {
       width: 100%;
-      max-width: 336px;
+      max-width: 320px;
       display: flex;
       flex-direction: column;
       align-items: center;
     }
-    .phone-shell {
+    .irctc-phone-chassis {
       width: 100%;
       background: #18181B;
-      border-radius: 34px;
+      border-radius: 36px;
       padding: 10px;
-      box-shadow: 0 18px 36px rgba(24, 24, 27, 0.15);
+      box-shadow: 0 18px 36px rgba(24, 24, 27, 0.16);
+      position: relative;
     }
-    .phone-screen {
+    .irctc-notch {
+      width: 96px;
+      height: 16px;
+      background: #18181B;
+      border-bottom-left-radius: 12px;
+      border-bottom-right-radius: 12px;
+      margin: 0 auto -12px;
+      position: relative;
+      z-index: 2;
+    }
+    .irctc-screen {
       background: #F8FAFC;
-      border-radius: 25px;
+      border-radius: 26px;
       overflow: hidden;
       display: flex;
       flex-direction: column;
-      min-height: 430px;
+      min-height: 440px;
     }
-
-    /* IRCTC Mobile Screen Styles */
-    .status-bar {
-      background: var(--irctc-blue); color: #FFF; padding: 9px 16px 4px;
-      display: flex; justify-content: space-between; font-size: 0.68rem; font-weight: 600;
+    .irctc-status {
+      background: var(--irctc-blue);
+      color: #FFF;
+      padding: 10px 16px 4px;
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.66rem;
+      font-weight: 600;
     }
-    .app-bar {
-      background: var(--irctc-blue); color: #FFF; padding: 8px 16px 14px;
-      display: flex; align-items: center; justify-content: space-between;
+    .irctc-header {
+      background: var(--irctc-blue);
+      color: #FFF;
+      padding: 8px 16px 14px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
     }
-    .app-bar strong { font-size: 0.9rem; font-weight: 700; }
-    .app-bar span { font-size: 0.68rem; background: rgba(255,255,255,0.18); padding: 2px 8px; border-radius: 999px; }
-    .app-body { padding: 14px; display: flex; flex-direction: column; gap: 11px; flex: 1; }
+    .irctc-header strong { font-size: 0.88rem; font-weight: 700; }
+    .irctc-header span { font-size: 0.66rem; background: rgba(255,255,255,0.18); padding: 2px 8px; border-radius: 999px; }
+    .irctc-body { padding: 14px; display: flex; flex-direction: column; gap: 11px; flex: 1; }
     .form-group { background: #FFF; border: 1px solid #E2E8F0; border-radius: 10px; padding: 10px 12px; }
     .form-group.error-ring { border-color: #FCA5A5; background: #FFFBFB; }
     .form-group.valid-ring { border-color: #6EE7B7; background: #F9FEFB; }
     .fg-top { display: flex; justify-content: space-between; font-size: 0.68rem; color: #64748B; font-weight: 600; margin-bottom: 4px; }
-    .fg-val { font-size: 0.86rem; font-weight: 600; color: #0F172A; }
+    .fg-val { font-size: 0.85rem; font-weight: 600; color: #0F172A; }
     .clipped-text { color: var(--danger); }
     .missing-ghost { color: #CBD5E1; text-decoration: line-through; }
-    .fg-hint-bad { font-size: 0.7rem; color: var(--danger); margin-top: 4px; font-weight: 500; }
-    .fg-hint-good { font-size: 0.7rem; color: var(--success); margin-top: 4px; font-weight: 500; }
+    .fg-hint-bad { font-size: 0.69rem; color: var(--danger); margin-top: 4px; font-weight: 500; }
+    .fg-hint-good { font-size: 0.69rem; color: var(--success); margin-top: 4px; font-weight: 500; }
     .form-row-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
     .mini-field { background: #FFF; border: 1px solid #E2E8F0; border-radius: 8px; padding: 8px 10px; }
-    .mini-field small { display: block; font-size: 0.64rem; color: #64748B; }
-    .mini-field span { font-size: 0.78rem; font-weight: 600; color: #0F172A; }
-    .saved-list-card { background: #FFF; border: 1px dashed #CBD5E1; border-radius: 10px; padding: 10px 12px; font-size: 0.75rem; }
-    .saved-list-card small { display: block; font-size: 0.65rem; text-transform: uppercase; color: #64748B; margin-bottom: 2px; }
-    .app-cta {
+    .mini-field small { display: block; font-size: 0.63rem; color: #64748B; }
+    .mini-field span { font-size: 0.76rem; font-weight: 600; color: #0F172A; }
+    .saved-list-card { background: #FFF; border: 1px dashed #CBD5E1; border-radius: 10px; padding: 10px 12px; font-size: 0.74rem; }
+    .saved-list-card small { display: block; font-size: 0.64rem; text-transform: uppercase; color: #64748B; margin-bottom: 2px; }
+    .irctc-cta {
       margin-top: auto;
-      background: var(--irctc-orange); color: #FFF; text-align: center;
-      padding: 10px; border-radius: 10px; font-size: 0.8rem; font-weight: 700;
+      background: var(--irctc-orange);
+      color: #FFF;
+      text-align: center;
+      padding: 10px;
+      border-radius: 10px;
+      font-size: 0.79rem;
+      font-weight: 700;
     }
 
-    /* Mobile LinkedIn / iPhone Duo Screen Styles */
-    .mob-li-screen {
+    /* ================= MOCKUP 2: IPHONE DUO FOLDABLE DEVICE ================= */
+    .duo-toolbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-bottom: 22px;
+    }
+    .duo-toggle {
+      display: inline-flex;
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: 999px;
+      padding: 4px;
+      gap: 4px;
+    }
+    .duo-tab-btn {
+      padding: 7px 15px;
+      border-radius: 999px;
+      font-size: 0.79rem;
+      font-weight: 600;
+      color: var(--muted);
+      transition: all 0.15s ease;
+    }
+    .duo-tab-btn.active { background: var(--ink); color: #FFF; }
+
+    .duo-foldable-chassis {
+      background: #18181B;
+      border-radius: 28px;
+      padding: 11px;
+      box-shadow: 0 20px 40px rgba(24, 24, 27, 0.18);
+      max-width: 720px;
+      margin: 0 auto;
+    }
+    .duo-foldable-chassis.cover-mode { max-width: 320px; border-radius: 36px; padding: 10px; }
+
+    .duo-dual-display {
       background: #F3F2EF;
-      border-radius: 25px;
+      border-radius: 18px;
+      overflow: hidden;
+      display: grid;
+      grid-template-columns: 56px minmax(0, 1fr) 14px minmax(0, 1.15fr);
+      min-height: 360px;
+    }
+    .duo-nav-rail {
+      background: #FFFFFF;
+      border-right: 1px solid #E4E4E7;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding: 14px 4px;
+      gap: 10px;
+    }
+    .li-badge {
+      width: 26px; height: 26px; border-radius: 6px;
+      background: var(--linkedin-blue); color: #FFF;
+      font-weight: 800; font-size: 0.86rem;
+      display: flex; align-items: center; justify-content: center;
+      margin-bottom: 4px;
+    }
+    .rail-btn {
+      width: 44px; padding: 6px 0; border-radius: 8px;
+      text-align: center; font-size: 0.65rem; font-weight: 600; color: var(--muted);
+    }
+    .rail-btn.active { background: #EBF5FF; color: var(--linkedin-blue); }
+
+    .duo-left-pane, .duo-right-pane {
+      padding: 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+    }
+    .duo-pane-tag {
+      font-size: 0.66rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--faint);
+    }
+    .duo-hinge-spine {
+      background: linear-gradient(90deg, #27272A 0%, #52525B 50%, #27272A 100%);
+      border-left: 1px solid #09090B;
+      border-right: 1px solid #09090B;
+      position: relative;
+    }
+    .duo-hinge-spine::before, .duo-hinge-spine::after {
+      content: '';
+      position: absolute;
+      left: 2px; right: 2px;
+      height: 18px;
+      background: #71717A;
+      border-radius: 2px;
+    }
+    .duo-hinge-spine::before { top: 24px; }
+    .duo-hinge-spine::after { bottom: 24px; }
+
+    .duo-job-card {
+      background: #FFFFFF;
+      border: 1px solid #E4E4E7;
+      border-radius: 10px;
+      padding: 10px 11px;
+    }
+    .duo-job-card.selected { border-color: var(--linkedin-blue); background: #F0F7FF; }
+    .duo-job-card strong { display: block; font-size: 0.8rem; color: var(--ink); margin-bottom: 2px; }
+    .duo-job-card span { display: block; font-size: 0.7rem; color: var(--muted); }
+
+    .duo-detail-card {
+      background: #FFFFFF;
+      border: 1px solid #E4E4E7;
+      border-radius: 12px;
+      padding: 14px;
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+    .duo-detail-card h4 { font-size: 0.88rem; font-weight: 700; color: var(--ink); margin-bottom: 3px; }
+    .duo-detail-meta { font-size: 0.72rem; color: var(--linkedin-blue); font-weight: 600; margin-bottom: 8px; }
+    .duo-detail-card p { font-size: 0.76rem; color: var(--muted); line-height: 1.5; }
+    .duo-detail-btns { display: flex; gap: 8px; margin-top: 12px; }
+    .btn-li-solid {
+      background: var(--linkedin-blue); color: #FFF;
+      padding: 6px 13px; border-radius: 999px; font-size: 0.73rem; font-weight: 600;
+    }
+    .btn-li-ring {
+      border: 1px solid var(--linkedin-blue); color: var(--linkedin-blue);
+      padding: 6px 13px; border-radius: 999px; font-size: 0.73rem; font-weight: 600;
+    }
+
+    .duo-cover-display {
+      background: #F3F2EF;
+      border-radius: 26px;
       overflow: hidden;
       display: flex;
       flex-direction: column;
-      min-height: 430px;
+      min-height: 440px;
     }
-    .mob-li-status {
+    .cover-status {
       background: #FFFFFF;
-      padding: 8px 16px 4px;
+      padding: 10px 16px 4px;
       display: flex; justify-content: space-between;
-      font-size: 0.68rem; font-weight: 600; color: var(--muted);
+      font-size: 0.66rem; font-weight: 600; color: var(--muted);
     }
-    .mob-li-top {
+    .cover-top {
       background: #FFFFFF;
       border-bottom: 1px solid #E4E4E7;
       padding: 8px 14px 10px;
       display: flex; align-items: center; gap: 8px;
     }
-    .li-badge {
-      width: 24px; height: 24px; border-radius: 5px;
-      background: var(--linkedin-blue); color: #FFF;
-      font-weight: 800; font-size: 0.82rem;
-      display: flex; align-items: center; justify-content: center; flex-shrink: 0;
-    }
-    .mob-li-search {
+    .cover-search {
       flex: 1; background: #EEF3F8; border-radius: 6px;
       padding: 6px 10px; font-size: 0.74rem; color: var(--muted);
     }
-    .mob-li-body { padding: 12px; display: flex; flex-direction: column; gap: 9px; flex: 1; }
-    .mob-job-card {
-      background: #FFFFFF; border: 1px solid #E4E4E7;
-      border-radius: 10px; padding: 10px 12px;
-    }
-    .mob-job-card.selected { border-color: var(--linkedin-blue); background: #F0F7FF; }
-    .mob-job-card strong { display: block; font-size: 0.82rem; color: var(--ink); margin-bottom: 2px; }
-    .mob-job-card span { display: block; font-size: 0.72rem; color: var(--muted); }
-    .mob-detail-sheet {
-      background: #FFFFFF; border: 1px solid #CBD5E1;
-      border-radius: 12px; padding: 11px 12px;
-    }
-    .mob-detail-sheet h4 { font-size: 0.84rem; font-weight: 700; margin-bottom: 2px; }
-    .mob-detail-sub { font-size: 0.7rem; color: var(--linkedin-blue); font-weight: 600; margin-bottom: 6px; display: block; }
-    .mob-detail-sheet p { font-size: 0.74rem; color: var(--muted); line-height: 1.45; }
-    .mob-note-bad {
+    .cover-body { padding: 12px; display: flex; flex-direction: column; gap: 9px; flex: 1; }
+    .cover-alert {
       background: #FEF2F2; color: var(--danger);
-      border-radius: 8px; padding: 8px 10px; font-size: 0.72rem; font-weight: 500;
+      border-radius: 8px; padding: 9px 10px; font-size: 0.72rem; font-weight: 500;
     }
-    .mob-note-good {
-      background: #ECFDF5; color: var(--success);
-      border-radius: 8px; padding: 8px 10px; font-size: 0.72rem; font-weight: 500;
-    }
-    .mob-li-nav {
+    .cover-nav {
       margin-top: auto; background: #FFFFFF; border-top: 1px solid #E4E4E7;
       display: flex; justify-content: space-around; padding: 9px 6px;
       font-size: 0.66rem; font-weight: 600; color: var(--muted);
     }
-
-    .phone-caption { text-align: center; margin-top: 12px; }
-    .phone-caption strong { display: block; font-size: 0.9rem; color: var(--ink); }
-    .phone-caption span { font-size: 0.8rem; color: var(--muted); }
 
     /* 6-Slide Carousel Grid */
     .carousel-6 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
@@ -494,12 +613,16 @@
       .meta-bar, .grid-4 { grid-template-columns: repeat(2, 1fr); }
       .carousel-6 { grid-template-columns: repeat(2, 1fr); }
     }
+    @media (max-width: 680px) {
+      .duo-dual-display { grid-template-columns: 1fr; }
+      .duo-nav-rail, .duo-hinge-spine { display: none; }
+    }
     @media (max-width: 600px) {
       .nav-linkedin { display: none; }
       .tab-link { padding: 6px 12px; font-size: 0.82rem; }
       .carousel-6, .grid-4, .meta-bar { grid-template-columns: 1fr; }
       .cs-full { padding: 22px; }
-      .mobile-col { max-width: 316px; }
+      .irctc-phone-col { max-width: 300px; }
     }
   </style>
 </head>
@@ -526,11 +649,11 @@
           <div>
             <div class="role-pill">
               <span class="pulse-dot" aria-hidden="true"></span>
-              <span>Product Designer • Accessibility, Mobile UX &amp; AI</span>
+              <span>Product Designer • Accessibility, Mobile &amp; Dual-Screen UX</span>
             </div>
             <h1>Designing accessible products &amp; clear user experiences.</h1>
             <p>
-              UI/UX Designer focused on error-preventing consumer forms, mobile-first flows, dual-screen UX analysis, WCAG 2.2 accessibility, and human-centered AI.
+              UI/UX Designer focused on error-preventing mobile forms, adaptive dual-screen layouts, WCAG 2.2 accessibility, and human-centered AI—grounded in an Electrical Engineering foundation.
             </p>
             <div class="hero-btns">
               <button type="button" class="btn-dark" onclick="openTab('case-studies')">Explore Case Studies →</button>
@@ -553,7 +676,7 @@
         </div>
       </section>
 
-      <!-- Selected Case Studies (Clean Previews) -->
+      <!-- Selected Case Studies (Uniform Minimal Cards) -->
       <section class="home-section">
         <div class="wrap">
           <div class="sec-head">
@@ -565,49 +688,34 @@
           </div>
 
           <div class="preview-grid">
-            <!-- Preview 1: IRCTC -->
             <button type="button" class="preview-card" onclick="openCaseStudy('study-irctc')">
               <div>
-                <div class="pv-thumb">
-                  <div class="pv-mini-ui">
-                    <strong style="color: var(--irctc-blue);">IRCTC Master List</strong>
-                    <span>Gourishetti Shirisha • 20 / 26 chars ✓</span>
-                  </div>
-                </div>
+                <span class="card-index">01</span>
                 <span class="tag indigo">Mobile Form UX</span>
                 <h3>IRCTC Passenger Master List</h3>
                 <p>Eliminating silent character clipping in saved passenger names to prevent ticket-to-ID mismatches.</p>
               </div>
-              <span class="read-cta">Read Full Case Study →</span>
+              <span class="read-cta">Read Case Study →</span>
             </button>
 
-            <!-- Preview 2: iPhone Duo Mobile -->
             <button type="button" class="preview-card" onclick="openCaseStudy('study-duo')">
               <div>
-                <div class="pv-thumb">
-                  <div class="pv-mini-ui">
-                    <strong style="color: var(--linkedin-blue);">LinkedIn on iPhone Duo</strong>
-                    <span>Mobile Context &amp; Split-View Ergonomics</span>
-                  </div>
-                </div>
-                <span class="tag indigo">Mobile &amp; Dual-Screen UX</span>
-                <h3>LinkedIn Mobile &amp; Duo Flow</h3>
-                <p>Mobile-sized screen comparisons examining single-stack friction vs. persistent role context.</p>
+                <span class="card-index">02</span>
+                <span class="tag indigo">Dual-Screen Foldable UX</span>
+                <h3>LinkedIn on iPhone Duo</h3>
+                <p>Desk research and wireframes adapting single-column feeds for hinged dual-screen inner displays.</p>
               </div>
-              <span class="read-cta">Read Full Case Study →</span>
+              <span class="read-cta">Read Case Study →</span>
             </button>
 
-            <!-- Preview 3: AI & Worker Safety -->
             <button type="button" class="preview-card" onclick="openCaseStudy('study-ai')">
               <div>
-                <div class="pv-thumb">
-                  <img src="./ai-1.jpeg" alt="AI Will Replace Jobs — 01/06 slide preview" />
-                </div>
-                <span class="tag orange">Human-Centered AI • 01/06–06/06</span>
+                <span class="card-index">03</span>
+                <span class="tag orange">Human-Centered AI</span>
                 <h3>Where Should AI Step In?</h3>
                 <p>A 6-slide visual story on directing robotics and sensors toward hazardous labor first.</p>
               </div>
-              <span class="read-cta">Read Full Case Study →</span>
+              <span class="read-cta">Read Case Study →</span>
             </button>
           </div>
         </div>
@@ -657,10 +765,10 @@
         <div class="wrap">
           <span class="sec-kicker">Deep-Dive Portfolio</span>
           <h1>Case Studies</h1>
-          <p>End-to-end UX investigations—problem context, heuristic root-cause analysis, mobile-sized screen mockups, and accessibility specifications.</p>
+          <p>End-to-end UX investigations—problem context, heuristic root-cause analysis, dedicated hardware mockups, and accessibility specifications.</p>
           <div class="study-filter-bar">
-            <a href="#study-irctc" class="filter-pill">01. IRCTC Master List</a>
-            <a href="#study-duo" class="filter-pill">02. LinkedIn on iPhone Duo</a>
+            <a href="#study-irctc" class="filter-pill">01. IRCTC Master List (Mobile)</a>
+            <a href="#study-duo" class="filter-pill">02. LinkedIn on iPhone Duo (Dual-Screen)</a>
             <a href="#study-ai" class="filter-pill">03. AI &amp; Human Safety (01/06–06/06)</a>
           </div>
         </div>
@@ -677,7 +785,7 @@
             </p>
             <div class="meta-bar">
               <div><span>Role</span><strong>UX Researcher &amp; Designer</strong></div>
-              <div><span>Platform</span><strong>Mobile Booking App</strong></div>
+              <div><span>Platform</span><strong>Mobile App (320px)</strong></div>
               <div><span>Focus</span><strong>Input Validation &amp; Clarity</strong></div>
               <div><span>Standard</span><strong>WCAG 2.2 Error Prevention</strong></div>
             </div>
@@ -707,63 +815,63 @@
           </div>
 
           <div class="stage">
-            <span class="stage-label">Mobile Mockups (336px Viewport) • Current Flow vs. Redesigned Flow</span>
-            <div class="mobile-pair">
-              <!-- Before -->
-              <div class="mobile-col">
-                <div class="phone-shell">
-                  <div class="phone-screen">
-                    <div class="status-bar"><span>9:41</span><span>5G • 100%</span></div>
-                    <div class="app-bar"><strong>Add Passenger</strong><span>Current</span></div>
-                    <div class="app-body">
+            <span class="stage-label">IRCTC Mobile App Mockups (320px Phone Frames) • Before vs. Redesigned</span>
+            <div class="irctc-mobile-pair">
+              <div class="irctc-phone-col">
+                <div class="irctc-phone-chassis">
+                  <div class="irctc-notch" aria-hidden="true"></div>
+                  <div class="irctc-screen">
+                    <div class="irctc-status"><span>9:41</span><span>5G • 100%</span></div>
+                    <div class="irctc-header"><strong>Add Passenger</strong><span>Current UI</span></div>
+                    <div class="irctc-body">
                       <div class="form-group error-ring">
                         <div class="fg-top"><span>Passenger Name *</span><span>No counter</span></div>
                         <div class="fg-val"><span class="clipped-text">Gourishetti Shiris</span><span class="missing-ghost">ha</span></div>
                         <div class="fg-hint-bad">Silent clipping: "ha" drops on save.</div>
                       </div>
                       <div class="form-row-2">
-                        <div class="mini-field"><small>DOB</small><span>25 Feb 1994</span></div>
+                        <div class="mini-field"><small>Date of Birth</small><span>25 Feb 1994</span></div>
                         <div class="mini-field"><small>Gender</small><span>Female</span></div>
                       </div>
                       <div class="saved-list-card">
                         <small>Saved Master List</small>
                         <strong>GOURISHETTI SHIRIS</strong> • 32y • LB
                       </div>
-                      <div class="app-cta" style="opacity: 0.85;">Save Passenger</div>
+                      <div class="irctc-cta" style="opacity: 0.85;">Save Passenger</div>
                     </div>
                   </div>
                 </div>
-                <div class="phone-caption">
+                <div class="device-caption">
                   <strong>Before: Silent Clipping</strong>
-                  <span>Missing letters noticed after booking.</span>
+                  <span>Missing letters noticed only after booking.</span>
                 </div>
               </div>
 
-              <!-- After -->
-              <div class="mobile-col">
-                <div class="phone-shell">
-                  <div class="phone-screen">
-                    <div class="status-bar"><span>9:41</span><span>5G • 100%</span></div>
-                    <div class="app-bar"><strong>Add Passenger</strong><span>Redesigned</span></div>
-                    <div class="app-body">
+              <div class="irctc-phone-col">
+                <div class="irctc-phone-chassis">
+                  <div class="irctc-notch" aria-hidden="true"></div>
+                  <div class="irctc-screen">
+                    <div class="irctc-status"><span>9:41</span><span>5G • 100%</span></div>
+                    <div class="irctc-header"><strong>Add Passenger</strong><span>Redesigned</span></div>
+                    <div class="irctc-body">
                       <div class="form-group valid-ring">
                         <div class="fg-top"><span>Passenger Name *</span><span style="color: var(--success);">20 / 26</span></div>
                         <div class="fg-val">Gourishetti Shirisha</div>
                         <div class="fg-hint-good">Full name matches Govt. ID.</div>
                       </div>
                       <div class="form-row-2">
-                        <div class="mini-field"><small>DOB</small><span>25 Feb 1994</span></div>
+                        <div class="mini-field"><small>Date of Birth</small><span>25 Feb 1994</span></div>
                         <div class="mini-field"><small>Gender</small><span>Female</span></div>
                       </div>
                       <div class="saved-list-card" style="border-color: #6EE7B7; background: #F9FEFB;">
                         <small>Ticket Preview</small>
                         <strong>GOURISHETTI SHIRISHA</strong> • Verified
                       </div>
-                      <div class="app-cta">Confirm &amp; Save</div>
+                      <div class="irctc-cta">Confirm &amp; Save</div>
                     </div>
                   </div>
                 </div>
-                <div class="phone-caption">
+                <div class="device-caption">
                   <strong>After: Live Counter &amp; Preview</strong>
                   <span>Clear limit + pre-save verification.</span>
                 </div>
@@ -775,116 +883,136 @@
         <!-- FULL CASE STUDY 02: LINKEDIN ON IPHONE DUO -->
         <article class="cs-full" id="study-duo">
           <div class="cs-full-head">
-            <span class="tag indigo">Case Study 02 • Mobile &amp; Dual-Screen UX</span>
-            <h2>LinkedIn on iPhone Duo: Mobile Flow vs. Contextual Role View</h2>
+            <span class="tag indigo">Case Study 02 • Dual-Screen Foldable Architecture</span>
+            <h2>LinkedIn on iPhone Duo: Hinged Multi-Pane Split vs. Cover Screen</h2>
             <p class="cs-lead">
-              An evidence-based UX investigation evaluating LinkedIn job browsing and context retention across the iPhone Duo's mobile screen states—contrasting single-stack back-tapping against persistent role summary and fold-safe hierarchy.
+              An evidence-based UX investigation evaluating how LinkedIn's single-column mobile interface behaves across the iPhone Duo's hinged dual-screen display—proposing a master-detail layout with a center hinge spine and ergonomic navigation rail.
             </p>
             <div class="meta-bar">
               <div><span>Role</span><strong>Product Designer</strong></div>
               <div><span>Method</span><strong>Desk Research &amp; Wireframes</strong></div>
-              <div><span>Device</span><strong>iPhone Duo Mobile States</strong></div>
-              <div><span>Focus</span><strong>Context &amp; Ergonomics</strong></div>
+              <div><span>Hardware</span><strong>iPhone Duo Dual-Screen</strong></div>
+              <div><span>Focus</span><strong>Hinge Safety &amp; Focus Order</strong></div>
             </div>
           </div>
 
           <div class="narrative-grid">
             <div class="narr-box">
-              <h3>1. Research &amp; Mobile Friction</h3>
+              <h3>1. Research &amp; Ergonomic Problem</h3>
               <p>
-                Browsing roles on mobile in a single linear stack forces repeated back-taps and resets list position each time a user opens and exits a job listing.
+                On wide dual-screen inner displays, an unadapted single-column feed stretches reading lines past 90+ characters and forces repetitive back-tapping between job lists and role details.
               </p>
             </div>
             <div class="narr-box">
-              <h3>2. Mobile-First Layout Fix</h3>
+              <h3>2. Dual-Screen Master-Detail Split</h3>
               <ul>
-                <li><strong>Active Selection Anchor:</strong> Highlights the selected role clearly inside the mobile list.</li>
-                <li><strong>Inline Summary Card:</strong> Surfaces key requirements and Easy Apply without losing list place.</li>
+                <li><strong>Left Navigation Rail:</strong> Keeps Home, Network, Jobs, and Chat within natural thumb reach.</li>
+                <li><strong>Left List + Right Detail:</strong> Displays job matches alongside full role details simultaneously.</li>
               </ul>
             </div>
             <div class="narr-box">
-              <h3>3. Fold &amp; Accessibility Care</h3>
+              <h3>3. Center Hinge &amp; Accessibility</h3>
               <ul>
-                <li><strong>Center Seam Clearance:</strong> Keeps primary touch actions away from the device crease.</li>
-                <li><strong>Clear Focus Order:</strong> Maintains logical keyboard and screen-reader navigation.</li>
+                <li><strong>14px Hinge Spine Clearance:</strong> Prevents cards or CTAs from splitting across the physical fold.</li>
+                <li><strong>Predictable Tab Flow:</strong> Logical keyboard order from Rail → List Pane → Detail Pane.</li>
               </ul>
             </div>
           </div>
 
           <div class="stage">
-            <span class="stage-label">Mobile Mockups (336px Viewport) • Linear Mobile Stack vs. Contextual View</span>
-            <div class="mobile-pair">
-              <!-- Mobile Screen 1: Current Single Stack -->
-              <div class="mobile-col">
-                <div class="phone-shell">
-                  <div class="mob-li-screen">
-                    <div class="mob-li-status"><span>9:41</span><span>5G</span></div>
-                    <div class="mob-li-top">
-                      <div class="li-badge">in</div>
-                      <div class="mob-li-search">Search UX roles...</div>
+            <div class="duo-toolbar">
+              <span class="stage-label" style="margin-bottom: 0;">iPhone Duo Hardware Mockup • Switch Unfolded Dual-Screen vs. Folded Cover</span>
+              <div class="duo-toggle" role="tablist" aria-label="iPhone Duo posture">
+                <button type="button" class="duo-tab-btn active" id="btn-unfolded" onclick="switchDuoState('unfolded')">Unfolded Dual-Screen (Proposed)</button>
+                <button type="button" class="duo-tab-btn" id="btn-folded" onclick="switchDuoState('folded')">Folded Cover Screen (Current)</button>
+              </div>
+            </div>
+
+            <div id="duo-unfolded-wrap">
+              <div class="duo-foldable-chassis">
+                <div class="duo-dual-display">
+                  <div class="duo-nav-rail">
+                    <div class="li-badge">in</div>
+                    <div class="rail-btn">Home</div>
+                    <div class="rail-btn">Net</div>
+                    <div class="rail-btn active">Jobs</div>
+                    <div class="rail-btn">Chat</div>
+                  </div>
+
+                  <div class="duo-left-pane">
+                    <div class="duo-pane-tag">Left Screen • Job Matches</div>
+                    <div class="duo-job-card selected">
+                      <strong>Product Designer</strong>
+                      <span>Accessibility Systems • Hyderabad</span>
                     </div>
-                    <div class="mob-li-body">
-                      <div class="mob-job-card">
-                        <strong>Product Designer</strong>
-                        <span>Accessibility Systems • Hyderabad</span>
-                      </div>
-                      <div class="mob-job-card">
-                        <strong>UX Researcher</strong>
-                        <span>EdTech &amp; Inclusion • Remote</span>
-                      </div>
-                      <div class="mob-note-bad">
-                        Single-pane flow: opening a listing hides the list and requires extra back-taps.
-                      </div>
+                    <div class="duo-job-card">
+                      <strong>UX Researcher</strong>
+                      <span>EdTech &amp; Inclusion • Remote</span>
                     </div>
-                    <div class="mob-li-nav">
-                      <span>Home</span>
-                      <span>Network</span>
-                      <span style="color: var(--linkedin-blue);">Jobs</span>
-                      <span>Chat</span>
+                    <div class="duo-job-card">
+                      <strong>Design Systems Lead</strong>
+                      <span>Multi-Platform UI • Bengaluru</span>
                     </div>
                   </div>
-                </div>
-                <div class="phone-caption">
-                  <strong>Current: Single-Stack Flow</strong>
-                  <span>Repeated back-taps while comparing roles.</span>
+
+                  <div class="duo-hinge-spine" title="Center Hinge Spine"></div>
+
+                  <div class="duo-right-pane">
+                    <div class="duo-pane-tag">Right Screen • Role Details</div>
+                    <div class="duo-detail-card">
+                      <div>
+                        <h4>Product Designer — Accessibility</h4>
+                        <div class="duo-detail-meta">Hyderabad, India • Full-time • WCAG 2.2</div>
+                        <p>
+                          Master-detail split keeps role requirements, team context, and primary actions visible alongside the scrollable list—respecting the center hinge spine and eliminating back-navigation friction.
+                        </p>
+                      </div>
+                      <div class="duo-detail-btns">
+                        <span class="btn-li-solid">Easy Apply</span>
+                        <span class="btn-li-ring">Save Role</span>
+                      </div>
+                    </div>
+                  </div>
                 </div>
               </div>
+              <div class="device-caption">
+                <strong>Unfolded iPhone Duo Dual-Screen</strong>
+                <span>Left nav rail + left job list + physical center hinge + right detail pane.</span>
+              </div>
+            </div>
 
-              <!-- Mobile Screen 2: Redesigned Contextual View -->
-              <div class="mobile-col">
-                <div class="phone-shell">
-                  <div class="mob-li-screen">
-                    <div class="mob-li-status"><span>9:41</span><span>5G</span></div>
-                    <div class="mob-li-top">
-                      <div class="li-badge">in</div>
-                      <div class="mob-li-search">Search UX roles...</div>
+            <div id="duo-folded-wrap" style="display: none;">
+              <div class="duo-foldable-chassis cover-mode">
+                <div class="duo-cover-display">
+                  <div class="cover-status"><span>9:41</span><span>5G</span></div>
+                  <div class="cover-top">
+                    <div class="li-badge">in</div>
+                    <div class="cover-search">Search UX roles...</div>
+                  </div>
+                  <div class="cover-body">
+                    <div class="duo-job-card">
+                      <strong>Product Designer</strong>
+                      <span>Accessibility Systems • Hyderabad</span>
                     </div>
-                    <div class="mob-li-body">
-                      <div class="mob-job-card selected">
-                        <strong>Product Designer</strong>
-                        <span>Accessibility Systems • Hyderabad</span>
-                      </div>
-                      <div class="mob-detail-sheet">
-                        <h4>Product Designer — Accessibility</h4>
-                        <span class="mob-detail-sub">Full-time • WCAG 2.2 • Fold-safe</span>
-                        <p>Keeps selected role context and apply action visible while preserving list position and fold clearance.</p>
-                      </div>
-                      <div class="mob-note-good">
-                        Active state + inline summary reduces back-navigation loops.
-                      </div>
+                    <div class="duo-job-card">
+                      <strong>UX Researcher</strong>
+                      <span>EdTech &amp; Inclusion • Remote</span>
                     </div>
-                    <div class="mob-li-nav">
-                      <span>Home</span>
-                      <span>Network</span>
-                      <span style="color: var(--linkedin-blue);">Jobs</span>
-                      <span>Chat</span>
+                    <div class="cover-alert">
+                      Folded cover flow: opening any listing replaces the list and resets scroll context.
                     </div>
                   </div>
+                  <div class="cover-nav">
+                    <span>Home</span>
+                    <span>Network</span>
+                    <span style="color: var(--linkedin-blue);">Jobs</span>
+                    <span>Chat</span>
+                  </div>
                 </div>
-                <div class="phone-caption">
-                  <strong>Redesigned: Contextual Role View</strong>
-                  <span>Clear active state + crease-safe actions.</span>
-                </div>
+              </div>
+              <div class="device-caption">
+                <strong>Folded iPhone Duo Cover Display (320px)</strong>
+                <span>Compact outer screen collapses gracefully to a single stack.</span>
               </div>
             </div>
           </div>
@@ -1013,7 +1141,7 @@
             <ul>
               <li>Figma &amp; Design Systems</li>
               <li>Wireframing &amp; User Flows</li>
-              <li>Mobile &amp; Responsive UI</li>
+              <li>Mobile &amp; Dual-Screen UI</li>
               <li>Heuristic UX Audits</li>
             </ul>
           </div>
@@ -1136,6 +1264,19 @@
 
     function openCaseStudy(studyId) {
       openTab('case-studies', studyId);
+    }
+
+    function switchDuoState(state) {
+      const unfolded = document.getElementById('duo-unfolded-wrap');
+      const folded = document.getElementById('duo-folded-wrap');
+      const btnUnfolded = document.getElementById('btn-unfolded');
+      const btnFolded = document.getElementById('btn-folded');
+
+      const showUnfolded = state === 'unfolded';
+      unfolded.style.display = showUnfolded ? 'block' : 'none';
+      folded.style.display = showUnfolded ? 'none' : 'block';
+      btnUnfolded.classList.toggle('active', showUnfolded);
+      btnFolded.classList.toggle('active', !showUnfolded);
     }
 
     function openLightbox(src, caption) {
