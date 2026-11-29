@@ -158,4 +158,618 @@
     }
 
     .mock-ui-bar { display: flex; justify-content: space-between; align-items: center; font-size: 0.74rem; font-weight: 700; }
-    .flag-red { background: #FEF2F2; color: #991B1B; padding: 2px 8px; border
+    .flag-red { background: #FEF2F2; color: #991B1B; padding: 2px 8px; border-radius: 999px; }
+    .flag-green { background: #ECFDF5; color: #065F46; padding: 2px 8px; border-radius: 999px; }
+    .mock-field {
+      background: #FFFFFF; border: 1px solid #D4D4D8; border-radius: 8px;
+      padding: 12px 14px; font-family: ui-monospace, monospace; font-size: 0.9rem; font-weight: 700;
+    }
+    .mock-helper { font-size: 0.76rem; color: var(--muted); }
+    .struck { text-decoration: line-through; color: #991B1B; opacity: 0.6; }
+    .screen-caption { padding: 14px 16px; }
+    .screen-caption strong { display: block; font-size: 0.88rem; color: var(--ink); }
+    .screen-caption span { font-size: 0.8rem; color: var(--muted); }
+
+    /* Dual-Screen Split Mock */
+    .split-preview {
+      display: grid; grid-template-columns: 52px 1fr 12px 1.25fr;
+      width: 100%; height: 100%; background: #FAFAFA; border: 1px solid #E4E4E7; border-radius: 10px; overflow: hidden;
+    }
+    .sp-rail {
+      background: #FFFFFF; border-right: 1px solid #E4E4E7;
+      display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 8px;
+      font-size: 0.64rem; color: #71717A; font-weight: 600;
+    }
+    .sp-ic { width: 22px; height: 22px; border-radius: 6px; background: #F4F4F5; border: 1px solid #E4E4E7; }
+    .sp-ic.hi { background: var(--indigo-tint); border-color: var(--indigo); }
+    .sp-col { padding: 10px; display: flex; flex-direction: column; gap: 8px; justify-content: center; }
+    .sp-hinge {
+      background: repeating-linear-gradient(45deg, #D4D4D8, #D4D4D8 3px, #F4F4F5 3px, #F4F4F5 6px);
+      border-left: 1px solid #E4E4E7; border-right: 1px solid #E4E4E7;
+    }
+    .sp-box {
+      background: #FFFFFF; border: 1px solid #E4E4E7; border-radius: 8px;
+      padding: 8px 10px; font-size: 0.74rem;
+    }
+    .sp-box.hi { background: var(--indigo-tint); border-color: var(--indigo); }
+    .sp-box strong { display: block; font-size: 0.78rem; color: var(--ink); }
+    .sp-box span { color: var(--muted); font-size: 0.7rem; }
+
+    /* 6-Slide Visual Carousel Grid (3x2 Large Cards so Images are Crisp & Readable) */
+    .carousel-6 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
+    .c-slide {
+      background: var(--surface); border: 1px solid var(--line);
+      border-radius: var(--radius-md); overflow: hidden;
+      display: flex; flex-direction: column;
+      cursor: zoom-in;
+      transition: transform 0.16s ease, box-shadow 0.16s ease;
+    }
+    .c-slide:hover { transform: translateY(-3px); box-shadow: var(--shadow); }
+    .c-img { position: relative; aspect-ratio: 1 / 1; background: #18181B; overflow: hidden; }
+    .c-img img { width: 100%; height: 100%; object-fit: cover; display: block; }
+    .c-foot { padding: 12px 14px; display: flex; justify-content: space-between; align-items: center; gap: 8px; }
+    .c-foot strong { font-size: 0.82rem; color: var(--ink); }
+    .c-foot span { font-size: 0.72rem; font-weight: 600; color: var(--terracotta); }
+
+    /* Lightbox Modal for Full-Size Image Viewing */
+    .lightbox {
+      display: none; position: fixed; inset: 0; z-index: 100;
+      background: rgba(24, 24, 27, 0.86); backdrop-filter: blur(6px);
+      align-items: center; justify-content: center; padding: 24px;
+    }
+    .lightbox.open { display: flex; }
+    .lightbox-inner {
+      position: relative; max-width: 620px; width: 100%;
+      background: var(--surface); border-radius: var(--radius-md); overflow: hidden;
+    }
+    .lightbox-inner img { width: 100%; height: auto; display: block; }
+    .lightbox-bar {
+      display: flex; justify-content: space-between; align-items: center;
+      padding: 12px 16px; font-size: 0.86rem; font-weight: 600;
+    }
+    .close-lb {
+      padding: 6px 12px; border-radius: 999px; background: var(--wash); font-size: 0.8rem; font-weight: 700;
+    }
+
+    /* Compact 3-Point Design Strip */
+    .design-strip { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin-top: 16px; }
+    .d-point {
+      background: var(--surface); border: 1px solid var(--line);
+      border-radius: var(--radius-sm); padding: 12px 14px;
+    }
+    .d-point strong { display: block; font-size: 0.78rem; color: var(--ink); margin-bottom: 2px; }
+    .d-point span { font-size: 0.78rem; color: var(--muted); }
+
+    /* Secondary Cards */
+    .grid-2 { display: grid; grid-template-columns: repeat(2, 1fr); gap: 22px; }
+    .card {
+      background: var(--surface); border: 1px solid var(--line);
+      border-radius: var(--radius-md); padding: 24px; box-shadow: var(--shadow);
+    }
+    .card h3 { font-family: 'Plus Jakarta Sans', sans-serif; font-size: 1.12rem; font-weight: 700; margin: 10px 0 6px; }
+    .card p { font-size: 0.9rem; color: var(--muted); margin-bottom: 12px; }
+    .chips { display: flex; flex-wrap: wrap; gap: 6px; }
+    .chips span { font-size: 0.74rem; font-weight: 500; background: var(--wash); color: var(--ink); padding: 4px 10px; border-radius: 6px; }
+
+    /* Skills */
+    .grid-4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 18px; }
+    .skill-box { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius-md); padding: 20px; }
+    .skill-box h3 { font-family: 'Plus Jakarta Sans', sans-serif; font-size: 0.92rem; font-weight: 700; margin-bottom: 10px; }
+    .skill-box ul { list-style: none; display: flex; flex-direction: column; gap: 6px; font-size: 0.85rem; color: var(--muted); }
+
+    /* About */
+    .about-card {
+      background: var(--surface); border: 1px solid var(--line);
+      border-radius: var(--radius-lg); padding: 26px;
+      display: grid; grid-template-columns: 1.35fr 1fr; gap: 28px; align-items: center;
+      box-shadow: var(--shadow);
+    }
+    .about-card p { font-size: 0.95rem; color: var(--muted); margin-bottom: 10px; }
+    .about-card p:last-child { margin-bottom: 0; }
+    .about-card strong { color: var(--ink); }
+    .meta-list { display: flex; flex-direction: column; gap: 10px; }
+    .meta-cell { background: var(--bg); border: 1px solid var(--line); border-radius: 8px; padding: 10px 12px; }
+    .meta-cell span { display: block; font-size: 0.7rem; text-transform: uppercase; letter-spacing: 0.05em; color: var(--faint); }
+    .meta-cell strong { font-size: 0.85rem; color: var(--ink); }
+
+    /* Footer */
+    footer { padding: 42px 0; }
+    .foot-bar { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 16px; font-size: 0.85rem; color: var(--faint); }
+    .foot-nav { display: flex; gap: 20px; font-weight: 500; color: var(--muted); }
+    .foot-nav a:hover { color: var(--indigo); }
+
+    @media (max-width: 980px) {
+      .hero-layout, .screen-grid-2, .grid-2, .design-strip, .about-card { grid-template-columns: 1fr; }
+      .carousel-6 { grid-template-columns: repeat(2, 1fr); }
+      .grid-4 { grid-template-columns: repeat(2, 1fr); }
+    }
+    @media (max-width: 600px) {
+      .nav-menu { gap: 14px; }
+      .nav-btn { display: none; }
+      .carousel-6, .grid-4 { grid-template-columns: 1fr; }
+      .split-preview { grid-template-columns: 1fr; }
+      .sp-rail, .sp-hinge { display: none; }
+      .study-block { padding: 20px; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="wrap nav-bar">
+      <a href="#top" class="brand">G Shirisha</a>
+      <ul class="nav-menu">
+        <li><a href="#case-studies">Case Studies</a></li>
+        <li><a href="#work">EdTech &amp; Inclusion</a></li>
+        <li><a href="#skills">Skills</a></li>
+        <li><a href="#about">About</a></li>
+        <li><a href="https://www.linkedin.com/in/g-shirisha-64ab31289/" target="_blank" rel="noopener noreferrer" class="nav-btn">LinkedIn ↗</a></li>
+      </ul>
+    </div>
+  </header>
+
+  <main id="top">
+    <!-- Hero -->
+    <section class="hero">
+      <div class="wrap hero-layout">
+        <div>
+          <div class="kicker">
+            <span class="kicker-dot" aria-hidden="true"></span>
+            <span>Product Designer • Visual UX, Accessibility &amp; AI</span>
+          </div>
+          <h1>Visual, human-first interfaces for everyday clarity.</h1>
+          <p>
+            UI/UX designer focused on error-preventing forms, adaptive multi-screen layouts, WCAG 2.2 accessibility, and human-centered AI storytelling.
+          </p>
+          <div class="actions">
+            <a href="#case-studies" class="btn-primary">See Visual Case Studies ↓</a>
+            <a href="https://www.linkedin.com/in/g-shirisha-64ab31289/" target="_blank" rel="noopener noreferrer" class="btn-ghost">LinkedIn</a>
+          </div>
+        </div>
+
+        <div class="hero-collage">
+          <a href="#cs-irctc" class="collage-tile">
+            <span class="tile-tag">Form UX</span>
+            <strong>IRCTC Master List</strong>
+            <span>Stopping silent letter clipping</span>
+          </a>
+          <a href="#cs-linkedin" class="collage-tile">
+            <span class="tile-tag">Multi-Pane UX</span>
+            <strong>LinkedIn Dual-Screen</strong>
+            <span>Hinge-safe split layout</span>
+          </a>
+          <a href="#cs-ai" class="collage-tile span-2">
+            <span class="tile-tag">6-Slide Visual Story (01/06 – 06/06)</span>
+            <strong>AI &amp; Human Safety</strong>
+            <span>Directing robotics &amp; automation toward hazardous jobs first</span>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Visual Case Studies -->
+    <section id="case-studies">
+      <div class="wrap">
+        <div class="sec-top">
+          <div>
+            <span class="sec-label">Visual Case Studies</span>
+            <h2 class="sec-title">Screens, Concepts &amp; Design Choices</h2>
+          </div>
+          <p class="sec-sub">Visual screen previews &amp; 6-slide carousel—all inside one page.</p>
+        </div>
+
+        <!-- 1. AI & Human Safety (01/06 - 06/06) with Real Uploaded Images -->
+        <article class="study-block" id="cs-ai">
+          <div class="study-head">
+            <div>
+              <div class="badges">
+                <span class="badge orange">AI &amp; Human Safety</span>
+                <span class="badge">01/06 – 06/06 Carousel</span>
+                <span class="badge">Visual Storytelling</span>
+              </div>
+              <h3>Where Should AI Step In? Protecting Human Lives</h3>
+            </div>
+            <p class="study-pitch">
+              <strong>Idea:</strong> Instead of focusing only on replacing office and design jobs, direct robotics, sensors, and automation toward dangerous environments first. <em>(Click any slide to view full size.)</em>
+            </p>
+          </div>
+
+          <div class="screen-zone">
+            <div class="carousel-6">
+              <div class="c-slide" onclick="openLightbox('./WhatsApp%20Image1%202026-11-29%20at%2012.18.07%20PM.jpeg', '01/06 — AI Will Replace Jobs. But are we asking it to replace the right ones?')">
+                <div class="c-img">
+                  <img src="./WhatsApp%20Image1%202026-11-29%20at%2012.18.07%20PM.jpeg" alt="Slide 01 of 06: AI will replace jobs. But are we asking it to replace the right ones?" />
+                </div>
+                <div class="c-foot">
+                  <strong>The Real Question</strong>
+                  <span>01/06</span>
+                </div>
+              </div>
+
+              <div class="c-slide" onclick="openLightbox('./Image%202%202026-11-29%20at%2012.18.07%20PM.jpeg', '02/06 — We’re afraid of the wrong thing. Designers, developers, layoffs.')">
+                <div class="c-img">
+                  <img src="./Image%202%202026-11-29%20at%2012.18.07%20PM.jpeg" alt="Slide 02 of 06: We are afraid of the wrong thing. Designers, developers, layoffs, constant pressure to keep up." />
+                </div>
+                <div class="c-foot">
+                  <strong>Role Anxiety</strong>
+                  <span>02/06</span>
+                </div>
+              </div>
+
+              <div class="c-slide" onclick="openLightbox('./Image3%202026-11-29%20at%2012.18.07%20PM.jpeg', '03/06 — Some people risk their lives at work. Drain cleaning, waste management, toxic chemicals, mining.')">
+                <div class="c-img">
+                  <img src="./Image3%202026-11-29%20at%2012.18.07%20PM.jpeg" alt="Slide 03 of 06: Some people risk their lives at work. Drain cleaning, waste management, toxic chemical handling, mining." />
+                </div>
+                <div class="c-foot">
+                  <strong>Hazardous Work</strong>
+                  <span>03/06</span>
+                </div>
+              </div>
+
+              <div class="c-slide" onclick="openLightbox('./Image%204%202026-11-29%20at%2012.18.07%20PM.jpeg', '04/06 — This is where AI should step in. Robotics, sensors and automation.')">
+                <div class="c-img">
+                  <img src="./Image%204%202026-11-29%20at%2012.18.07%20PM.jpeg" alt="Slide 04 of 06: This is where AI should step in. Robotics, sensors and automation could reduce human exposure to dangerous environments." />
+                </div>
+                <div class="c-foot">
+                  <strong>Robotics &amp; Sensors</strong>
+                  <span>04/06</span>
+                </div>
+              </div>
+
+              <div class="c-slide" onclick="openLightbox('./Image%205%202026-11-29%20at%2012.18.08%20PM.jpeg', '05/06 — Let’s redirect our innovation. Build technology that takes people out of life-threatening tasks.')">
+                <div class="c-img">
+                  <img src="./Image%205%202026-11-29%20at%2012.18.08%20PM.jpeg" alt="Slide 05 of 06: Let us redirect our innovation. Build technology that takes people out of life-threatening tasks, not just out of office jobs." />
+                </div>
+                <div class="c-foot">
+                  <strong>Redirect Innovation</strong>
+                  <span>05/06</span>
+                </div>
+              </div>
+
+              <div class="c-slide" onclick="openLightbox('./Image%206%202026-11-29%20at%2012.18.08%20PM.jpeg', '06/06 — AI should protect human lives. Not just replace human intelligence.')">
+                <div class="c-img">
+                  <img src="./Image%206%202026-11-29%20at%2012.18.08%20PM.jpeg" alt="Slide 06 of 06: AI should protect human lives. Not just replace human intelligence." />
+                </div>
+                <div class="c-foot">
+                  <strong>Protect Human Lives</strong>
+                  <span>06/06</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="design-strip">
+              <div class="d-point">
+                <strong>Designer Stance</strong>
+                <span>AI should amplify human craft and reduce physical harm—not erase empathy.</span>
+              </div>
+              <div class="d-point">
+                <strong>Priority Impact</strong>
+                <span>Drains, waste, toxic chemicals &amp; mining need safer automation first.</span>
+              </div>
+              <div class="d-point">
+                <strong>Visual Pacing</strong>
+                <span>6 square cards moving from industry fear to human protection.</span>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <!-- 2. IRCTC -->
+        <article class="study-block" id="cs-irctc">
+          <div class="study-head">
+            <div>
+              <div class="badges">
+                <span class="badge indigo">IRCTC Master List</span>
+                <span class="badge">Form UX</span>
+                <span class="badge">Error Prevention</span>
+              </div>
+              <h3>Passenger Name Input: Stopping Silent Letter Truncation</h3>
+            </div>
+            <p class="study-pitch">
+              <strong>Idea:</strong> Show live character limits and exact saved names so long passenger names don't lose trailing letters silently.
+            </p>
+          </div>
+
+          <div class="screen-zone">
+            <div class="screen-grid-2">
+              <div class="screen-card">
+                <div class="screen-media">
+                  <div class="mock-ui-bar">
+                    <span>MASTER LIST • BEFORE</span>
+                    <span class="flag-red">Clipped Silently</span>
+                  </div>
+                  <div class="mock-field">GOURISHETTI SHIRIS<span class="struck">HA</span></div>
+                  <span class="mock-helper">No character counter or limit alert during input.</span>
+                </div>
+                <div class="screen-caption">
+                  <strong>Before: Silent Clipping</strong>
+                  <span>Trailing letters drop without warning, risking ticket-to-ID mismatches.</span>
+                </div>
+              </div>
+
+              <div class="screen-card">
+                <div class="screen-media">
+                  <div class="mock-ui-bar">
+                    <span>MASTER LIST • REDESIGN</span>
+                    <span class="flag-green">20 / 30 Chars</span>
+                  </div>
+                  <div class="mock-field">GOURISHETTI SHIRISHA</div>
+                  <span class="mock-helper">Live count + exact ticket-name preview before saving.</span>
+                </div>
+                <div class="screen-caption">
+                  <strong>After: Clear Limit &amp; Preview</strong>
+                  <span>Live counter, ID/initial guidance &amp; pre-save verification.</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="design-strip">
+              <div class="d-point">
+                <strong>Problem</strong>
+                <span>Silent clipping causes name discrepancies against IDs during travel.</span>
+              </div>
+              <div class="d-point">
+                <strong>Design Fix</strong>
+                <span>Real-time character count + explicit saved-name preview state.</span>
+              </div>
+              <div class="d-point">
+                <strong>Accessibility</strong>
+                <span>Screen-reader live announcements + high-contrast limit states.</span>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <!-- 3. LinkedIn Dual-Screen -->
+        <article class="study-block" id="cs-linkedin">
+          <div class="study-head">
+            <div>
+              <div class="badges">
+                <span class="badge indigo">LinkedIn Dual-Screen</span>
+                <span class="badge">Multi-Pane Layout</span>
+                <span class="badge">Desk Research</span>
+              </div>
+              <h3>Dual-Screen View: Left Rail + Hinge-Safe Split Pane</h3>
+            </div>
+            <p class="study-pitch">
+              <strong>Idea:</strong> Keep lists and details side by side on wide dual screens while keeping content clear of the center fold.
+            </p>
+          </div>
+
+          <div class="screen-zone">
+            <div class="screen-grid-2">
+              <div class="screen-card">
+                <div class="screen-media">
+                  <div class="split-preview" aria-label="Multi-pane dual screen wireframe">
+                    <div class="sp-rail">
+                      <div class="sp-ic"></div>
+                      <div class="sp-ic hi"></div>
+                      <div class="sp-ic"></div>
+                      <span>RAIL</span>
+                    </div>
+                    <div class="sp-col">
+                      <div class="sp-box hi">
+                        <strong>Product Designer</strong>
+                        <span>Hyderabad • Active</span>
+                      </div>
+                      <div class="sp-box">
+                        <strong>UX Designer</strong>
+                        <span>Accessibility • Saved</span>
+                      </div>
+                    </div>
+                    <div class="sp-hinge"></div>
+                    <div class="sp-col">
+                      <div class="sp-box">
+                        <strong>Detail Pane</strong>
+                        <span>Full context &amp; actions stay visible without losing list scroll.</span>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+                <div class="screen-caption">
+                  <strong>Proposed: Multi-Pane Split</strong>
+                  <span>Left rail, list + detail panes, and center hinge gutter.</span>
+                </div>
+              </div>
+
+              <div class="screen-card">
+                <div class="screen-media">
+                  <div class="mock-ui-bar">
+                    <span>WIDE INNER SCREEN • CURRENT</span>
+                    <span class="flag-red">Extra Back-Taps</span>
+                  </div>
+                  <div class="mock-field">List → Open Item → Back → Repeat</div>
+                  <span class="mock-helper">Wide lines or empty side space + lost scroll context.</span>
+                </div>
+                <div class="screen-caption">
+                  <strong>Current: Single-Column Flow</strong>
+                  <span>Forces repetitive back navigation when browsing jobs or chats.</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="design-strip">
+              <div class="d-point">
+                <strong>Ergonomics</strong>
+                <span>Left rail keeps core tabs reachable without shrinking feed height.</span>
+              </div>
+              <div class="d-point">
+                <strong>Hinge Safety</strong>
+                <span>Center gutter prevents cards and buttons from hitting the crease.</span>
+              </div>
+              <div class="d-point">
+                <strong>Focus Flow</strong>
+                <span>Logical keyboard &amp; screen-reader order from rail to panes.</span>
+              </div>
+            </div>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- Accessible EdTech & Inclusion -->
+    <section id="work">
+      <div class="wrap">
+        <div class="sec-top">
+          <div>
+            <span class="sec-label">Atypical Advantage</span>
+            <h2 class="sec-title">Accessible EdTech &amp; Inclusion</h2>
+          </div>
+          <p class="sec-sub">Pre-pilot inclusive learning interfaces and disability sensitization sessions.</p>
+        </div>
+
+        <div class="grid-2">
+          <div class="card">
+            <span class="badge indigo">WCAG 2.2 • Pre-Pilot</span>
+            <h3>Accessible LMS &amp; Visual Language UX</h3>
+            <p>
+              Learner and educator flows for Deaf, Hard-of-Hearing, and visually impaired users with clear focus rings, visual anchors, and stroke-tracing UI.
+            </p>
+            <div class="chips">
+              <span>NVDA / JAWS</span>
+              <span>WCAG 2.2</span>
+              <span>Magnific AI</span>
+              <span>Stroke Tracing</span>
+            </div>
+          </div>
+
+          <div class="card">
+            <span class="badge orange">Facilitation</span>
+            <h3>Inclusion &amp; Sensitization Workshops</h3>
+            <p>
+              Hosted enterprise sensitization booths with Deaf and visually impaired artists and talent to bring lived accessibility empathy into design.
+            </p>
+            <div class="chips">
+              <span>Workshop Host</span>
+              <span>Co-Creation</span>
+              <span>Assistive Empathy</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Skills -->
+    <section id="skills">
+      <div class="wrap">
+        <div class="sec-top">
+          <div>
+            <span class="sec-label">Toolkit</span>
+            <h2 class="sec-title">Skills &amp; Stack</h2>
+          </div>
+        </div>
+
+        <div class="grid-4">
+          <div class="skill-box">
+            <h3>Product Design</h3>
+            <ul>
+              <li>Figma &amp; Design Systems</li>
+              <li>Wireframing &amp; Flows</li>
+              <li>Responsive &amp; Multi-Pane UI</li>
+              <li>UX Audits</li>
+            </ul>
+          </div>
+          <div class="skill-box">
+            <h3>Accessibility</h3>
+            <ul>
+              <li>WCAG 2.2 AA / AAA</li>
+              <li>Screen Reader Testing</li>
+              <li>Keyboard &amp; Switch UX</li>
+              <li>Accessibility QA</li>
+            </ul>
+          </div>
+          <div class="skill-box">
+            <h3>AI Workflows</h3>
+            <ul>
+              <li>Figma Make &amp; Lovable</li>
+              <li>Claude &amp; Claude Design</li>
+              <li>Magnific AI</li>
+              <li>Prompting &amp; AI Agents</li>
+            </ul>
+          </div>
+          <div class="skill-box">
+            <h3>Process</h3>
+            <ul>
+              <li>Certified Scrum Master (CSM)</li>
+              <li>Inclusion Facilitation</li>
+              <li>Dev Handoff</li>
+              <li>Usability Testing</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- About -->
+    <section id="about">
+      <div class="wrap">
+        <div class="sec-top">
+          <div>
+            <span class="sec-label">Background</span>
+            <h2 class="sec-title">About</h2>
+          </div>
+        </div>
+
+        <div class="about-card">
+          <div>
+            <p>
+              I'm <strong>G Shirisha</strong>, a Product Designer in Hyderabad with an <strong>Electrical Engineering</strong> degree from Osmania University—bringing structured systems thinking and accessibility clarity to every interface.
+            </p>
+            <p>
+              At <strong>Atypical Advantage</strong>, I design pre-pilot inclusive learning experiences and host corporate disability sensitization workshops.
+            </p>
+          </div>
+          <div class="meta-list">
+            <div class="meta-cell">
+              <span>Location</span>
+              <strong>Hyderabad, India</strong>
+            </div>
+            <div class="meta-cell">
+              <span>Credentials</span>
+              <strong>B.E. Electrical Engg (Osmania Univ.) • CSM • AI Agents (Mercor)</strong>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="wrap foot-bar">
+      <div class="foot-nav">
+        <a href="#case-studies">Case Studies</a>
+        <a href="#work">EdTech &amp; Inclusion</a>
+        <a href="#skills">Skills</a>
+        <a href="#about">About</a>
+        <a href="https://www.linkedin.com/in/g-shirisha-64ab31289/" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+      </div>
+      <span>© 2026 G Shirisha</span>
+    </div>
+  </footer>
+
+  <!-- Full-Screen Lightbox for Carousel Slides -->
+  <div id="lightbox" class="lightbox" role="dialog" aria-modal="true" aria-label="Slide preview" onclick="closeLightbox(event)">
+    <div class="lightbox-inner" onclick="event.stopPropagation()">
+      <img id="lb-img" src="" alt="" />
+      <div class="lightbox-bar">
+        <span id="lb-caption"></span>
+        <button type="button" class="close-lb" onclick="closeLightbox()">Close ✕</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    function openLightbox(src, caption) {
+      const lb = document.getElementById('lightbox');
+      document.getElementById('lb-img').src = src;
+      document.getElementById('lb-caption').textContent = caption;
+      lb.classList.add('open');
+    }
+    function closeLightbox() {
+      document.getElementById('lightbox').classList.remove('open');
+    }
+    document.addEventListener('keydown', function (e) {
+      if (e.key === 'Escape') closeLightbox();
+    });
+  </script>
+</body>
+</html>
