@@ -76,16 +76,16 @@
     .primary-tabs {
       display: flex;
       align-items: center;
-      gap: 6px;
+      gap: 4px;
       background: var(--wash);
       padding: 4px;
       border-radius: 999px;
       border: 1px solid var(--line);
     }
     .tab-link {
-      padding: 7px 18px;
+      padding: 7px 15px;
       border-radius: 999px;
-      font-size: 0.88rem;
+      font-size: 0.86rem;
       font-weight: 600;
       color: var(--muted);
       transition: all 0.15s ease;
@@ -183,7 +183,7 @@
     }
     .portrait-caption { margin-top: 12px; font-size: 0.8rem; color: var(--faint); font-weight: 500; }
 
-    /* Home Preview Section (Uniform Minimal Cards) */
+    /* Home Preview Section */
     .home-section { padding: 72px 0; border-bottom: 1px solid var(--line); }
     .sec-head {
       display: flex; justify-content: space-between; align-items: flex-end;
@@ -194,12 +194,12 @@
     .sec-action { font-size: 0.9rem; font-weight: 600; color: var(--indigo); }
     .sec-action:hover { text-decoration: underline; }
 
-    .preview-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; }
+    .preview-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 24px; }
     .preview-card {
       background: var(--surface); border: 1px solid var(--line);
       border-radius: var(--radius-lg); padding: 26px;
       display: flex; flex-direction: column; justify-content: space-between;
-      min-height: 220px;
+      min-height: 215px;
       box-shadow: var(--shadow-sm);
       transition: transform 0.18s ease, box-shadow 0.18s ease, border-color 0.18s ease;
       text-align: left;
@@ -220,7 +220,6 @@
     .preview-card p { font-size: 0.9rem; color: var(--muted); margin-bottom: 20px; }
     .read-cta { font-size: 0.88rem; font-weight: 700; color: var(--indigo); display: inline-flex; align-items: center; gap: 6px; }
 
-    /* Home Pre-Pilot Strip */
     .grid-2 { display: grid; grid-template-columns: repeat(2, 1fr); gap: 24px; }
     .info-card {
       background: var(--surface); border: 1px solid var(--line);
@@ -241,7 +240,7 @@
       background: var(--surface); border: 1px solid var(--line);
       font-size: 0.84rem; font-weight: 600; color: var(--muted);
     }
-    .filter-pill:hover, .filter-pill.active {
+    .filter-pill:hover {
       background: var(--indigo); border-color: var(--indigo); color: #FFFFFF;
     }
 
@@ -269,30 +268,30 @@
     .narr-box ul { margin-left: 16px; }
     .narr-box li { margin-bottom: 6px; }
 
-    /* Shared Stage Container */
+    /* Stage Container */
     .stage {
       background: var(--wash); border: 1px solid var(--line);
-      border-radius: var(--radius-md); padding: 28px 24px;
+      border-radius: var(--radius-md); padding: 32px 24px;
     }
     .stage-label {
       font-size: 0.74rem; font-weight: 700; text-transform: uppercase;
-      letter-spacing: 0.06em; color: var(--faint); margin-bottom: 22px; display: block; text-align: center;
+      letter-spacing: 0.06em; color: var(--faint); margin-bottom: 24px; display: block; text-align: center;
     }
     .device-caption { text-align: center; margin-top: 14px; }
     .device-caption strong { display: block; font-size: 0.9rem; color: var(--ink); }
     .device-caption span { font-size: 0.8rem; color: var(--muted); }
 
-    /* ================= MOCKUP 1: IRCTC MOBILE PHONE FRAMES ================= */
+    /* ================= STANDARD-PROPORTION IRCTC MOBILE PHONE FRAMES ================= */
     .irctc-mobile-pair {
       display: flex;
       flex-wrap: wrap;
       justify-content: center;
       align-items: flex-start;
-      gap: 32px;
+      gap: 36px;
     }
     .irctc-phone-col {
       width: 100%;
-      max-width: 320px;
+      max-width: 340px;
       display: flex;
       flex-direction: column;
       align-items: center;
@@ -300,76 +299,80 @@
     .irctc-phone-chassis {
       width: 100%;
       background: #18181B;
-      border-radius: 36px;
-      padding: 10px;
-      box-shadow: 0 18px 36px rgba(24, 24, 27, 0.16);
+      border-radius: 40px;
+      padding: 11px;
+      box-shadow: 0 22px 44px rgba(24, 24, 27, 0.18);
       position: relative;
     }
     .irctc-notch {
-      width: 96px;
-      height: 16px;
+      width: 104px;
+      height: 18px;
       background: #18181B;
-      border-bottom-left-radius: 12px;
-      border-bottom-right-radius: 12px;
-      margin: 0 auto -12px;
+      border-bottom-left-radius: 14px;
+      border-bottom-right-radius: 14px;
+      margin: 0 auto -13px;
       position: relative;
       z-index: 2;
     }
     .irctc-screen {
       background: #F8FAFC;
-      border-radius: 26px;
+      border-radius: 30px;
       overflow: hidden;
       display: flex;
       flex-direction: column;
-      min-height: 440px;
+      min-height: 600px;
     }
     .irctc-status {
       background: var(--irctc-blue);
       color: #FFF;
-      padding: 10px 16px 4px;
+      padding: 11px 18px 5px;
       display: flex;
       justify-content: space-between;
-      font-size: 0.66rem;
+      font-size: 0.68rem;
       font-weight: 600;
     }
     .irctc-header {
       background: var(--irctc-blue);
       color: #FFF;
-      padding: 8px 16px 14px;
+      padding: 8px 18px 16px;
       display: flex;
       align-items: center;
       justify-content: space-between;
     }
-    .irctc-header strong { font-size: 0.88rem; font-weight: 700; }
-    .irctc-header span { font-size: 0.66rem; background: rgba(255,255,255,0.18); padding: 2px 8px; border-radius: 999px; }
-    .irctc-body { padding: 14px; display: flex; flex-direction: column; gap: 11px; flex: 1; }
-    .form-group { background: #FFF; border: 1px solid #E2E8F0; border-radius: 10px; padding: 10px 12px; }
+    .irctc-header strong { font-size: 0.92rem; font-weight: 700; }
+    .irctc-header span { font-size: 0.68rem; background: rgba(255,255,255,0.18); padding: 2px 9px; border-radius: 999px; }
+    .irctc-body { padding: 16px; display: flex; flex-direction: column; gap: 14px; flex: 1; }
+    .form-group { background: #FFF; border: 1px solid #E2E8F0; border-radius: 12px; padding: 12px 14px; }
     .form-group.error-ring { border-color: #FCA5A5; background: #FFFBFB; }
     .form-group.valid-ring { border-color: #6EE7B7; background: #F9FEFB; }
-    .fg-top { display: flex; justify-content: space-between; font-size: 0.68rem; color: #64748B; font-weight: 600; margin-bottom: 4px; }
-    .fg-val { font-size: 0.85rem; font-weight: 600; color: #0F172A; }
+    .fg-top { display: flex; justify-content: space-between; font-size: 0.7rem; color: #64748B; font-weight: 600; margin-bottom: 5px; }
+    .fg-val { font-size: 0.88rem; font-weight: 600; color: #0F172A; }
     .clipped-text { color: var(--danger); }
     .missing-ghost { color: #CBD5E1; text-decoration: line-through; }
-    .fg-hint-bad { font-size: 0.69rem; color: var(--danger); margin-top: 4px; font-weight: 500; }
-    .fg-hint-good { font-size: 0.69rem; color: var(--success); margin-top: 4px; font-weight: 500; }
-    .form-row-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
-    .mini-field { background: #FFF; border: 1px solid #E2E8F0; border-radius: 8px; padding: 8px 10px; }
-    .mini-field small { display: block; font-size: 0.63rem; color: #64748B; }
-    .mini-field span { font-size: 0.76rem; font-weight: 600; color: #0F172A; }
-    .saved-list-card { background: #FFF; border: 1px dashed #CBD5E1; border-radius: 10px; padding: 10px 12px; font-size: 0.74rem; }
-    .saved-list-card small { display: block; font-size: 0.64rem; text-transform: uppercase; color: #64748B; margin-bottom: 2px; }
+    .fg-hint-bad { font-size: 0.72rem; color: var(--danger); margin-top: 6px; font-weight: 500; }
+    .fg-hint-good { font-size: 0.72rem; color: var(--success); margin-top: 6px; font-weight: 500; }
+    .form-row-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+    .mini-field { background: #FFF; border: 1px solid #E2E8F0; border-radius: 10px; padding: 10px 12px; }
+    .mini-field small { display: block; font-size: 0.65rem; color: #64748B; margin-bottom: 2px; }
+    .mini-field span { font-size: 0.78rem; font-weight: 600; color: #0F172A; }
+    .saved-list-card { background: #FFF; border: 1px dashed #CBD5E1; border-radius: 12px; padding: 12px 14px; font-size: 0.76rem; }
+    .saved-list-card small { display: block; font-size: 0.65rem; text-transform: uppercase; color: #64748B; margin-bottom: 3px; }
+    .irctc-home-bar {
+      width: 108px; height: 4px; background: #CBD5E1; border-radius: 999px;
+      margin: 12px auto 8px;
+    }
     .irctc-cta {
       margin-top: auto;
       background: var(--irctc-orange);
       color: #FFF;
       text-align: center;
-      padding: 10px;
-      border-radius: 10px;
-      font-size: 0.79rem;
+      padding: 12px;
+      border-radius: 12px;
+      font-size: 0.82rem;
       font-weight: 700;
     }
 
-    /* ================= MOCKUP 2: IPHONE DUO FOLDABLE DEVICE ================= */
+    /* ================= IPHONE DUO FOLDABLE DEVICE ================= */
     .duo-toolbar {
       display: flex;
       justify-content: space-between;
@@ -404,7 +407,7 @@
       max-width: 720px;
       margin: 0 auto;
     }
-    .duo-foldable-chassis.cover-mode { max-width: 320px; border-radius: 36px; padding: 10px; }
+    .duo-foldable-chassis.cover-mode { max-width: 340px; border-radius: 40px; }
 
     .duo-dual-display {
       background: #F3F2EF;
@@ -501,17 +504,17 @@
 
     .duo-cover-display {
       background: #F3F2EF;
-      border-radius: 26px;
+      border-radius: 30px;
       overflow: hidden;
       display: flex;
       flex-direction: column;
-      min-height: 440px;
+      min-height: 540px;
     }
     .cover-status {
       background: #FFFFFF;
       padding: 10px 16px 4px;
       display: flex; justify-content: space-between;
-      font-size: 0.66rem; font-weight: 600; color: var(--muted);
+      font-size: 0.68rem; font-weight: 600; color: var(--muted);
     }
     .cover-top {
       background: #FFFFFF;
@@ -534,20 +537,58 @@
       font-size: 0.66rem; font-weight: 600; color: var(--muted);
     }
 
-    /* 6-Slide Carousel Grid */
-    .carousel-6 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
-    .c-slide {
-      background: var(--surface); border: 1px solid var(--line);
-      border-radius: var(--radius-md); overflow: hidden;
-      display: flex; flex-direction: column; cursor: zoom-in;
-      transition: transform 0.16s ease, box-shadow 0.16s ease;
+    /* ================= THOUGHTS TAB (LINKEDIN REFLECTION) ================= */
+    .thoughts-view { padding: 64px 0 80px; }
+    .thoughts-banner { margin-bottom: 32px; max-width: 680px; }
+    .thoughts-banner h1 { font-family: 'Plus Jakarta Sans', sans-serif; font-size: 2.15rem; font-weight: 800; letter-spacing: -0.025em; margin: 6px 0 10px; }
+    .thoughts-banner p { font-size: 1rem; color: var(--muted); }
+
+    .post-card {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: var(--radius-lg);
+      padding: 32px;
+      max-width: 780px;
+      box-shadow: var(--shadow-sm);
     }
-    .c-slide:hover { transform: translateY(-3px); box-shadow: var(--shadow-sm); }
-    .c-img { position: relative; aspect-ratio: 1 / 1; background: #18181B; overflow: hidden; }
-    .c-img img { width: 100%; height: 100%; object-fit: cover; display: block; }
-    .c-foot { padding: 12px 14px; display: flex; justify-content: space-between; align-items: center; gap: 8px; }
-    .c-foot strong { font-size: 0.82rem; color: var(--ink); }
-    .c-foot span { font-size: 0.72rem; font-weight: 600; color: var(--terracotta); }
+    .post-author {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 12px;
+      padding-bottom: 18px;
+      margin-bottom: 20px;
+      border-bottom: 1px solid var(--line);
+    }
+    .post-author strong { display: block; font-size: 1rem; color: var(--ink); }
+    .post-author span { font-size: 0.82rem; color: var(--faint); }
+    .post-body p {
+      font-size: 0.98rem;
+      color: var(--ink);
+      margin-bottom: 16px;
+      line-height: 1.72;
+    }
+    .post-body p:last-child { margin-bottom: 0; }
+    .post-list {
+      margin: 14px 0 18px 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      font-size: 0.96rem;
+      color: var(--ink);
+    }
+    .post-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 22px;
+      padding-top: 18px;
+      border-top: 1px solid var(--line);
+      font-size: 0.8rem;
+      font-weight: 600;
+      color: var(--indigo);
+    }
 
     /* ================= ABOUT TAB ================= */
     .about-view { padding: 64px 0 80px; }
@@ -582,24 +623,6 @@
     }
     .copy-toast.show { opacity: 1; transform: translateY(0); }
 
-    /* Lightbox */
-    .lightbox {
-      display: none; position: fixed; inset: 0; z-index: 100;
-      background: rgba(24, 24, 27, 0.86); backdrop-filter: blur(6px);
-      align-items: center; justify-content: center; padding: 24px;
-    }
-    .lightbox.open { display: flex; }
-    .lightbox-inner {
-      position: relative; max-width: 600px; width: 100%;
-      background: var(--surface); border-radius: var(--radius-md); overflow: hidden;
-    }
-    .lightbox-inner img { width: 100%; height: auto; display: block; }
-    .lightbox-bar {
-      display: flex; justify-content: space-between; align-items: center;
-      padding: 12px 16px; font-size: 0.86rem; font-weight: 600;
-    }
-    .close-lb { padding: 6px 12px; border-radius: 999px; background: var(--wash); font-size: 0.8rem; font-weight: 700; }
-
     /* Footer */
     footer { padding: 40px 0; border-top: 1px solid var(--line); }
     .foot-bar { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 16px; font-size: 0.85rem; color: var(--faint); }
@@ -611,7 +634,6 @@
       .portrait-wrap { order: -1; }
       .portrait-frame { max-width: 230px; }
       .meta-bar, .grid-4 { grid-template-columns: repeat(2, 1fr); }
-      .carousel-6 { grid-template-columns: repeat(2, 1fr); }
     }
     @media (max-width: 680px) {
       .duo-dual-display { grid-template-columns: 1fr; }
@@ -619,10 +641,11 @@
     }
     @media (max-width: 600px) {
       .nav-linkedin { display: none; }
-      .tab-link { padding: 6px 12px; font-size: 0.82rem; }
-      .carousel-6, .grid-4, .meta-bar { grid-template-columns: 1fr; }
-      .cs-full { padding: 22px; }
-      .irctc-phone-col { max-width: 300px; }
+      .tab-link { padding: 6px 10px; font-size: 0.78rem; }
+      .grid-4, .meta-bar { grid-template-columns: 1fr; }
+      .cs-full, .post-card { padding: 22px; }
+      .irctc-phone-col { max-width: 320px; }
+      .irctc-screen { min-height: 560px; }
     }
   </style>
 </head>
@@ -634,6 +657,7 @@
       <nav class="primary-tabs" aria-label="Portfolio sections">
         <button type="button" class="tab-link active" id="nav-home" onclick="openTab('home')">Home</button>
         <button type="button" class="tab-link" id="nav-case-studies" onclick="openTab('case-studies')">Case Studies</button>
+        <button type="button" class="tab-link" id="nav-thoughts" onclick="openTab('thoughts')">Thoughts</button>
         <button type="button" class="tab-link" id="nav-about" onclick="openTab('about')">About</button>
       </nav>
 
@@ -676,7 +700,7 @@
         </div>
       </section>
 
-      <!-- Selected Case Studies (Uniform Minimal Cards) -->
+      <!-- Selected Case Studies -->
       <section class="home-section">
         <div class="wrap">
           <div class="sec-head">
@@ -707,51 +731,37 @@
               </div>
               <span class="read-cta">Read Case Study →</span>
             </button>
-
-            <button type="button" class="preview-card" onclick="openCaseStudy('study-ai')">
-              <div>
-                <span class="card-index">03</span>
-                <span class="tag orange">Human-Centered AI</span>
-                <h3>Where Should AI Step In?</h3>
-                <p>A 6-slide visual story on directing robotics and sensors toward hazardous labor first.</p>
-              </div>
-              <span class="read-cta">Read Case Study →</span>
-            </button>
           </div>
         </div>
       </section>
 
-      <!-- Pre-Pilot EdTech & Inclusion Summary -->
+      <!-- Thoughts & Pre-Pilot Inclusion Preview -->
       <section class="home-section" style="border-bottom: none;">
         <div class="wrap">
           <div class="sec-head">
             <div>
-              <span class="sec-kicker">Atypical Advantage</span>
-              <h2 class="sec-title">Accessible EdTech &amp; Inclusion</h2>
+              <span class="sec-kicker">Perspective &amp; Inclusion</span>
+              <h2 class="sec-title">Thoughts &amp; Accessible EdTech</h2>
             </div>
+            <button type="button" class="sec-action" onclick="openTab('thoughts')">Read LinkedIn reflection →</button>
           </div>
 
           <div class="grid-2">
             <div class="info-card">
-              <span class="tag indigo">WCAG 2.2 • Pre-Pilot</span>
-              <h3>Accessible Learning Platforms</h3>
-              <p>Designing pre-pilot learner and educator interfaces for Deaf, Hard-of-Hearing, and visually impaired learners with strict contrast compliance and predictable keyboard/screen-reader flows.</p>
-              <div class="chips">
-                <span>NVDA / JAWS</span>
-                <span>WCAG 2.2 AA/AAA</span>
-                <span>Magnific AI</span>
-                <span>Inclusive UX</span>
-              </div>
+              <span class="tag orange">LinkedIn Note</span>
+              <h3>AI Should Protect Human Lives First</h3>
+              <p>A reflection on directing robotics, sensors, and responsible automation toward hazardous labor rather than focusing only on desk roles.</p>
+              <button type="button" class="read-cta" onclick="openTab('thoughts')">Open in Thoughts →</button>
             </div>
 
             <div class="info-card">
-              <span class="tag orange">Facilitation</span>
-              <h3>Corporate Inclusion &amp; Sensitization Workshops</h3>
-              <p>Hosted enterprise sensitization booths partnering with Deaf and visually impaired talent to ground product decisions in lived accessibility empathy.</p>
+              <span class="tag indigo">WCAG 2.2 • Pre-Pilot</span>
+              <h3>Accessible Learning &amp; Sensitization</h3>
+              <p>Designing pre-pilot inclusive learning flows and hosting disability sensitization workshops grounded in lived accessibility empathy.</p>
               <div class="chips">
-                <span>Workshop Host</span>
-                <span>Co-Creation</span>
-                <span>Assistive Empathy</span>
+                <span>NVDA / JAWS</span>
+                <span>WCAG 2.2 AA/AAA</span>
+                <span>Sensitization Workshops</span>
               </div>
             </div>
           </div>
@@ -769,7 +779,6 @@
           <div class="study-filter-bar">
             <a href="#study-irctc" class="filter-pill">01. IRCTC Master List (Mobile)</a>
             <a href="#study-duo" class="filter-pill">02. LinkedIn on iPhone Duo (Dual-Screen)</a>
-            <a href="#study-ai" class="filter-pill">03. AI &amp; Human Safety (01/06–06/06)</a>
           </div>
         </div>
       </div>
@@ -785,7 +794,7 @@
             </p>
             <div class="meta-bar">
               <div><span>Role</span><strong>UX Researcher &amp; Designer</strong></div>
-              <div><span>Platform</span><strong>Mobile App (320px)</strong></div>
+              <div><span>Platform</span><strong>Mobile App (340×600+)</strong></div>
               <div><span>Focus</span><strong>Input Validation &amp; Clarity</strong></div>
               <div><span>Standard</span><strong>WCAG 2.2 Error Prevention</strong></div>
             </div>
@@ -815,8 +824,9 @@
           </div>
 
           <div class="stage">
-            <span class="stage-label">IRCTC Mobile App Mockups (320px Phone Frames) • Before vs. Redesigned</span>
+            <span class="stage-label">IRCTC Mobile App Mockups (Standard Portrait Proportions) • Before vs. Redesigned</span>
             <div class="irctc-mobile-pair">
+              <!-- Phone 1: Before -->
               <div class="irctc-phone-col">
                 <div class="irctc-phone-chassis">
                   <div class="irctc-notch" aria-hidden="true"></div>
@@ -827,18 +837,23 @@
                       <div class="form-group error-ring">
                         <div class="fg-top"><span>Passenger Name *</span><span>No counter</span></div>
                         <div class="fg-val"><span class="clipped-text">Gourishetti Shiris</span><span class="missing-ghost">ha</span></div>
-                        <div class="fg-hint-bad">Silent clipping: "ha" drops on save.</div>
+                        <div class="fg-hint-bad">Silent clipping: trailing "ha" drops on save.</div>
                       </div>
                       <div class="form-row-2">
                         <div class="mini-field"><small>Date of Birth</small><span>25 Feb 1994</span></div>
                         <div class="mini-field"><small>Gender</small><span>Female</span></div>
                       </div>
+                      <div class="form-row-2">
+                        <div class="mini-field"><small>Berth Choice</small><span>Lower</span></div>
+                        <div class="mini-field"><small>ID Status</small><span>Unchecked</span></div>
+                      </div>
                       <div class="saved-list-card">
-                        <small>Saved Master List</small>
-                        <strong>GOURISHETTI SHIRIS</strong> • 32y • LB
+                        <small>Saved Master List Entry</small>
+                        <strong>GOURISHETTI SHIRIS</strong> • 32y • Lower
                       </div>
                       <div class="irctc-cta" style="opacity: 0.85;">Save Passenger</div>
                     </div>
+                    <div class="irctc-home-bar" aria-hidden="true"></div>
                   </div>
                 </div>
                 <div class="device-caption">
@@ -847,6 +862,7 @@
                 </div>
               </div>
 
+              <!-- Phone 2: After -->
               <div class="irctc-phone-col">
                 <div class="irctc-phone-chassis">
                   <div class="irctc-notch" aria-hidden="true"></div>
@@ -855,25 +871,30 @@
                     <div class="irctc-header"><strong>Add Passenger</strong><span>Redesigned</span></div>
                     <div class="irctc-body">
                       <div class="form-group valid-ring">
-                        <div class="fg-top"><span>Passenger Name *</span><span style="color: var(--success);">20 / 26</span></div>
+                        <div class="fg-top"><span>Passenger Name *</span><span style="color: var(--success);">20 / 26 chars</span></div>
                         <div class="fg-val">Gourishetti Shirisha</div>
-                        <div class="fg-hint-good">Full name matches Govt. ID.</div>
+                        <div class="fg-hint-good">Full name preserved for Govt. ID match.</div>
                       </div>
                       <div class="form-row-2">
                         <div class="mini-field"><small>Date of Birth</small><span>25 Feb 1994</span></div>
                         <div class="mini-field"><small>Gender</small><span>Female</span></div>
                       </div>
+                      <div class="form-row-2">
+                        <div class="mini-field"><small>Berth Choice</small><span>Lower</span></div>
+                        <div class="mini-field"><small>ID Status</small><span style="color: var(--success);">Matched</span></div>
+                      </div>
                       <div class="saved-list-card" style="border-color: #6EE7B7; background: #F9FEFB;">
-                        <small>Ticket Preview</small>
+                        <small>Ticket Name Preview</small>
                         <strong>GOURISHETTI SHIRISHA</strong> • Verified
                       </div>
                       <div class="irctc-cta">Confirm &amp; Save</div>
                     </div>
+                    <div class="irctc-home-bar" aria-hidden="true"></div>
                   </div>
                 </div>
                 <div class="device-caption">
                   <strong>After: Live Counter &amp; Preview</strong>
-                  <span>Clear limit + pre-save verification.</span>
+                  <span>Clear character limit + pre-save check.</span>
                 </div>
               </div>
             </div>
@@ -1011,76 +1032,8 @@
                 </div>
               </div>
               <div class="device-caption">
-                <strong>Folded iPhone Duo Cover Display (320px)</strong>
-                <span>Compact outer screen collapses gracefully to a single stack.</span>
-              </div>
-            </div>
-          </div>
-        </article>
-
-        <!-- FULL CASE STUDY 03: AI & HUMAN SAFETY -->
-        <article class="cs-full" id="study-ai">
-          <div class="cs-full-head">
-            <span class="tag orange">Case Study 03 • Human-Centered AI &amp; Visual Storytelling</span>
-            <h2>Where Should AI Step In? Protecting Human Lives (01/06–06/06)</h2>
-            <p class="cs-lead">
-              A 6-slide visual narrative challenging the narrow focus on replacing creative and office roles—arguing instead for directing robotics, sensors, and automation toward life-threatening environments first.
-            </p>
-            <div class="meta-bar">
-              <div><span>Format</span><strong>6-Slide Visual Carousel</strong></div>
-              <div><span>Theme</span><strong>AI Ethics &amp; Worker Safety</strong></div>
-              <div><span>Pacing</span><strong>Hook → Risk → Robotics → Action</strong></div>
-              <div><span>Interaction</span><strong>Click any slide to zoom</strong></div>
-            </div>
-          </div>
-
-          <div class="narrative-grid">
-            <div class="narr-box">
-              <h3>1. Reframing the AI Debate</h3>
-              <p>
-                Slides <code>01/06</code> and <code>02/06</code> acknowledge real anxiety among designers and developers, then pivot to a deeper ethical question: are we automating the right jobs?
-              </p>
-            </div>
-            <div class="narr-box">
-              <h3>2. High-Risk Human Labor</h3>
-              <p>
-                Slides <code>03/06</code> and <code>04/06</code> spotlight workers risking their lives in drain cleaning, waste management, toxic chemical handling, and mining—where robotics and sensors belong first.
-              </p>
-            </div>
-            <div class="narr-box">
-              <h3>3. Human-First Design Stance</h3>
-              <p>
-                Slides <code>05/06</code> and <code>06/06</code> conclude with a clear principle: technology should protect human lives and amplify human intelligence rather than erase human craft.
-              </p>
-            </div>
-          </div>
-
-          <div class="stage">
-            <span class="stage-label">Complete 6-Slide Visual Sequence • Click any slide to inspect full screen</span>
-            <div class="carousel-6">
-              <div class="c-slide" onclick="openLightbox('./ai-1.jpeg', '01/06 — AI Will Replace Jobs. But are we asking it to replace the right ones?')">
-                <div class="c-img"><img src="./ai-1.jpeg" alt="Slide 01/06: AI will replace jobs. But are we asking it to replace the right ones?" /></div>
-                <div class="c-foot"><strong>The Real Question</strong><span>01/06</span></div>
-              </div>
-              <div class="c-slide" onclick="openLightbox('./ai-2.jpeg', '02/06 — We’re afraid of the wrong thing. Designers, developers, layoffs.')">
-                <div class="c-img"><img src="./ai-2.jpeg" alt="Slide 02/06: We are afraid of the wrong thing. Designers, developers, layoffs." /></div>
-                <div class="c-foot"><strong>Role Anxiety</strong><span>02/06</span></div>
-              </div>
-              <div class="c-slide" onclick="openLightbox('./ai-3.jpeg', '03/06 — Some people risk their lives at work. Drain cleaning, waste management, toxic chemicals, mining.')">
-                <div class="c-img"><img src="./ai-3.jpeg" alt="Slide 03/06: Some people risk their lives at work." /></div>
-                <div class="c-foot"><strong>Hazardous Work</strong><span>03/06</span></div>
-              </div>
-              <div class="c-slide" onclick="openLightbox('./ai-4.jpeg', '04/06 — This is where AI should step in. Robotics, sensors and automation.')">
-                <div class="c-img"><img src="./ai-4.jpeg" alt="Slide 04/06: This is where AI should step in." /></div>
-                <div class="c-foot"><strong>Robotics &amp; Sensors</strong><span>04/06</span></div>
-              </div>
-              <div class="c-slide" onclick="openLightbox('./ai-5.jpeg', '05/06 — Let’s redirect our innovation. Build technology that takes people out of life-threatening tasks.')">
-                <div class="c-img"><img src="./ai-5.jpeg" alt="Slide 05/06: Let us redirect our innovation." /></div>
-                <div class="c-foot"><strong>Redirect Innovation</strong><span>05/06</span></div>
-              </div>
-              <div class="c-slide" onclick="openLightbox('./ai-6.jpeg', '06/06 — AI should protect human lives. Not just replace human intelligence.')">
-                <div class="c-img"><img src="./ai-6.jpeg" alt="Slide 06/06: AI should protect human lives." /></div>
-                <div class="c-foot"><strong>Protect Human Lives</strong><span>06/06</span></div>
+                <strong>Folded iPhone Duo Cover Display</strong>
+                <span>Compact outer screen collapses to a single column.</span>
               </div>
             </div>
           </div>
@@ -1088,7 +1041,55 @@
       </div>
     </div>
 
-    <!-- ==================== TAB 3: ABOUT ==================== -->
+    <!-- ==================== TAB 3: THOUGHTS (LINKEDIN POST) ==================== -->
+    <div id="panel-thoughts" class="view-panel">
+      <div class="wrap thoughts-view">
+        <div class="thoughts-banner">
+          <span class="sec-kicker">Thoughts &amp; Writings</span>
+          <h1>LinkedIn Reflections</h1>
+          <p>Notes on responsible AI, human-centered innovation, and designing technology that protects people.</p>
+        </div>
+
+        <article class="post-card">
+          <div class="post-author">
+            <div>
+              <strong>G Shirisha</strong>
+              <span>Product Designer • LinkedIn Reflection</span>
+            </div>
+            <a href="https://www.linkedin.com/in/g-shirisha-64ab31289/" target="_blank" rel="noopener noreferrer" class="btn-outline">View LinkedIn Profile ↗</a>
+          </div>
+
+          <div class="post-body">
+            <p>
+              Much of the conversation around AI focuses on speed, efficiency, and which desk roles might change next. As a designer, I keep coming back to a more urgent question: <strong>are we pointing innovation toward the places where human lives are actually at risk?</strong>
+            </p>
+            <p>
+              Every day, workers in demanding and hazardous environments take on severe physical risks—including:
+            </p>
+            <ul class="post-list">
+              <li>Drain and sewer maintenance in toxic or confined spaces</li>
+              <li>Hazardous waste handling and chemical exposure</li>
+              <li>High-risk industrial and underground work</li>
+            </ul>
+            <p>
+              Robotics, sensing, and responsible automation have enormous potential to keep people out of harm's way first—while keeping human judgment, empathy, and care at the center of how we build.
+            </p>
+            <p>
+              Real innovation isn't just about making screens faster. It's about using technology thoughtfully to protect human dignity and human safety.
+            </p>
+          </div>
+
+          <div class="post-tags">
+            <span>#HumanCenteredAI</span>
+            <span>#ResponsibleInnovation</span>
+            <span>#WorkerSafety</span>
+            <span>#ProductDesign</span>
+          </div>
+        </article>
+      </div>
+    </div>
+
+    <!-- ==================== TAB 4: ABOUT ==================== -->
     <div id="panel-about" class="view-panel">
       <div class="wrap about-view">
         <div class="about-hero-card">
@@ -1182,6 +1183,7 @@
       <div class="foot-nav">
         <button type="button" onclick="openTab('home')">Home</button>
         <button type="button" onclick="openTab('case-studies')">Case Studies</button>
+        <button type="button" onclick="openTab('thoughts')">Thoughts</button>
         <button type="button" onclick="openTab('about')">About</button>
         <a href="./G_Shirisha_UI_UX_Designer_Resume.docx.pdf" target="_blank" rel="noopener noreferrer">Download Resume</a>
         <button type="button" onclick="copyEmail(this)">Copy Email</button>
@@ -1194,17 +1196,6 @@
   <!-- Toast Notification -->
   <div id="copy-toast" class="copy-toast" role="status" aria-live="polite">
     Email copied: shirishagourishetti94@gmail.com ✓
-  </div>
-
-  <!-- Lightbox Modal -->
-  <div id="lightbox" class="lightbox" role="dialog" aria-modal="true" aria-label="Slide preview" onclick="closeLightbox()">
-    <div class="lightbox-inner" onclick="event.stopPropagation()">
-      <img id="lb-img" src="" alt="" />
-      <div class="lightbox-bar">
-        <span id="lb-caption"></span>
-        <button type="button" class="close-lb" onclick="closeLightbox()">Close ✕</button>
-      </div>
-    </div>
   </div>
 
   <script>
@@ -1246,7 +1237,7 @@
     }
 
     function openTab(tabName, targetId) {
-      const tabs = ['home', 'case-studies', 'about'];
+      const tabs = ['home', 'case-studies', 'thoughts', 'about'];
       tabs.forEach(t => {
         document.getElementById('panel-' + t).classList.toggle('active', t === tabName);
         document.getElementById('nav-' + t).classList.toggle('active', t === tabName);
@@ -1278,21 +1269,6 @@
       btnUnfolded.classList.toggle('active', showUnfolded);
       btnFolded.classList.toggle('active', !showUnfolded);
     }
-
-    function openLightbox(src, caption) {
-      const lb = document.getElementById('lightbox');
-      document.getElementById('lb-img').src = src;
-      document.getElementById('lb-caption').textContent = caption;
-      lb.classList.add('open');
-    }
-
-    function closeLightbox() {
-      document.getElementById('lightbox').classList.remove('open');
-    }
-
-    document.addEventListener('keydown', function (e) {
-      if (e.key === 'Escape') closeLightbox();
-    });
   </script>
 </body>
 </html>
