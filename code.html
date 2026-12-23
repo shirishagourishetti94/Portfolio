@@ -1,0 +1,1642 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>G Shirisha — Product Designer</title>
+  <meta name="description" content="Product Designer specializing in WCAG 2.2 accessibility, consumer form usability (IRCTC), adaptive dual-screen UX (iPhone Duo), LMS workflows, and human-centered AI." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #FAF9F6;
+      --surface: #FFFFFF;
+      --wash: #F2F0EA;
+      --ink: #18181B;
+      --muted: #52525B;
+      --faint: #71717A;
+      --indigo: #3730A3;
+      --indigo-soft: #EEF2FF;
+      --irctc-blue: #1E3A8A;
+      --irctc-orange: #EA580C;
+      --linkedin-blue: #0A66C2;
+      --terracotta: #C2410C;
+      --terracotta-soft: #FFF7ED;
+      --danger: #B91C1C;
+      --success: #047857;
+      --line: #E4E4E7;
+      --radius-sm: 10px;
+      --radius-md: 16px;
+      --radius-lg: 24px;
+      --shadow-sm: 0 2px 10px rgba(24, 24, 27, 0.04);
+      --shadow-md: 0 12px 28px -6px rgba(24, 24, 27, 0.07);
+      --shadow-lg: 0 20px 44px -12px rgba(24, 24, 27, 0.11);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; font-size: 16px; }
+    body {
+      background: var(--bg);
+      color: var(--ink);
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+    a { color: inherit; text-decoration: none; }
+    button { font-family: inherit; background: none; border: none; color: inherit; cursor: pointer; }
+    a:focus-visible, button:focus-visible { outline: 2px solid var(--indigo); outline-offset: 3px; border-radius: 6px; }
+
+    .wrap { max-width: 1120px; margin: 0 auto; padding: 0 24px; width: 100%; }
+    main { flex: 1; }
+
+    /* Top Navigation Bar */
+    header {
+      position: sticky; top: 0; z-index: 50;
+      background: rgba(250, 249, 246, 0.94);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--line);
+    }
+    .nav-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 72px;
+      gap: 16px;
+    }
+    .brand {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-weight: 800;
+      font-size: 1.1rem;
+      letter-spacing: -0.02em;
+    }
+    .primary-tabs {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+      background: var(--wash);
+      padding: 4px;
+      border-radius: 999px;
+      border: 1px solid var(--line);
+    }
+    .tab-link {
+      padding: 7px 15px;
+      border-radius: 999px;
+      font-size: 0.86rem;
+      font-weight: 600;
+      color: var(--muted);
+      transition: all 0.15s ease;
+    }
+    .tab-link:hover { color: var(--ink); }
+    .tab-link.active {
+      background: var(--surface);
+      color: var(--indigo);
+      box-shadow: 0 1px 4px rgba(24, 24, 27, 0.08);
+    }
+    .nav-linkedin {
+      padding: 8px 16px;
+      border-radius: 999px;
+      background: var(--surface);
+      border: 1px solid var(--line);
+      font-size: 0.85rem;
+      font-weight: 600;
+      color: var(--ink);
+    }
+    .nav-linkedin:hover { border-color: var(--indigo); color: var(--indigo); }
+
+    /* View Panels */
+    .view-panel { display: none; animation: fadeIn 0.22s ease; }
+    .view-panel.active { display: block; }
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(4px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* ================= HOME VIEW ================= */
+    .hero { padding: 76px 0 68px; border-bottom: 1px solid var(--line); }
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1.35fr 0.75fr;
+      gap: 48px;
+      align-items: center;
+    }
+    .role-pill {
+      display: inline-flex; align-items: center; gap: 8px;
+      background: var(--surface); border: 1px solid var(--line);
+      padding: 6px 14px; border-radius: 999px;
+      font-size: 0.8rem; font-weight: 600; color: var(--muted);
+      margin-bottom: 20px;
+    }
+    .pulse-dot { width: 7px; height: 7px; border-radius: 50%; background: var(--indigo); }
+    .hero h1 {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: clamp(2.3rem, 4.4vw, 3.3rem);
+      font-weight: 800; line-height: 1.08; letter-spacing: -0.03em;
+      margin-bottom: 18px;
+    }
+    .hero p { font-size: 1.05rem; color: var(--muted); max-width: 560px; margin-bottom: 28px; line-height: 1.65; }
+    .hero-btns { display: flex; flex-wrap: wrap; gap: 12px; }
+    .btn-dark {
+      display: inline-flex; align-items: center; gap: 8px;
+      background: var(--ink); color: #FFF; padding: 12px 22px;
+      border-radius: 999px; font-size: 0.9rem; font-weight: 600;
+      transition: background 0.15s;
+    }
+    .btn-dark:hover { background: var(--indigo); }
+    .btn-outline {
+      display: inline-flex; align-items: center; gap: 8px;
+      background: var(--surface); color: var(--ink); border: 1px solid var(--line);
+      padding: 12px 20px; border-radius: 999px; font-size: 0.9rem; font-weight: 600;
+      transition: border-color 0.15s, color 0.15s;
+    }
+    .btn-outline:hover { border-color: var(--indigo); color: var(--indigo); }
+
+    /* Portrait Frame */
+    .portrait-wrap { display: flex; flex-direction: column; align-items: center; }
+    .portrait-frame {
+      width: 100%; max-width: 290px; aspect-ratio: 4 / 5;
+      border-radius: var(--radius-lg); overflow: hidden;
+      background: var(--wash); border: 1px solid var(--line);
+      box-shadow: var(--shadow-lg); position: relative;
+    }
+    .portrait-frame img {
+      width: 100%; height: 100%; object-fit: cover; object-position: center top; display: block;
+    }
+    .portrait-fallback {
+      display: none; width: 100%; height: 100%;
+      flex-direction: column; align-items: center; justify-content: center;
+      text-align: center; padding: 24px;
+      background: linear-gradient(145deg, #EEF2FF 0%, #F2F0EA 100%);
+    }
+    .portrait-frame.no-photo img { display: none; }
+    .portrait-frame.no-photo .portrait-fallback { display: flex; }
+    .monogram {
+      width: 74px; height: 74px; border-radius: 50%;
+      background: var(--indigo); color: #FFF;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 1.6rem; font-weight: 800;
+      display: flex; align-items: center; justify-content: center;
+      margin-bottom: 12px;
+    }
+    .portrait-caption { margin-top: 12px; font-size: 0.8rem; color: var(--faint); font-weight: 500; }
+
+    /* Home Preview Section */
+    .home-section { padding: 72px 0; border-bottom: 1px solid var(--line); }
+    .sec-head {
+      display: flex; justify-content: space-between; align-items: flex-end;
+      flex-wrap: wrap; gap: 12px; margin-bottom: 36px;
+    }
+    .sec-kicker { font-size: 0.75rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.08em; color: var(--indigo); display: block; margin-bottom: 4px; }
+    .sec-title { font-family: 'Plus Jakarta Sans', sans-serif; font-size: 1.75rem; font-weight: 800; letter-spacing: -0.02em; }
+    .sec-action { font-size: 0.9rem; font-weight: 600; color: var(--indigo); }
+    .sec-action:hover { text-decoration: underline; }
+
+    .preview-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 24px; }
+    .preview-card {
+      background: var(--surface); border: 1px solid var(--line);
+      border-radius: var(--radius-lg); padding: 26px;
+      display: flex; flex-direction: column; justify-content: space-between;
+      min-height: 215px;
+      box-shadow: var(--shadow-sm);
+      transition: transform 0.18s ease, box-shadow 0.18s ease, border-color 0.18s ease;
+      text-align: left;
+    }
+    .preview-card:hover { transform: translateY(-3px); box-shadow: var(--shadow-md); border-color: #C7D2FE; }
+    .card-index {
+      font-size: 0.72rem; font-weight: 700; letter-spacing: 0.08em;
+      color: var(--faint); margin-bottom: 12px; display: block;
+    }
+    .tag {
+      display: inline-block; font-size: 0.72rem; font-weight: 600;
+      padding: 3px 10px; border-radius: 999px;
+      background: var(--wash); color: var(--muted); margin-bottom: 12px;
+    }
+    .tag.indigo { background: var(--indigo-soft); color: var(--indigo); }
+    .tag.orange { background: var(--terracotta-soft); color: var(--terracotta); }
+    .preview-card h3 { font-family: 'Plus Jakarta Sans', sans-serif; font-size: 1.15rem; font-weight: 700; margin-bottom: 8px; line-height: 1.3; }
+    .preview-card p { font-size: 0.9rem; color: var(--muted); margin-bottom: 20px; }
+    .read-cta { font-size: 0.88rem; font-weight: 700; color: var(--indigo); display: inline-flex; align-items: center; gap: 6px; }
+
+    .grid-2 { display: grid; grid-template-columns: repeat(2, 1fr); gap: 24px; }
+    .info-card {
+      background: var(--surface); border: 1px solid var(--line);
+      border-radius: var(--radius-md); padding: 26px; box-shadow: var(--shadow-sm);
+    }
+    .info-card h3 { font-family: 'Plus Jakarta Sans', sans-serif; font-size: 1.15rem; font-weight: 700; margin: 6px 0 8px; }
+    .info-card p { font-size: 0.92rem; color: var(--muted); margin-bottom: 14px; }
+    .chips { display: flex; flex-wrap: wrap; gap: 6px; }
+    .chips span { font-size: 0.74rem; font-weight: 500; background: var(--wash); color: var(--ink); padding: 4px 10px; border-radius: 6px; }
+
+    /* ================= CASE STUDIES TAB ================= */
+    .cs-banner { padding: 56px 0 36px; border-bottom: 1px solid var(--line); }
+    .cs-banner h1 { font-family: 'Plus Jakarta Sans', sans-serif; font-size: 2.25rem; font-weight: 800; letter-spacing: -0.025em; margin-bottom: 10px; }
+    .cs-banner p { font-size: 1rem; color: var(--muted); max-width: 660px; margin-bottom: 24px; }
+    .study-filter-bar { display: flex; flex-wrap: wrap; gap: 10px; }
+    .filter-pill {
+      padding: 8px 16px; border-radius: 999px;
+      background: var(--surface); border: 1px solid var(--line);
+      font-size: 0.84rem; font-weight: 600; color: var(--muted);
+    }
+    .filter-pill:hover, .filter-pill.active {
+      background: var(--indigo); border-color: var(--indigo); color: #FFFFFF;
+    }
+
+    .cs-list { padding: 48px 0 80px; display: flex; flex-direction: column; gap: 48px; }
+    .cs-full {
+      background: var(--surface); border: 1px solid var(--line);
+      border-radius: var(--radius-lg); padding: 36px; box-shadow: var(--shadow-sm);
+    }
+    .cs-full-head { border-bottom: 1px solid var(--line); padding-bottom: 24px; margin-bottom: 28px; }
+    .cs-full-head h2 { font-family: 'Plus Jakarta Sans', sans-serif; font-size: 1.65rem; font-weight: 800; letter-spacing: -0.02em; margin: 6px 0 10px; }
+    .cs-lead { font-size: 1.02rem; color: var(--muted); max-width: 780px; }
+
+    .meta-bar {
+      display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px;
+      background: var(--bg); border: 1px solid var(--line);
+      border-radius: var(--radius-md); padding: 16px 20px; margin-top: 20px;
+    }
+    .meta-bar div span { display: block; font-size: 0.7rem; text-transform: uppercase; letter-spacing: 0.06em; color: var(--faint); }
+    .meta-bar div strong { font-size: 0.88rem; color: var(--ink); }
+
+    .narrative-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; margin-bottom: 28px; }
+    .narr-box { background: var(--bg); border: 1px solid var(--line); border-radius: var(--radius-md); padding: 20px; }
+    .narr-box h3 { font-family: 'Plus Jakarta Sans', sans-serif; font-size: 0.98rem; font-weight: 700; margin-bottom: 8px; color: var(--ink); }
+    .narr-box p, .narr-box li { font-size: 0.88rem; color: var(--muted); line-height: 1.6; }
+    .narr-box ul { margin-left: 16px; }
+    .narr-box li { margin-bottom: 6px; }
+
+    .persona-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 18px; margin-bottom: 24px; }
+    .persona-card { background: var(--bg); border: 1px solid var(--line); border-radius: var(--radius-md); padding: 18px 20px; }
+    .persona-card h4 { font-family: 'Plus Jakarta Sans', sans-serif; font-size: 0.96rem; font-weight: 700; margin-bottom: 4px; color: var(--ink); }
+    .persona-card .persona-role { font-size: 0.76rem; color: var(--indigo); font-weight: 600; margin-bottom: 8px; display: block; }
+    .persona-card ul { margin-left: 16px; font-size: 0.86rem; color: var(--muted); }
+    .persona-card li { margin-bottom: 4px; }
+
+    .metrics-table-wrap { overflow-x: auto; margin-bottom: 24px; border: 1px solid var(--line); border-radius: var(--radius-md); background: var(--bg); }
+    .metrics-table { width: 100%; border-collapse: collapse; font-size: 0.86rem; }
+    .metrics-table th, .metrics-table td { padding: 12px 14px; text-align: left; border-bottom: 1px solid var(--line); }
+    .metrics-table th { font-size: 0.74rem; text-transform: uppercase; letter-spacing: 0.05em; color: var(--faint); background: var(--wash); }
+    .metrics-table tr:last-child td { border-bottom: none; }
+
+    .wireframe-pair { display: grid; grid-template-columns: repeat(2, 1fr); gap: 20px; margin-bottom: 24px; }
+    .wireframe-box {
+      background: var(--surface); border: 1px dashed #94A3B8; border-radius: var(--radius-md); padding: 18px;
+    }
+    .wireframe-box strong { display: block; font-size: 0.84rem; color: var(--ink); margin-bottom: 10px; }
+    .wireframe-box pre {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 0.74rem; line-height: 1.45; color: var(--muted); overflow-x: auto;
+    }
+
+    /* Stage Container */
+    .stage {
+      background: var(--wash); border: 1px solid var(--line);
+      border-radius: var(--radius-md); padding: 32px 24px;
+    }
+    .stage-label {
+      font-size: 0.74rem; font-weight: 700; text-transform: uppercase;
+      letter-spacing: 0.06em; color: var(--faint); margin-bottom: 24px; display: block; text-align: center;
+    }
+    .device-caption { text-align: center; margin-top: 14px; }
+    .device-caption strong { display: block; font-size: 0.9rem; color: var(--ink); }
+    .device-caption span { font-size: 0.8rem; color: var(--muted); }
+
+    /* ================= STANDARD-PROPORTION IRCTC MOBILE PHONE FRAMES ================= */
+    .irctc-mobile-pair {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      align-items: flex-start;
+      gap: 36px;
+    }
+    .irctc-phone-col {
+      width: 100%;
+      max-width: 340px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+    .irctc-phone-chassis {
+      width: 100%;
+      background: #18181B;
+      border-radius: 40px;
+      padding: 11px;
+      box-shadow: 0 22px 44px rgba(24, 24, 27, 0.18);
+      position: relative;
+    }
+    .irctc-notch {
+      width: 104px;
+      height: 18px;
+      background: #18181B;
+      border-bottom-left-radius: 14px;
+      border-bottom-right-radius: 14px;
+      margin: 0 auto -13px;
+      position: relative;
+      z-index: 2;
+    }
+    .irctc-screen {
+      background: #F8FAFC;
+      border-radius: 30px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      min-height: 600px;
+    }
+    .irctc-status {
+      background: var(--irctc-blue);
+      color: #FFF;
+      padding: 11px 18px 5px;
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.68rem;
+      font-weight: 600;
+    }
+    .irctc-header {
+      background: var(--irctc-blue);
+      color: #FFF;
+      padding: 8px 18px 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .irctc-header strong { font-size: 0.92rem; font-weight: 700; }
+    .irctc-header span { font-size: 0.68rem; background: rgba(255,255,255,0.18); padding: 2px 9px; border-radius: 999px; }
+    .irctc-body { padding: 16px; display: flex; flex-direction: column; gap: 14px; flex: 1; }
+    .form-group { background: #FFF; border: 1px solid #E2E8F0; border-radius: 12px; padding: 12px 14px; }
+    .form-group.error-ring { border-color: #FCA5A5; background: #FFFBFB; }
+    .form-group.valid-ring { border-color: #6EE7B7; background: #F9FEFB; }
+    .fg-top { display: flex; justify-content: space-between; font-size: 0.7rem; color: #64748B; font-weight: 600; margin-bottom: 5px; }
+    .fg-val { font-size: 0.88rem; font-weight: 600; color: #0F172A; }
+    .clipped-text { color: var(--danger); }
+    .missing-ghost { color: #CBD5E1; text-decoration: line-through; }
+    .fg-hint-bad { font-size: 0.72rem; color: var(--danger); margin-top: 6px; font-weight: 500; }
+    .fg-hint-good { font-size: 0.72rem; color: var(--success); margin-top: 6px; font-weight: 500; }
+    .form-row-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+    .mini-field { background: #FFF; border: 1px solid #E2E8F0; border-radius: 10px; padding: 10px 12px; }
+    .mini-field small { display: block; font-size: 0.65rem; color: #64748B; margin-bottom: 2px; }
+    .mini-field span { font-size: 0.78rem; font-weight: 600; color: #0F172A; }
+    .saved-list-card { background: #FFF; border: 1px dashed #CBD5E1; border-radius: 12px; padding: 12px 14px; font-size: 0.76rem; }
+    .saved-list-card small { display: block; font-size: 0.65rem; text-transform: uppercase; color: #64748B; margin-bottom: 3px; }
+    .irctc-home-bar {
+      width: 108px; height: 4px; background: #CBD5E1; border-radius: 999px;
+      margin: 12px auto 8px;
+    }
+    .irctc-cta {
+      margin-top: auto;
+      background: var(--irctc-orange);
+      color: #FFF;
+      text-align: center;
+      padding: 12px;
+      border-radius: 12px;
+      font-size: 0.82rem;
+      font-weight: 700;
+    }
+
+    /* ================= IPHONE DUO FOLDABLE DEVICE ================= */
+    .duo-toolbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-bottom: 22px;
+    }
+    .duo-toggle {
+      display: inline-flex;
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: 999px;
+      padding: 4px;
+      gap: 4px;
+    }
+    .duo-tab-btn {
+      padding: 7px 15px;
+      border-radius: 999px;
+      font-size: 0.79rem;
+      font-weight: 600;
+      color: var(--muted);
+      transition: all 0.15s ease;
+    }
+    .duo-tab-btn.active { background: var(--ink); color: #FFF; }
+
+    .duo-foldable-chassis {
+      background: #18181B;
+      border-radius: 28px;
+      padding: 11px;
+      box-shadow: 0 20px 40px rgba(24, 24, 27, 0.18);
+      max-width: 720px;
+      margin: 0 auto;
+    }
+    .duo-foldable-chassis.cover-mode { max-width: 340px; border-radius: 40px; }
+
+    .duo-dual-display {
+      background: #F3F2EF;
+      border-radius: 18px;
+      overflow: hidden;
+      display: grid;
+      grid-template-columns: 56px minmax(0, 1fr) 14px minmax(0, 1.15fr);
+      min-height: 360px;
+    }
+    .duo-nav-rail {
+      background: #FFFFFF;
+      border-right: 1px solid #E4E4E7;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding: 14px 4px;
+      gap: 10px;
+    }
+    .li-badge {
+      width: 26px; height: 26px; border-radius: 6px;
+      background: var(--linkedin-blue); color: #FFF;
+      font-weight: 800; font-size: 0.86rem;
+      display: flex; align-items: center; justify-content: center;
+      margin-bottom: 4px;
+    }
+    .rail-btn {
+      width: 44px; padding: 6px 0; border-radius: 8px;
+      text-align: center; font-size: 0.65rem; font-weight: 600; color: var(--muted);
+    }
+    .rail-btn.active { background: #EBF5FF; color: var(--linkedin-blue); }
+
+    .duo-left-pane, .duo-right-pane {
+      padding: 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+    }
+    .duo-pane-tag {
+      font-size: 0.66rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--faint);
+    }
+    .duo-hinge-spine {
+      background: linear-gradient(90deg, #27272A 0%, #52525B 50%, #27272A 100%);
+      border-left: 1px solid #09090B;
+      border-right: 1px solid #09090B;
+      position: relative;
+    }
+    .duo-hinge-spine::before, .duo-hinge-spine::after {
+      content: '';
+      position: absolute;
+      left: 2px; right: 2px;
+      height: 18px;
+      background: #71717A;
+      border-radius: 2px;
+    }
+    .duo-hinge-spine::before { top: 24px; }
+    .duo-hinge-spine::after { bottom: 24px; }
+
+    .duo-job-card {
+      background: #FFFFFF;
+      border: 1px solid #E4E4E7;
+      border-radius: 10px;
+      padding: 10px 11px;
+    }
+    .duo-job-card.selected { border-color: var(--linkedin-blue); background: #F0F7FF; }
+    .duo-job-card strong { display: block; font-size: 0.8rem; color: var(--ink); margin-bottom: 2px; }
+    .duo-job-card span { display: block; font-size: 0.7rem; color: var(--muted); }
+
+    .duo-detail-card {
+      background: #FFFFFF;
+      border: 1px solid #E4E4E7;
+      border-radius: 12px;
+      padding: 14px;
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+    .duo-detail-card h4 { font-size: 0.88rem; font-weight: 700; color: var(--ink); margin-bottom: 3px; }
+    .duo-detail-meta { font-size: 0.72rem; color: var(--linkedin-blue); font-weight: 600; margin-bottom: 8px; }
+    .duo-detail-card p { font-size: 0.76rem; color: var(--muted); line-height: 1.5; }
+    .duo-detail-btns { display: flex; gap: 8px; margin-top: 12px; }
+    .btn-li-solid {
+      background: var(--linkedin-blue); color: #FFF;
+      padding: 6px 13px; border-radius: 999px; font-size: 0.73rem; font-weight: 600;
+    }
+    .btn-li-ring {
+      border: 1px solid var(--linkedin-blue); color: var(--linkedin-blue);
+      padding: 6px 13px; border-radius: 999px; font-size: 0.73rem; font-weight: 600;
+    }
+
+    .duo-cover-display {
+      background: #F3F2EF;
+      border-radius: 30px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      min-height: 540px;
+    }
+    .cover-status {
+      background: #FFFFFF;
+      padding: 10px 16px 4px;
+      display: flex; justify-content: space-between;
+      font-size: 0.68rem; font-weight: 600; color: var(--muted);
+    }
+    .cover-top {
+      background: #FFFFFF;
+      border-bottom: 1px solid #E4E4E7;
+      padding: 8px 14px 10px;
+      display: flex; align-items: center; gap: 8px;
+    }
+    .cover-search {
+      flex: 1; background: #EEF3F8; border-radius: 6px;
+      padding: 6px 10px; font-size: 0.74rem; color: var(--muted);
+    }
+    .cover-body { padding: 12px; display: flex; flex-direction: column; gap: 9px; flex: 1; }
+    .cover-alert {
+      background: #FEF2F2; color: var(--danger);
+      border-radius: 8px; padding: 9px 10px; font-size: 0.72rem; font-weight: 500;
+    }
+    .cover-nav {
+      margin-top: auto; background: #FFFFFF; border-top: 1px solid #E4E4E7;
+      display: flex; justify-content: space-around; padding: 9px 6px;
+      font-size: 0.66rem; font-weight: 600; color: var(--muted);
+    }
+
+    /* ================= LMS MOCKUP CARDS (STUDIES 03 & 04) ================= */
+    .lms-mockup-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 24px; }
+    .lms-frame {
+      background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius-md);
+      overflow: hidden; box-shadow: var(--shadow-sm); display: flex; flex-direction: column;
+    }
+    .lms-frame-top {
+      background: var(--ink); color: #FFF; padding: 10px 16px;
+      display: flex; justify-content: space-between; font-size: 0.76rem; font-weight: 600;
+    }
+    .lms-frame-body { padding: 18px; display: flex; flex-direction: column; gap: 12px; }
+    .lms-pill-ok { display: inline-block; background: #ECFDF5; color: var(--success); font-size: 0.74rem; font-weight: 600; padding: 4px 10px; border-radius: 999px; }
+    .lms-pill-warn { display: inline-block; background: #FEF2F2; color: var(--danger); font-size: 0.74rem; font-weight: 600; padding: 4px 10px; border-radius: 999px; }
+    .lms-progress-track { width: 100%; height: 8px; background: var(--wash); border-radius: 999px; overflow: hidden; }
+    .lms-progress-fill { height: 100%; background: var(--indigo); border-radius: 999px; }
+
+    /* ================= THOUGHTS TAB (LINKEDIN REFLECTION) ================= */
+    .thoughts-view { padding: 64px 0 80px; }
+    .thoughts-banner { margin-bottom: 32px; max-width: 680px; }
+    .thoughts-banner h1 { font-family: 'Plus Jakarta Sans', sans-serif; font-size: 2.15rem; font-weight: 800; letter-spacing: -0.025em; margin: 6px 0 10px; }
+    .thoughts-banner p { font-size: 1rem; color: var(--muted); }
+
+    .post-card {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: var(--radius-lg);
+      padding: 32px;
+      max-width: 780px;
+      box-shadow: var(--shadow-sm);
+    }
+    .post-author {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 12px;
+      padding-bottom: 18px;
+      margin-bottom: 20px;
+      border-bottom: 1px solid var(--line);
+    }
+    .post-author strong { display: block; font-size: 1rem; color: var(--ink); }
+    .post-author span { font-size: 0.82rem; color: var(--faint); }
+    .post-body p {
+      font-size: 0.98rem;
+      color: var(--ink);
+      margin-bottom: 16px;
+      line-height: 1.72;
+    }
+    .post-body p:last-child { margin-bottom: 0; }
+    .post-list {
+      margin: 14px 0 18px 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      font-size: 0.96rem;
+      color: var(--ink);
+    }
+    .post-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 22px;
+      padding-top: 18px;
+      border-top: 1px solid var(--line);
+      font-size: 0.8rem;
+      font-weight: 600;
+      color: var(--indigo);
+    }
+
+    /* ================= ABOUT TAB ================= */
+    .about-view { padding: 64px 0 80px; }
+    .about-hero-card {
+      background: var(--surface); border: 1px solid var(--line);
+      border-radius: var(--radius-lg); padding: 36px;
+      display: grid; grid-template-columns: 1.4fr 1fr; gap: 36px;
+      box-shadow: var(--shadow-sm); margin-bottom: 36px;
+    }
+    .about-hero-card h1 { font-family: 'Plus Jakarta Sans', sans-serif; font-size: 2rem; font-weight: 800; letter-spacing: -0.02em; margin: 8px 0 16px; }
+    .about-hero-card p { font-size: 0.98rem; color: var(--muted); margin-bottom: 14px; line-height: 1.7; }
+    .about-hero-card strong { color: var(--ink); }
+    .meta-list { display: flex; flex-direction: column; gap: 12px; }
+    .meta-cell { background: var(--bg); border: 1px solid var(--line); border-radius: 10px; padding: 14px 16px; }
+    .meta-cell span { display: block; font-size: 0.72rem; text-transform: uppercase; letter-spacing: 0.05em; color: var(--faint); margin-bottom: 3px; }
+    .meta-cell strong { font-size: 0.9rem; color: var(--ink); }
+    .grid-4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 18px; }
+    .skill-box { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius-md); padding: 22px; }
+    .skill-box h3 { font-family: 'Plus Jakarta Sans', sans-serif; font-size: 0.95rem; font-weight: 700; margin-bottom: 12px; }
+    .skill-box ul { list-style: none; display: flex; flex-direction: column; gap: 7px; font-size: 0.86rem; color: var(--muted); }
+
+    /* Toast Notification for Copy Email */
+    .copy-toast {
+      position: fixed; bottom: 24px; right: 24px; z-index: 120;
+      background: var(--ink); color: #FFFFFF;
+      padding: 10px 18px; border-radius: 999px;
+      font-size: 0.85rem; font-weight: 600;
+      box-shadow: var(--shadow-md);
+      opacity: 0; pointer-events: none;
+      transform: translateY(8px);
+      transition: opacity 0.2s ease, transform 0.2s ease;
+    }
+    .copy-toast.show { opacity: 1; transform: translateY(0); }
+
+    /* Footer */
+    footer { padding: 40px 0; border-top: 1px solid var(--line); }
+    .foot-bar { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 16px; font-size: 0.85rem; color: var(--faint); }
+    .foot-nav { display: flex; flex-wrap: wrap; gap: 22px; font-weight: 500; color: var(--muted); }
+    .foot-nav button:hover, .foot-nav a:hover { color: var(--indigo); }
+
+    @media (max-width: 960px) {
+      .hero-grid, .preview-grid, .grid-2, .narrative-grid, .persona-grid, .wireframe-pair, .lms-mockup-grid, .about-hero-card { grid-template-columns: 1fr; }
+      .portrait-wrap { order: -1; }
+      .portrait-frame { max-width: 230px; }
+      .meta-bar, .grid-4 { grid-template-columns: repeat(2, 1fr); }
+    }
+    @media (max-width: 680px) {
+      .duo-dual-display { grid-template-columns: 1fr; }
+      .duo-nav-rail, .duo-hinge-spine { display: none; }
+    }
+    @media (max-width: 600px) {
+      .nav-linkedin { display: none; }
+      .tab-link { padding: 6px 10px; font-size: 0.78rem; }
+      .grid-4, .meta-bar { grid-template-columns: 1fr; }
+      .cs-full, .post-card { padding: 22px; }
+      .irctc-phone-col { max-width: 320px; }
+      .irctc-screen { min-height: 560px; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="wrap nav-bar">
+      <button type="button" class="brand" onclick="openTab('home')">G Shirisha</button>
+
+      <nav class="primary-tabs" aria-label="Portfolio sections">
+        <button type="button" class="tab-link active" id="nav-home" onclick="openTab('home')">Home</button>
+        <button type="button" class="tab-link" id="nav-case-studies" onclick="openTab('case-studies')">Case Studies</button>
+        <button type="button" class="tab-link" id="nav-thoughts" onclick="openTab('thoughts')">Thoughts</button>
+        <button type="button" class="tab-link" id="nav-about" onclick="openTab('about')">About</button>
+      </nav>
+
+      <a href="https://www.linkedin.com/in/g-shirisha-64ab31289/" target="_blank" rel="noopener noreferrer" class="nav-linkedin">LinkedIn ↗</a>
+    </div>
+  </header>
+
+  <main>
+    <!-- ==================== TAB 1: HOME ==================== -->
+    <div id="panel-home" class="view-panel active">
+      <section class="hero">
+        <div class="wrap hero-grid">
+          <div>
+            <div class="role-pill">
+              <span class="pulse-dot" aria-hidden="true"></span>
+              <span>Product Designer • Accessibility, Mobile &amp; Dual-Screen UX</span>
+            </div>
+            <h1>Designing accessible products &amp; clear user experiences.</h1>
+            <p>
+              UI/UX Designer focused on error-preventing mobile forms, adaptive dual-screen layouts, WCAG 2.2 accessibility, and human-centered AI—grounded in an Electrical Engineering foundation.
+            </p>
+            <div class="hero-btns">
+              <button type="button" class="btn-dark" onclick="openTab('case-studies')">Explore Case Studies →</button>
+              <a href="./G_Shirisha_UI_UX_Designer_Resume.docx.pdf" target="_blank" rel="noopener noreferrer" class="btn-outline">Download Resume ↓</a>
+              <button type="button" class="btn-outline" onclick="copyEmail(this)">Copy Email</button>
+            </div>
+          </div>
+
+          <div class="portrait-wrap">
+            <div class="portrait-frame">
+              <img src="./profile.jpeg" alt="G Shirisha — Product Designer" onerror="tryAltPhoto(this)" />
+              <div class="portrait-fallback">
+                <div class="monogram">GS</div>
+                <strong>G Shirisha</strong>
+                <span style="font-size: 0.8rem; color: var(--muted); margin-top: 4px;">Product Designer • Hyderabad</span>
+              </div>
+            </div>
+            <span class="portrait-caption">G Shirisha • Hyderabad, India</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- Selected Case Studies -->
+      <section class="home-section">
+        <div class="wrap">
+          <div class="sec-head">
+            <div>
+              <span class="sec-kicker">Featured Work</span>
+              <h2 class="sec-title">Selected Case Studies</h2>
+            </div>
+            <button type="button" class="sec-action" onclick="openTab('case-studies')">View all case studies →</button>
+          </div>
+
+          <div class="preview-grid">
+            <button type="button" class="preview-card" onclick="openCaseStudy('study-irctc')">
+              <div>
+                <span class="card-index">01</span>
+                <span class="tag indigo">Mobile Form UX</span>
+                <h3>IRCTC Passenger Master List</h3>
+                <p>Eliminating silent character clipping in saved passenger names to prevent ticket-to-ID mismatches.</p>
+              </div>
+              <span class="read-cta">Read Case Study →</span>
+            </button>
+
+            <button type="button" class="preview-card" onclick="openCaseStudy('study-duo')">
+              <div>
+                <span class="card-index">02</span>
+                <span class="tag indigo">Dual-Screen Foldable UX</span>
+                <h3>LinkedIn on iPhone Duo</h3>
+                <p>Desk research and wireframes adapting single-column feeds for hinged dual-screen inner displays.</p>
+              </div>
+              <span class="read-cta">Read Case Study →</span>
+            </button>
+
+            <button type="button" class="preview-card" onclick="openCaseStudy('study-coupons')">
+              <div>
+                <span class="card-index">03</span>
+                <span class="tag indigo">LMS &amp; Checkout UX</span>
+                <h3>Promotional &amp; Referral Coupon Workflows</h3>
+                <p>End-to-end research, personas, wireframes, and WCAG 2.2 AA error states for transparent course discounts.</p>
+              </div>
+              <span class="read-cta">Read Case Study →</span>
+            </button>
+
+            <button type="button" class="preview-card" onclick="openCaseStudy('study-onboarding')">
+              <div>
+                <span class="card-index">04</span>
+                <span class="tag indigo">Accessibility &amp; QA Handoff</span>
+                <h3>Accessible LMS Onboarding &amp; Handoff</h3>
+                <p>First-run onboarding, zoom-safe layouts, explicit status banners, and Scrum/QA-ready component specs.</p>
+              </div>
+              <span class="read-cta">Read Case Study →</span>
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <!-- Thoughts & Pre-Pilot Inclusion Preview -->
+      <section class="home-section" style="border-bottom: none;">
+        <div class="wrap">
+          <div class="sec-head">
+            <div>
+              <span class="sec-kicker">Perspective &amp; Inclusion</span>
+              <h2 class="sec-title">Thoughts &amp; Accessible EdTech</h2>
+            </div>
+            <button type="button" class="sec-action" onclick="openTab('thoughts')">Read LinkedIn reflection →</button>
+          </div>
+
+          <div class="grid-2">
+            <div class="info-card">
+              <span class="tag orange">LinkedIn Note</span>
+              <h3>AI Should Protect Human Lives First</h3>
+              <p>A reflection on directing robotics, sensors, and responsible automation toward hazardous labor rather than focusing only on desk roles.</p>
+              <button type="button" class="read-cta" onclick="openTab('thoughts')">Open in Thoughts →</button>
+            </div>
+
+            <div class="info-card">
+              <span class="tag indigo">WCAG 2.2 • Pre-Pilot</span>
+              <h3>Accessible Learning &amp; Sensitization</h3>
+              <p>Designing pre-pilot inclusive learning flows and hosting disability sensitization workshops grounded in lived accessibility empathy.</p>
+              <div class="chips">
+                <span>NVDA / JAWS</span>
+                <span>WCAG 2.2 AA/AAA</span>
+                <span>Sensitization Workshops</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <!-- ==================== TAB 2: CASE STUDIES ==================== -->
+    <div id="panel-case-studies" class="view-panel">
+      <div class="cs-banner">
+        <div class="wrap">
+          <span class="sec-kicker">Deep-Dive Portfolio</span>
+          <h1>Case Studies</h1>
+          <p>End-to-end UX investigations—problem statements, qualitative/quantitative framing, personas, low-fi wireframes, hardware mockups, and WCAG 2.2 specifications.</p>
+          <div class="study-filter-bar" role="tablist" aria-label="Filter case studies">
+            <button type="button" class="filter-pill active" data-filter="all" onclick="filterCaseStudies('all', this)">All (4)</button>
+            <button type="button" class="filter-pill" data-filter="mobile" onclick="filterCaseStudies('mobile', this)">01. IRCTC Master List</button>
+            <button type="button" class="filter-pill" data-filter="dual-screen" onclick="filterCaseStudies('dual-screen', this)">02. LinkedIn on iPhone Duo</button>
+            <button type="button" class="filter-pill" data-filter="lms" onclick="filterCaseStudies('lms', this)">03. LMS Coupon Workflows</button>
+            <button type="button" class="filter-pill" data-filter="onboarding" onclick="filterCaseStudies('onboarding', this)">04. Accessible Onboarding</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="wrap cs-list">
+        <!-- FULL CASE STUDY 01: IRCTC -->
+        <article class="cs-full" id="study-irctc" data-category="mobile">
+          <div class="cs-full-head">
+            <span class="tag indigo">Case Study 01 • Mobile Form UX &amp; Error Prevention</span>
+            <h2>IRCTC Passenger Master List: Fixing Silent Name Truncation</h2>
+            <p class="cs-lead">
+              Investigating why longer passenger names lose trailing characters in the IRCTC Rail Connect mobile Master List—and designing transparent character boundaries and pre-save verification to prevent ticket-to-ID mismatches.
+            </p>
+            <div class="meta-bar">
+              <div><span>Role</span><strong>UX Researcher &amp; Designer</strong></div>
+              <div><span>Platform</span><strong>Mobile App (340×600+)</strong></div>
+              <div><span>Focus</span><strong>Input Validation &amp; Clarity</strong></div>
+              <div><span>Standard</span><strong>WCAG 2.2 Error Prevention</strong></div>
+            </div>
+          </div>
+
+          <div class="narrative-grid">
+            <div class="narr-box">
+              <h3>1. Problem &amp; Context</h3>
+              <p>
+                Travelers save family members in the IRCTC Master List to speed up Tatkal and regular bookings. When entering full legal names on mobile, trailing characters clip silently without warning.
+              </p>
+            </div>
+            <div class="narr-box">
+              <h3>2. Heuristic Root Cause</h3>
+              <ul>
+                <li><strong>No System Status:</strong> Users see zero indication of character limits while typing or pasting.</li>
+                <li><strong>Silent Failure:</strong> Trailing letters drop after saving, causing name mismatches against IDs.</li>
+              </ul>
+            </div>
+            <div class="narr-box">
+              <h3>3. Design &amp; Accessibility Fix</h3>
+              <ul>
+                <li><strong>Live Counter (20 / 26):</strong> Displays exact character headroom in real time.</li>
+                <li><strong>Ticket Preview &amp; ARIA:</strong> Shows exact saved name text and announces limit states via <code>aria-live</code>.</li>
+              </ul>
+            </div>
+          </div>
+
+          <div class="stage">
+            <span class="stage-label">IRCTC Mobile App Mockups (Standard Portrait Proportions) • Before vs. Redesigned</span>
+            <div class="irctc-mobile-pair">
+              <div class="irctc-phone-col">
+                <div class="irctc-phone-chassis">
+                  <div class="irctc-notch" aria-hidden="true"></div>
+                  <div class="irctc-screen">
+                    <div class="irctc-status"><span>9:41</span><span>5G • 100%</span></div>
+                    <div class="irctc-header"><strong>Add Passenger</strong><span>Current UI</span></div>
+                    <div class="irctc-body">
+                      <div class="form-group error-ring">
+                        <div class="fg-top"><span>Passenger Name *</span><span>No counter</span></div>
+                        <div class="fg-val"><span class="clipped-text">Gourishetti Shiris</span><span class="missing-ghost">ha</span></div>
+                        <div class="fg-hint-bad">Silent clipping: trailing "ha" drops on save.</div>
+                      </div>
+                      <div class="form-row-2">
+                        <div class="mini-field"><small>Date of Birth</small><span>25 Feb 1994</span></div>
+                        <div class="mini-field"><small>Gender</small><span>Female</span></div>
+                      </div>
+                      <div class="form-row-2">
+                        <div class="mini-field"><small>Berth Choice</small><span>Lower</span></div>
+                        <div class="mini-field"><small>ID Status</small><span>Unchecked</span></div>
+                      </div>
+                      <div class="saved-list-card">
+                        <small>Saved Master List Entry</small>
+                        <strong>GOURISHETTI SHIRIS</strong> • 32y • Lower
+                      </div>
+                      <div class="irctc-cta" style="opacity: 0.85;">Save Passenger</div>
+                    </div>
+                    <div class="irctc-home-bar" aria-hidden="true"></div>
+                  </div>
+                </div>
+                <div class="device-caption">
+                  <strong>Before: Silent Clipping</strong>
+                  <span>Missing letters noticed only after booking.</span>
+                </div>
+              </div>
+
+              <div class="irctc-phone-col">
+                <div class="irctc-phone-chassis">
+                  <div class="irctc-notch" aria-hidden="true"></div>
+                  <div class="irctc-screen">
+                    <div class="irctc-status"><span>9:41</span><span>5G • 100%</span></div>
+                    <div class="irctc-header"><strong>Add Passenger</strong><span>Redesigned</span></div>
+                    <div class="irctc-body">
+                      <div class="form-group valid-ring">
+                        <div class="fg-top"><span>Passenger Name *</span><span style="color: var(--success);">20 / 26 chars</span></div>
+                        <div class="fg-val">Gourishetti Shirisha</div>
+                        <div class="fg-hint-good">Full name preserved for Govt. ID match.</div>
+                      </div>
+                      <div class="form-row-2">
+                        <div class="mini-field"><small>Date of Birth</small><span>25 Feb 1994</span></div>
+                        <div class="mini-field"><small>Gender</small><span>Female</span></div>
+                      </div>
+                      <div class="form-row-2">
+                        <div class="mini-field"><small>Berth Choice</small><span>Lower</span></div>
+                        <div class="mini-field"><small>ID Status</small><span style="color: var(--success);">Matched</span></div>
+                      </div>
+                      <div class="saved-list-card" style="border-color: #6EE7B7; background: #F9FEFB;">
+                        <small>Ticket Name Preview</small>
+                        <strong>GOURISHETTI SHIRISHA</strong> • Verified
+                      </div>
+                      <div class="irctc-cta">Confirm &amp; Save</div>
+                    </div>
+                    <div class="irctc-home-bar" aria-hidden="true"></div>
+                  </div>
+                </div>
+                <div class="device-caption">
+                  <strong>After: Live Counter &amp; Preview</strong>
+                  <span>Clear character limit + pre-save check.</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <!-- FULL CASE STUDY 02: LINKEDIN ON IPHONE DUO -->
+        <article class="cs-full" id="study-duo" data-category="dual-screen">
+          <div class="cs-full-head">
+            <span class="tag indigo">Case Study 02 • Dual-Screen Foldable Architecture</span>
+            <h2>LinkedIn on iPhone Duo: Hinged Multi-Pane Split vs. Cover Screen</h2>
+            <p class="cs-lead">
+              An evidence-based UX investigation evaluating how LinkedIn's single-column mobile interface behaves across the iPhone Duo's hinged dual-screen display—proposing a master-detail layout with a center hinge spine and ergonomic navigation rail.
+            </p>
+            <div class="meta-bar">
+              <div><span>Role</span><strong>Product Designer</strong></div>
+              <div><span>Method</span><strong>Desk Research &amp; Wireframes</strong></div>
+              <div><span>Hardware</span><strong>iPhone Duo Dual-Screen</strong></div>
+              <div><span>Focus</span><strong>Hinge Safety &amp; Focus Order</strong></div>
+            </div>
+          </div>
+
+          <div class="narrative-grid">
+            <div class="narr-box">
+              <h3>1. Research &amp; Ergonomic Problem</h3>
+              <p>
+                On wide dual-screen inner displays, an unadapted single-column feed stretches reading lines past 90+ characters and forces repetitive back-tapping between job lists and role details.
+              </p>
+            </div>
+            <div class="narr-box">
+              <h3>2. Dual-Screen Master-Detail Split</h3>
+              <ul>
+                <li><strong>Left Navigation Rail:</strong> Keeps Home, Network, Jobs, and Chat within natural thumb reach.</li>
+                <li><strong>Left List + Right Detail:</strong> Displays job matches alongside full role details simultaneously.</li>
+              </ul>
+            </div>
+            <div class="narr-box">
+              <h3>3. Center Hinge &amp; Accessibility</h3>
+              <ul>
+                <li><strong>14px Hinge Spine Clearance:</strong> Prevents cards or CTAs from splitting across the physical fold.</li>
+                <li><strong>Predictable Tab Flow:</strong> Logical keyboard order from Rail → List Pane → Detail Pane.</li>
+              </ul>
+            </div>
+          </div>
+
+          <div class="stage">
+            <div class="duo-toolbar">
+              <span class="stage-label" style="margin-bottom: 0;">iPhone Duo Hardware Mockup • Switch Unfolded Dual-Screen vs. Folded Cover</span>
+              <div class="duo-toggle" role="tablist" aria-label="iPhone Duo posture">
+                <button type="button" class="duo-tab-btn active" id="btn-unfolded" onclick="switchDuoState('unfolded')">Unfolded Dual-Screen (Proposed)</button>
+                <button type="button" class="duo-tab-btn" id="btn-folded" onclick="switchDuoState('folded')">Folded Cover Screen (Current)</button>
+              </div>
+            </div>
+
+            <div id="duo-unfolded-wrap">
+              <div class="duo-foldable-chassis">
+                <div class="duo-dual-display">
+                  <div class="duo-nav-rail">
+                    <div class="li-badge">in</div>
+                    <div class="rail-btn">Home</div>
+                    <div class="rail-btn">Net</div>
+                    <div class="rail-btn active">Jobs</div>
+                    <div class="rail-btn">Chat</div>
+                  </div>
+
+                  <div class="duo-left-pane">
+                    <div class="duo-pane-tag">Left Screen • Job Matches</div>
+                    <div class="duo-job-card selected">
+                      <strong>Product Designer</strong>
+                      <span>Accessibility Systems • Hyderabad</span>
+                    </div>
+                    <div class="duo-job-card">
+                      <strong>UX Researcher</strong>
+                      <span>EdTech &amp; Inclusion • Remote</span>
+                    </div>
+                    <div class="duo-job-card">
+                      <strong>Design Systems Lead</strong>
+                      <span>Multi-Platform UI • Bengaluru</span>
+                    </div>
+                  </div>
+
+                  <div class="duo-hinge-spine" title="Center Hinge Spine"></div>
+
+                  <div class="duo-right-pane">
+                    <div class="duo-pane-tag">Right Screen • Role Details</div>
+                    <div class="duo-detail-card">
+                      <div>
+                        <h4>Product Designer — Accessibility</h4>
+                        <div class="duo-detail-meta">Hyderabad, India • Full-time • WCAG 2.2</div>
+                        <p>
+                          Master-detail split keeps role requirements, team context, and primary actions visible alongside the scrollable list—respecting the center hinge spine and eliminating back-navigation friction.
+                        </p>
+                      </div>
+                      <div class="duo-detail-btns">
+                        <span class="btn-li-solid">Easy Apply</span>
+                        <span class="btn-li-ring">Save Role</span>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+              <div class="device-caption">
+                <strong>Unfolded iPhone Duo Dual-Screen</strong>
+                <span>Left nav rail + left job list + physical center hinge + right detail pane.</span>
+              </div>
+            </div>
+
+            <div id="duo-folded-wrap" style="display: none;">
+              <div class="duo-foldable-chassis cover-mode">
+                <div class="duo-cover-display">
+                  <div class="cover-status"><span>9:41</span><span>5G</span></div>
+                  <div class="cover-top">
+                    <div class="li-badge">in</div>
+                    <div class="cover-search">Search UX roles...</div>
+                  </div>
+                  <div class="cover-body">
+                    <div class="duo-job-card">
+                      <strong>Product Designer</strong>
+                      <span>Accessibility Systems • Hyderabad</span>
+                    </div>
+                    <div class="duo-job-card">
+                      <strong>UX Researcher</strong>
+                      <span>EdTech &amp; Inclusion • Remote</span>
+                    </div>
+                    <div class="cover-alert">
+                      Folded cover flow: opening any listing replaces the list and resets scroll context.
+                    </div>
+                  </div>
+                  <div class="cover-nav">
+                    <span>Home</span>
+                    <span>Network</span>
+                    <span style="color: var(--linkedin-blue);">Jobs</span>
+                    <span>Chat</span>
+                  </div>
+                </div>
+              </div>
+              <div class="device-caption">
+                <strong>Folded iPhone Duo Cover Display</strong>
+                <span>Compact outer screen collapses to a single column.</span>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <!-- FULL CASE STUDY 03: LMS PROMOTIONAL & REFERRAL COUPON WORKFLOWS -->
+        <article class="cs-full" id="study-coupons" data-category="lms">
+          <div class="cs-full-head">
+            <span class="tag indigo">Case Study 03 • LMS Checkout &amp; Admin Workflows</span>
+            <h2>LMS Promotional &amp; Referral Coupon Workflows</h2>
+            <p class="cs-lead">
+              End-to-end UX case study covering problem framing, qualitative and quantitative research, user personas, low-fidelity wireframes, WCAG 2.2 AA UI states, and mockup specifications for transparent discount codes.
+            </p>
+            <div class="meta-bar">
+              <div><span>Role</span><strong>UI/UX &amp; Product Designer</strong></div>
+              <div><span>Scope</span><strong>Checkout + Admin Drawer</strong></div>
+              <div><span>Tools</span><strong>Figma, Figma Make, Claude</strong></div>
+              <div><span>Standard</span><strong>WCAG 2.2 Level AA</strong></div>
+            </div>
+          </div>
+
+          <div class="narrative-grid">
+            <div class="narr-box">
+              <h3>1. Problem Statement</h3>
+              <p>
+                Learners lacked upfront eligibility feedback when applying promo or referral codes, while admins toggled across disconnected panels to manage dates, caps, and course rules.
+              </p>
+            </div>
+            <div class="narr-box">
+              <h3>2. Qualitative Research</h3>
+              <ul>
+                <li>Audited workflows against a <strong>354-item LMS user search index</strong>.</li>
+                <li>Identified generic <em>"Invalid code"</em> errors and split admin setup as top friction points.</li>
+              </ul>
+            </div>
+            <div class="narr-box">
+              <h3>3. High-Fi &amp; Handoff</h3>
+              <ul>
+                <li>Explicit default, loading, applied, expired, mismatch, and limit-reached states.</li>
+                <li>Consolidated walkthroughs and 13 LMS feature guides into a unified doc hub.</li>
+              </ul>
+            </div>
+          </div>
+
+          <div class="metrics-table-wrap">
+            <table class="metrics-table">
+              <thead>
+                <tr>
+                  <th>Quantitative Metric (Audit / Target Framing)</th>
+                  <th>Baseline</th>
+                  <th>Target / Success KPI</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>Coupon Application Task Success</td>
+                  <td>Repeat retries on generic errors</td>
+                  <td>&gt;90% single-attempt completion</td>
+                </tr>
+                <tr>
+                  <td>Eligibility &amp; Discount Verification</td>
+                  <td>Multi-step FAQ / support lookup</td>
+                  <td>Inline before payment confirmation</td>
+                </tr>
+                <tr>
+                  <td>Admin Coupon Creation Steps</td>
+                  <td>Split across 3+ panels</td>
+                  <td>1 unified drawer with live status pills</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          <div class="persona-grid">
+            <div class="persona-card">
+              <h4>Persona: Priya (Cost-Conscious Learner)</h4>
+              <span class="persona-role">Mobile &amp; Web Enrollment</span>
+              <ul>
+                <li><strong>Goal:</strong> Confirm discount savings immediately and remove codes cleanly.</li>
+                <li><strong>Frustration:</strong> Silent failures and cramped mobile tap targets.</li>
+              </ul>
+            </div>
+            <div class="persona-card">
+              <h4>Persona: Rohan (LMS Operations Admin)</h4>
+              <span class="persona-role">Campaign &amp; Referral Owner</span>
+              <ul>
+                <li><strong>Goal:</strong> Configure validity dates, caps, and course scope in one place.</li>
+                <li><strong>Frustration:</strong> Manual ticket triage from unclear code rules.</li>
+              </ul>
+            </div>
+          </div>
+
+          <div class="wireframe-pair">
+            <div class="wireframe-box">
+              <strong>Low-Fidelity Wireframe A: Checkout Coupon Input</strong>
+              <pre>+-----------------------------------+
+| Order Summary         Course  $200|
+|-----------------------------------|
+| Promo / Referral Code             |
+| [ CODE20       ] [ Apply ]        |
+| (i) Check course eligibility      |
+|-----------------------------------|
+| Total Payable                 $200|
+| [ Proceed to Enrollment         ] |
++-----------------------------------+</pre>
+            </div>
+            <div class="wireframe-box">
+              <strong>Low-Fidelity Wireframe B: Admin Coupon Drawer</strong>
+              <pre>+-----------------------------------+
+| Create Coupon                 [X] |
+|-----------------------------------|
+| Code: [ SAVE20 ]  Type: [% | Flat]|
+| Course Scope: [ All / Selected v] |
+| Dates: [ Start ] - [ End ]  Cap   |
+| [ Cancel ]      [ Save Coupon ]   |
++-----------------------------------+</pre>
+            </div>
+          </div>
+
+          <div class="stage">
+            <span class="stage-label">Proposed High-Fidelity Mockups • Learner Checkout States &amp; Admin Control</span>
+            <div class="lms-mockup-grid">
+              <div class="lms-frame">
+                <div class="lms-frame-top"><span>Checkout • Applied &amp; Error States</span><span>WCAG 2.2 AA</span></div>
+                <div class="lms-frame-body">
+                  <div><span class="lms-pill-ok">✓ SAVE20 applied — $40 saved</span></div>
+                  <div class="form-group valid-ring">
+                    <div class="fg-top"><span>Active Code</span><span>44px Remove ready</span></div>
+                    <div class="fg-val">Subtotal $200 → Payable $160</div>
+                    <div class="fg-hint-good">Icon + text confirmation (not color alone).</div>
+                  </div>
+                  <div class="form-group error-ring">
+                    <div class="fg-top"><span>Recovery Example</span><span>Expired</span></div>
+                    <div class="fg-hint-bad">! Code expired on Dec 15, 2026. Eligible referral codes still apply.</div>
+                  </div>
+                </div>
+              </div>
+
+              <div class="lms-frame">
+                <div class="lms-frame-top"><span>Admin • Coupon Rules &amp; Usage</span><span>Unified Drawer</span></div>
+                <div class="lms-frame-body">
+                  <div class="form-group">
+                    <div class="fg-top"><span>REFERRAL15</span><span class="lms-pill-ok">Active</span></div>
+                    <div class="fg-val">15% off • Selected LMS Tracks</div>
+                    <div class="lms-progress-track" style="margin-top: 8px;"><div class="lms-progress-fill" style="width: 64%;"></div></div>
+                    <div class="fg-top" style="margin-top: 6px;"><span>Redemptions</span><span>64 / 100 used</span></div>
+                  </div>
+                  <div><span class="lms-pill-warn">WINTER50 • Expired — Duplicate to reuse</span></div>
+                </div>
+              </div>
+            </div>
+            <div class="device-caption">
+              <strong>Mockup Staging Note</strong>
+              <span>Replace placeholder state cards with exported Figma frames when publishing final visuals.</span>
+            </div>
+          </div>
+        </article>
+
+        <!-- FULL CASE STUDY 04: ACCESSIBLE LMS ONBOARDING & HANDOFF -->
+        <article class="cs-full" id="study-onboarding" data-category="onboarding">
+          <div class="cs-full-head">
+            <span class="tag indigo">Case Study 04 • Accessible Onboarding &amp; QA Handoff</span>
+            <h2>Accessible LMS Onboarding &amp; Mobile/Web Handoff</h2>
+            <p class="cs-lead">
+              End-to-end UX case study addressing first-run cognitive load, 200% zoom reflow, explicit offline/retry status feedback, and Scrum/QA-aligned engineering handoff across responsive LMS views.
+            </p>
+            <div class="meta-bar">
+              <div><span>Role</span><strong>UX/UI &amp; QA Collaborator</strong></div>
+              <div><span>Focus</span><strong>First-Run &amp; Reflow</strong></div>
+              <div><span>Standards</span><strong>WCAG 2.2 AA</strong></div>
+              <div><span>Process</span><strong>CSM + QA Handoff</strong></div>
+            </div>
+          </div>
+
+          <div class="narrative-grid">
+            <div class="narr-box">
+              <h3>1. Problem Statement</h3>
+              <p>
+                New learners faced dense multi-step entry screens, cramped touch controls, and unclear sync states across mobile and desktop browsers.
+              </p>
+            </div>
+            <div class="narr-box">
+              <h3>2. Qualitative Research</h3>
+              <ul>
+                <li>WCAG 2.2 AA heuristic review of onboarding and course-entry screens.</li>
+                <li>Cross-functional walkthroughs with trainers and developers to catch missing states.</li>
+              </ul>
+            </div>
+            <div class="narr-box">
+              <h3>3. High-Fi &amp; Handoff</h3>
+              <ul>
+                <li>16px+ body copy, visible focus rings, and single-pointer alternatives.</li>
+                <li>Annotated states and acceptance criteria to cut QA back-and-forth.</li>
+              </ul>
+            </div>
+          </div>
+
+          <div class="metrics-table-wrap">
+            <table class="metrics-table">
+              <thead>
+                <tr>
+                  <th>Quantitative Metric (Audit / Target Framing)</th>
+                  <th>Baseline</th>
+                  <th>Target / Success KPI</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>First-Session Onboarding Completion</td>
+                  <td>Drop-off across multi-step setup</td>
+                  <td>Streamlined 2-step entry flow</td>
+                </tr>
+                <tr>
+                  <td>200% Zoom &amp; Contrast Compliance</td>
+                  <td>Inconsistent spacing / labels</td>
+                  <td>≥4.5:1 contrast, zero horizontal clip</td>
+                </tr>
+                <tr>
+                  <td>QA &amp; Handoff Rework</td>
+                  <td>Late-stage edge-case clarifications</td>
+                  <td>State-complete specs before build</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          <div class="persona-grid">
+            <div class="persona-card">
+              <h4>Persona: Ananya (First-Time Learner)</h4>
+              <span class="persona-role">Mobile &amp; Tablet Onboarding</span>
+              <ul>
+                <li><strong>Goal:</strong> Reach the first lesson quickly with clear progress cues.</li>
+                <li><strong>Frustration:</strong> Walls of text and ambiguous retry prompts.</li>
+              </ul>
+            </div>
+            <div class="persona-card">
+              <h4>Persona: Karthik (QA &amp; Scrum Reviewer)</h4>
+              <span class="persona-role">Release &amp; Regression Verification</span>
+              <ul>
+                <li><strong>Goal:</strong> Verify empty, loading, error, and sync states against acceptance criteria.</li>
+                <li><strong>Frustration:</strong> Unlabeled edge cases during sprint sign-off.</li>
+              </ul>
+            </div>
+          </div>
+
+          <div class="wireframe-pair">
+            <div class="wireframe-box">
+              <strong>Low-Fidelity Wireframe A: Progressive Onboarding</strong>
+              <pre>+-----------------------------------+
+| [Brand]                 Skip [>]  |
+|-----------------------------------|
+|       [ Single-Goal Visual ]      |
+|  Start in 2 steps                 |
+|  Short, plain-language summary.   |
+|  (o) ( ) ( )      [ Continue -> ] |
++-----------------------------------+</pre>
+            </div>
+            <div class="wireframe-box">
+              <strong>Low-Fidelity Wireframe B: Course Hub &amp; Sync</strong>
+              <pre>+-----------------------------------+
+| My Courses  [All] [Active] [Done] |
+|-----------------------------------|
+| [Module 01: 40%]  [Module 02]     |
+| Banner: Saved locally · Syncs auto|
++-----------------------------------+</pre>
+            </div>
+          </div>
+
+          <div class="stage">
+            <span class="stage-label">Proposed High-Fidelity Mockups • Guided Entry &amp; Resilient Status</span>
+            <div class="lms-mockup-grid">
+              <div class="lms-frame">
+                <div class="lms-frame-top"><span>Onboarding • Step 1 of 2</span><span>16px+ Reflow</span></div>
+                <div class="lms-frame-body">
+                  <div class="form-group valid-ring">
+                    <div class="fg-top"><span>Learning Path</span><span style="color: var(--success);">Ready</span></div>
+                    <div class="fg-val">Accessible Foundations Track</div>
+                    <div class="fg-hint-good">Keyboard focus ring + clear primary CTA.</div>
+                  </div>
+                  <div class="irctc-cta" style="background: var(--indigo);">Continue to Course Hub</div>
+                </div>
+              </div>
+
+              <div class="lms-frame">
+                <div class="lms-frame-top"><span>Course Hub • Handoff States</span><span>QA Annotated</span></div>
+                <div class="lms-frame-body">
+                  <div class="form-group">
+                    <div class="fg-top"><span>Module 01</span><span>60%</span></div>
+                    <div class="lms-progress-track"><div class="lms-progress-fill" style="width: 60%;"></div></div>
+                    <div class="fg-hint-good" style="color: var(--muted);">Saved locally • Auto-syncs when online</div>
+                  </div>
+                  <div><span class="lms-pill-ok">✓ States mapped: Default, Loading, Empty, Retry</span></div>
+                </div>
+              </div>
+            </div>
+            <div class="device-caption">
+              <strong>Mockup Staging Note</strong>
+              <span>Swap in your final Figma desktop/mobile exports when ready to showcase visual polish.</span>
+            </div>
+          </div>
+        </article>
+      </div>
+    </div>
+
+    <!-- ==================== TAB 3: THOUGHTS (LINKEDIN POST) ==================== -->
+    <div id="panel-thoughts" class="view-panel">
+      <div class="wrap thoughts-view">
+        <div class="thoughts-banner">
+          <span class="sec-kicker">Thoughts &amp; Writings</span>
+          <h1>LinkedIn Reflections</h1>
+          <p>Notes on responsible AI, human-centered innovation, and designing technology that protects people.</p>
+        </div>
+
+        <article class="post-card">
+          <div class="post-author">
+            <div>
+              <strong>G Shirisha</strong>
+              <span>Product Designer • LinkedIn Reflection</span>
+            </div>
+            <a href="https://www.linkedin.com/in/g-shirisha-64ab31289/" target="_blank" rel="noopener noreferrer" class="btn-outline">View LinkedIn Profile ↗</a>
+          </div>
+
+          <div class="post-body">
+            <p>
+              Much of the conversation around AI focuses on speed, efficiency, and which desk roles might change next. As a designer, I keep coming back to a more urgent question: <strong>are we pointing innovation toward the places where human lives are actually at risk?</strong>
+            </p>
+            <p>
+              Every day, workers in demanding and hazardous environments take on severe physical risks—including:
+            </p>
+            <ul class="post-list">
+              <li>Drain and sewer maintenance in toxic or confined spaces</li>
+              <li>Hazardous waste handling and chemical exposure</li>
+              <li>High-risk industrial and underground work</li>
+            </ul>
+            <p>
+              Robotics, sensing, and responsible automation have enormous potential to keep people out of harm's way first—while keeping human judgment, empathy, and care at the center of how we build.
+            </p>
+            <p>
+              Real innovation isn't just about making screens faster. It's about using technology thoughtfully to protect human dignity and human safety.
+            </p>
+          </div>
+
+          <div class="post-tags">
+            <span>#HumanCenteredAI</span>
+            <span>#ResponsibleInnovation</span>
+            <span>#WorkerSafety</span>
+            <span>#ProductDesign</span>
+          </div>
+        </article>
+      </div>
+    </div>
+
+    <!-- ==================== TAB 4: ABOUT ==================== -->
+    <div id="panel-about" class="view-panel">
+      <div class="wrap about-view">
+        <div class="about-hero-card">
+          <div>
+            <span class="sec-kicker">About Me</span>
+            <h1>Systems-minded Product Designer grounded in human empathy.</h1>
+            <p>
+              I am <strong>G Shirisha</strong>, a Product Designer based in Hyderabad with an academic foundation in <strong>Electrical Engineering from Osmania University</strong>. That engineering background shapes how I structure component architectures, spot edge cases early, and collaborate smoothly with developers.
+            </p>
+            <p>
+              At <strong>Atypical Advantage</strong>, I design pre-pilot inclusive learning platforms for Deaf, Hard-of-Hearing, and visually impaired learners—and host corporate disability sensitization workshops that turn lived accessibility insights into better digital products.
+            </p>
+            <div class="hero-btns" style="margin-top: 22px;">
+              <a href="./G_Shirisha_UI_UX_Designer_Resume.docx.pdf" target="_blank" rel="noopener noreferrer" class="btn-dark">Download Resume ↓</a>
+              <button type="button" class="btn-outline" onclick="copyEmail(this)">Copy Email</button>
+              <a href="https://www.linkedin.com/in/g-shirisha-64ab31289/" target="_blank" rel="noopener noreferrer" class="btn-outline">LinkedIn ↗</a>
+            </div>
+          </div>
+
+          <div class="meta-list">
+            <div class="meta-cell">
+              <span>Location</span>
+              <strong>Hyderabad, Telangana, India</strong>
+            </div>
+            <div class="meta-cell">
+              <span>Education</span>
+              <strong>B.E. Electrical Engineering, Osmania University</strong>
+            </div>
+            <div class="meta-cell">
+              <span>Certifications</span>
+              <strong>Certified Scrum Master (CSM) • AI Agents (Mercor Academy)</strong>
+            </div>
+            <div class="meta-cell">
+              <span>Email</span>
+              <strong>shirishagourishetti94@gmail.com</strong>
+            </div>
+          </div>
+        </div>
+
+        <div class="sec-head">
+          <div>
+            <span class="sec-kicker">Capabilities</span>
+            <h2 class="sec-title">Skills &amp; Tool Stack</h2>
+          </div>
+        </div>
+
+        <div class="grid-4">
+          <div class="skill-box">
+            <h3>Product Design</h3>
+            <ul>
+              <li>Figma &amp; Design Systems</li>
+              <li>Wireframing &amp; User Flows</li>
+              <li>Mobile &amp; Dual-Screen UI</li>
+              <li>Heuristic UX Audits</li>
+            </ul>
+          </div>
+          <div class="skill-box">
+            <h3>Accessibility</h3>
+            <ul>
+              <li>WCAG 2.2 AA / AAA</li>
+              <li>Screen Reader Testing (NVDA/JAWS)</li>
+              <li>Keyboard &amp; Switch UX</li>
+              <li>Accessibility QA</li>
+            </ul>
+          </div>
+          <div class="skill-box">
+            <h3>AI Design Workflows</h3>
+            <ul>
+              <li>Figma Make &amp; Lovable</li>
+              <li>Claude &amp; Claude Design</li>
+              <li>Magnific AI Asset Upscaling</li>
+              <li>Prompting &amp; AI Agents</li>
+            </ul>
+          </div>
+          <div class="skill-box">
+            <h3>Process &amp; Facilitation</h3>
+            <ul>
+              <li>Certified Scrum Master (CSM)</li>
+              <li>Inclusion &amp; Sensitization Workshops</li>
+              <li>Cross-Functional Dev Handoff</li>
+              <li>Usability Testing</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <footer>
+    <div class="wrap foot-bar">
+      <div class="foot-nav">
+        <button type="button" onclick="openTab('home')">Home</button>
+        <button type="button" onclick="openTab('case-studies')">Case Studies</button>
+        <button type="button" onclick="openTab('thoughts')">Thoughts</button>
+        <button type="button" onclick="openTab('about')">About</button>
+        <a href="./G_Shirisha_UI_UX_Designer_Resume.docx.pdf" target="_blank" rel="noopener noreferrer">Download Resume</a>
+        <button type="button" onclick="copyEmail(this)">Copy Email</button>
+        <a href="https://www.linkedin.com/in/g-shirisha-64ab31289/" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+      </div>
+      <span>© 2026 G Shirisha</span>
+    </div>
+  </footer>
+
+  <!-- Toast Notification -->
+  <div id="copy-toast" class="copy-toast" role="status" aria-live="polite">
+    Email copied: shirishagourishetti94@gmail.com ✓
+  </div>
+
+  <script>
+    const EMAIL_ADDRESS = 'shirishagourishetti94@gmail.com';
+    const photoCandidates = ['./profile.jpg', './profile.png', './photo.jpg', './photo.jpeg'];
+    let photoIdx = 0;
+
+    function tryAltPhoto(img) {
+      if (photoIdx < photoCandidates.length) {
+        img.src = photoCandidates[photoIdx++];
+      } else {
+        img.parentElement.classList.add('no-photo');
+      }
+    }
+
+    function copyEmail(btn) {
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(EMAIL_ADDRESS).catch(() => {});
+      } else {
+        const temp = document.createElement('input');
+        temp.value = EMAIL_ADDRESS;
+        document.body.appendChild(temp);
+        temp.select();
+        document.execCommand('copy');
+        document.body.removeChild(temp);
+      }
+
+      const originalText = btn.textContent;
+      btn.textContent = 'Copied ✓';
+      setTimeout(() => {
+        btn.textContent = originalText;
+      }, 2000);
+
+      const toast = document.getElementById('copy-toast');
+      toast.classList.add('show');
+      setTimeout(() => {
+        toast.classList.remove('show');
+      }, 2400);
+    }
+
+    function openTab(tabName, targetId) {
+      const tabs = ['home', 'case-studies', 'thoughts', 'about'];
+      tabs.forEach(t => {
+        document.getElementById('panel-' + t).classList.toggle('active', t === tabName);
+        document.getElementById('nav-' + t).classList.toggle('active', t === tabName);
+      });
+
+      if (targetId) {
+        setTimeout(() => {
+          const el = document.getElementById(targetId);
+          if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        }, 40);
+      } else {
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      }
+    }
+
+    function openCaseStudy(studyId) {
+      openTab('case-studies', studyId);
+    }
+
+    function filterCaseStudies(category, btn) {
+      const pills = document.querySelectorAll('.filter-pill');
+      pills.forEach(p => p.classList.toggle('active', p === btn));
+
+      const cards = document.querySelectorAll('#panel-case-studies .cs-full');
+      cards.forEach(card => {
+        const match = category === 'all' || card.dataset.category === category;
+        card.style.display = match ? '' : 'none';
+      });
+    }
+
+    function switchDuoState(state) {
+      const unfolded = document.getElementById('duo-unfolded-wrap');
+      const folded = document.getElementById('duo-folded-wrap');
+      const btnUnfolded = document.getElementById('btn-unfolded');
+      const btnFolded = document.getElementById('btn-folded');
+
+      const showUnfolded = state === 'unfolded';
+      unfolded.style.display = showUnfolded ? 'block' : 'none';
+      folded.style.display = showUnfolded ? 'none' : 'block';
+      btnUnfolded.classList.toggle('active', showUnfolded);
+      btnFolded.classList.toggle('active', !showUnfolded);
+    }
+  </script>
+</body>
+</html>
