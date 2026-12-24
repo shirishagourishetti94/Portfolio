@@ -464,7 +464,7 @@
         <div class="wrap">
           <span class="sec-kicker">End-to-End Portfolio</span>
           <h1>Case Studies</h1>
-          <p>Decision-driven headings, explicit trade-offs, honest audit boundaries, and HTML/CSS Lo-Fi → Hi-Fi mobile frames built for quick recruiter scanning and deep QA/engineering review.</p>
+          <p>Decision-driven headings, research provenance, explicit trade-offs, honest audit boundaries, and HTML/CSS Lo-Fi → Hi-Fi mobile frames built for quick recruiter scanning and deep QA/engineering review.</p>
           <div class="study-filter-bar" role="tablist" aria-label="Filter case studies">
             <button type="button" class="filter-pill active" data-filter="all" onclick="filterCaseStudies('all', this)">All (3)</button>
             <button type="button" class="filter-pill" data-filter="lms" onclick="filterCaseStudies('lms', this)">01. LMS Coupon Workflows</button>
@@ -481,7 +481,7 @@
             <span class="tag indigo">Case Study 01 • LMS Checkout &amp; Admin UX</span>
             <h2>Turning silent checkout coupon failures into transparent recovery flows</h2>
             <p class="cs-lead">
-              A workflow audit against a 354-item LMS index showed checkout hiding why discount codes failed while admins jumped across separate panels to manage rules. I replaced vague dead ends with a 6-state matrix and one unified rule drawer.
+              A workflow audit against a 354-item LMS feature &amp; QA index showed checkout hiding why discount codes failed while admins jumped across separate panels to manage rules. I replaced vague dead ends with a 6-state matrix and one unified rule drawer.
             </p>
             <div class="meta-bar">
               <div><span>Role</span><strong>Product Designer</strong></div>
@@ -503,6 +503,44 @@
             <div class="narr-box">
               <h3>Consolidating Three Admin Views Into One Rule Drawer</h3>
               <p>To prevent setup mistakes at the source, I merged code type, course scope, validity dates, and redemption progress (<code>64 / 100</code>) into a single slide-over drawer with clear status pills.</p>
+            </div>
+          </div>
+
+          <div class="spec-grid">
+            <div class="spec-card">
+              <h4>Provenance &amp; Audit Trail</h4>
+              <ul>
+                <li><strong>Source:</strong> 354-item LMS master feature &amp; QA register (redacted for public portfolio; no internal DB or NDA names).</li>
+                <li><strong>Workflow:</strong> System walkthroughs → 4-part feature specs → edge-case &amp; state mapping (including 30/60/100% referral nudges).</li>
+              </ul>
+            </div>
+            <div class="spec-card">
+              <h4>Figma Research &amp; Lo-Fi Artifact Spec</h4>
+              <ul>
+                <li><strong>Research Frame:</strong> Failure-mode table (code validity, scope, usage caps, milestone nudges).</li>
+                <li><strong>Lo-Fi Frames:</strong> Grayscale mobile flows for entry, recovery, and single-drawer admin setup prior to Hi-Fi polish.</li>
+              </ul>
+            </div>
+          </div>
+
+          <div class="stage" style="margin-bottom: 18px;">
+            <span class="stage-label">Figma Research Matrix &amp; Lo-Fi Wireframe Spec (Audit-Derived)</span>
+            <div class="narrative-grid" style="margin-bottom: 0;">
+              <div class="narr-box">
+                <h3>Research Frame • Audit Findings</h3>
+                <ul>
+                  <li><strong>Coupons:</strong> Existence, active flag, expiry, track eligibility, and cap checks need distinct copy.</li>
+                  <li><strong>Recovery:</strong> Explicit subtotal delta and non-destructive removal target.</li>
+                </ul>
+              </div>
+              <div class="narr-box">
+                <h3>Lo-Fi Frame 1 • Primary Input</h3>
+                <p>Single-column 360px frame: clear label, helper/limit hint, primary action, and 44px secondary reset/remove.</p>
+              </div>
+              <div class="narr-box">
+                <h3>Lo-Fi Frame 2 • Failure &amp; Recovery</h3>
+                <p>Icon + plain-language reason + <code>aria-live</code> note explaining what did <em>not</em> change (subtotal or saved draft).</p>
+              </div>
             </div>
           </div>
 
@@ -621,6 +659,44 @@
                 <li><strong>Local Save:</strong> Confirms drafts stay on device offline.</li>
                 <li><strong>Pending &amp; Retry:</strong> Explicit badge + keyboard-reachable retry button without tab traps.</li>
               </ul>
+            </div>
+          </div>
+
+          <div class="spec-grid">
+            <div class="spec-card">
+              <h4>Provenance &amp; Audit Trail</h4>
+              <ul>
+                <li><strong>Source:</strong> Student LMS walkthroughs, master QA logs, and tablet/mobile testing workflows (redacted for public portfolio).</li>
+                <li><strong>Workflow:</strong> First-run friction audit → 2-step setup flow → 4-state QA acceptance checklist.</li>
+              </ul>
+            </div>
+            <div class="spec-card">
+              <h4>Figma Research &amp; Lo-Fi Artifact Spec</h4>
+              <ul>
+                <li><strong>Research Frame:</strong> Zoom/reflow and sync-state matrix (200% text, 320px width, offline recovery).</li>
+                <li><strong>Lo-Fi Frames:</strong> Grayscale onboarding entry, guided defaults, and hub sync cards prior to Hi-Fi polish.</li>
+              </ul>
+            </div>
+          </div>
+
+          <div class="stage" style="margin-bottom: 18px;">
+            <span class="stage-label">Figma Research Matrix &amp; Lo-Fi Wireframe Spec (Audit-Derived)</span>
+            <div class="narrative-grid" style="margin-bottom: 0;">
+              <div class="narr-box">
+                <h3>Research Frame • Audit Findings</h3>
+                <ul>
+                  <li><strong>Onboarding:</strong> Separate local draft save from server sync &amp; retry states.</li>
+                  <li><strong>Reflow:</strong> Single-column stacking prevents horizontal clipping at 200% zoom.</li>
+                </ul>
+              </div>
+              <div class="narr-box">
+                <h3>Lo-Fi Frame 1 • Primary Input</h3>
+                <p>Single-column 360px frame: clear label, helper/limit hint, primary action, and 44px secondary reset/remove.</p>
+              </div>
+              <div class="narr-box">
+                <h3>Lo-Fi Frame 2 • Failure &amp; Recovery</h3>
+                <p>Icon + plain-language reason + <code>aria-live</code> note explaining what did <em>not</em> change (subtotal or saved draft).</p>
+              </div>
             </div>
           </div>
 
@@ -943,3 +1019,5 @@
   </script>
 </body>
 </html>
+
+
